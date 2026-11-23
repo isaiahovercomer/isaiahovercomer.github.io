@@ -67,6 +67,13 @@
           "icon": "img/sites/taichung-church-reports-site.png"
         },
         {
+          "title": "我的代禱卡．小區代禱牆",
+          "description": "個人代禱卡與依小排整理的小區代禱牆，可分享到 LINE。",
+          "url": "https://praywall.pages.dev/",
+          "id": "line-prayer-wall",
+          "icon": "img/sites/line-prayer-wall.png"
+        },
+        {
           "title": "全臺青年統計",
           "description": "全臺青年聚會與受浸人數統計（2023–2026）。",
           "url": "https://isaiahovercomer.github.io/2026-twyp-chlife/",
@@ -120,13 +127,6 @@
           "url": "https://isaiahovercomer.github.io/line-love-letter/",
           "id": "line-love-letter",
           "icon": "img/sites/line-love-letter.png"
-        },
-        {
-          "title": "我的代禱卡．小區代禱牆",
-          "description": "個人代禱卡與依小排整理的小區代禱牆，可分享到 LINE。",
-          "url": "https://praywall.pages.dev/",
-          "id": "line-prayer-wall",
-          "icon": "img/sites/line-prayer-wall.png"
         },
         {
           "title": "開展隊記錄彙整代禱平台",
