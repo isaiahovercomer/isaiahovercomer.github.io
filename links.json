@@ -54,7 +54,7 @@
         },
         {
           "title": "主恢復詩歌翻譯",
-          "description": "中英詩歌逐行對照、翻譯註解、韻腳表、恢復本經文與翻譯手冊，翻譯詩歌時查用詞、節奏與押韻。",
+          "description": "貼上中文或英文詩歌，參考語料庫產生字數、音節相符的初譯；另有中英搜尋、韻腳檢索與恢復本經文。",
           "url": "https://isaiahovercomer.github.io/hymn-translation/",
           "id": "hymn-translation",
           "icon": "img/sites/hymn-translation.png"
