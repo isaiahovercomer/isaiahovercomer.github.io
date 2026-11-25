@@ -51,6 +51,13 @@
           "url": "https://isaiahovercomer.github.io/numbered-score-studio/",
           "id": "numbered-score-studio",
           "icon": "img/sites/numbered-score-studio.png"
+        },
+        {
+          "title": "主恢復詩歌翻譯",
+          "description": "中英詩歌逐行對照、翻譯註解、韻腳表、恢復本經文與翻譯手冊，翻譯詩歌時查用詞、節奏與押韻。",
+          "url": "https://isaiahovercomer.github.io/hymn-translation/",
+          "id": "hymn-translation",
+          "icon": "img/sites/hymn-translation.png"
         }
       ]
     },

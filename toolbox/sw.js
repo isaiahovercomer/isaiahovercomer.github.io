@@ -35,6 +35,7 @@ const FILES = [
   'icons/family-story-365.png',
   'icons/gospel-tracts-animation.png',
   'icons/curd-honey-bible-journey.png',
+  'icons/hymn-translation.png',
 ];
 const URLS = new Set(FILES.map((f) => new URL(f, self.registration.scope).href));
 

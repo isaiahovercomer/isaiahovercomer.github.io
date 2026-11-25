@@ -18,7 +18,8 @@
     "curd-honey-bible-journey": "curd-honey-bible-journey.png",
     "line-outreach": "line-outreach.png",
     "line-prayer-wall": "line-prayer-wall.png",
-    "pdb-workbench": "pdb-workbench.png"
+    "pdb-workbench": "pdb-workbench.png",
+    "hymn-translation": "hymn-translation.png"
   },
   "byPath": {
     "/morning-revival-today-site": "morning-revival-today-site.png",
@@ -56,6 +57,8 @@
     "/pdb-workbench": "pdb-workbench.png",
     "isaiahovercomer.github.io/pdb-workbench": "pdb-workbench.png",
     "/line-prayer-wall": "line-prayer-wall.png",
-    "isaiahovercomer.github.io/line-prayer-wall": "line-prayer-wall.png"
+    "isaiahovercomer.github.io/line-prayer-wall": "line-prayer-wall.png",
+    "/hymn-translation": "hymn-translation.png",
+    "isaiahovercomer.github.io/hymn-translation": "hymn-translation.png"
   }
 }
