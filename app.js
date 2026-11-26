@@ -63,6 +63,12 @@
       emailEl.innerHTML = `聯絡：<a href="mailto:${escapeHtml(data.site.email)}">${escapeHtml(data.site.email)}</a>`;
     }
     if (data.site.footerNote) footerNote.textContent = data.site.footerNote;
+    if (data.site.version) {
+      const ver = document.createElement('p');
+      ver.className = 'version';
+      ver.textContent = '版本 ' + data.site.version;
+      footerNote.after(ver);
+    }
   };
 
   const applyFilter = () => {

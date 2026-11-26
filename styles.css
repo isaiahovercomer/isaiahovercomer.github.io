@@ -350,3 +350,4 @@ footer .links {
   .card { padding: 13px 14px 13px 13px; }
   .card-body p { font-size: 0.84rem; }
 }
+footer .version { margin-top: 6px; font-size: 12px; opacity: .7; }

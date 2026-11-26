@@ -5,7 +5,8 @@
     "nameEn": "Isaiah Chien",
     "tagline": "這裡彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
-    "avatar": "assets/avatar.jpg"
+    "avatar": "assets/avatar.jpg",
+    "version": "2026.11.26"
   },
   "categories": [
     {
@@ -31,6 +32,13 @@
           "description": "1997–2026 年特會訓練綱目、講臺信息與晨興聖言，中英雙語全文檢索。",
           "url": "https://lsmoutlineindex.pages.dev/",
           "id": "lsm-outline-index"
+        },
+        {
+          "title": "信息逐字稿與會議記錄生成器",
+          "description": "綱要辨識排版附經文；長錄音降噪轉逐字稿，合併到綱目並匯出 Word、PDF。",
+          "url": "https://isaiahovercomer.github.io/recovery-transcript/",
+          "id": "recovery-transcript",
+          "icon": "img/sites/recovery-transcript.png"
         }
       ]
     },
