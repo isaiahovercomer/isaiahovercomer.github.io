@@ -1,5 +1,5 @@
 // 只快取本頁（/toolbox/）自己的靜態檔；LIFF 連結、後端 API 與其他網址一律直接走網路。
-const CACHE = 'toolbox-v6';
+const CACHE = 'toolbox-v7';
 const FILES = [
   './',
   'index.html',
@@ -19,6 +19,8 @@ const FILES = [
   'icons/map.json',
   'icons/morning-revival-today-site.png',
   'icons/interlinear-bible.png',
+  'icons/lsm-outline-index.png',
+  'icons/recovery-transcript.png',
   'icons/forms-app-web.png',
   'icons/2026-tcchlife-pyramid.png',
   'icons/2026-twyp-chlife.png',
@@ -33,6 +35,7 @@ const FILES = [
   'icons/pdb-workbench.png',
   'icons/numbered-score-studio.png',
   'icons/family-story-365.png',
+  'icons/baby-naming-master.png',
   'icons/gospel-tracts-animation.png',
   'icons/curd-honey-bible-journey.png',
   'icons/hymn-translation.png',
