@@ -31,7 +31,8 @@
           "title": "歷年特會訓練文獻檢索",
           "description": "1997–2026 年特會訓練綱目、講臺信息與晨興聖言，中英雙語全文檢索。",
           "url": "https://lsmoutlineindex.pages.dev/",
-          "id": "lsm-outline-index"
+          "id": "lsm-outline-index",
+          "icon": "img/sites/lsm-outline-index.png"
         },
         {
           "title": "信息逐字稿與會議記錄生成器",

@@ -6,6 +6,8 @@ const https = require('https');
 const { URL } = require('url');
 
 const shotsDir = process.env.SHOTS_DIR || '/workspace/link-hub/shots';
+const hub = require('../links.json');
+const itemCount = hub.categories.reduce((n, cat) => n + cat.items.length, 0);
 // Code points only — do not put these glyphs in page copy or icons.
 const forbiddenNames = [
   '\u271D', '\u271D\uFE0F', '\u2020', '\u2629',
@@ -57,12 +59,46 @@ test.describe('link hub', () => {
       await expect(el).toHaveAttribute('open', '');
     }
 
-    // 21 content cards (21 items in links.json)
-    await expect(page.locator('a.card')).toHaveCount(21);
-    await expect(page.locator('a.card img.card-icon')).toHaveCount(21);
+    expect(itemCount).toBeGreaterThan(0);
+    for (const cat of hub.categories) {
+      for (const item of cat.items) {
+        expect(item.icon, item.id).toBeTruthy();
+        expect(fs.existsSync(path.join(__dirname, '..', item.icon)), item.icon).toBeTruthy();
+      }
+    }
+    await expect(page.locator('a.card')).toHaveCount(itemCount);
+    await expect(page.locator('a.card img.card-icon')).toHaveCount(itemCount);
+    const brokenIcons = await page.evaluate(async () => {
+      const imgs = [...document.querySelectorAll('a.card img.card-icon')];
+      const bad = [];
+      for (const img of imgs) {
+        img.loading = 'eager';
+        img.scrollIntoView({ block: 'center' });
+        try {
+          await img.decode();
+        } catch (e) {
+          bad.push(img.getAttribute('src'));
+          continue;
+        }
+        if (!img.naturalWidth) bad.push(img.getAttribute('src'));
+      }
+      return bad;
+    });
+    expect(brokenIcons, 'card icons that failed to load').toEqual([]);
+
+    const churchTitles = await page.locator('details.category[data-id="church"] .card-title').allTextContents();
+    expect(churchTitles.map((t) => t.trim())).toEqual([
+      '台中的民數記',
+      '行動報導協作平台',
+      '我的代禱卡．小區代禱牆',
+      '全臺青年統計',
+      '台中聚會統計',
+      '台中全時間服事百寶箱',
+    ]);
     await expect(page.getByRole('navigation', { name: '社群連結' }).getByRole('link', { name: 'Facebook' })).toBeVisible();
     await expect(page.getByRole('navigation', { name: '社群連結' }).getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', 'https://www.facebook.com/isaiah.overcomer');
 
+    await page.evaluate(() => window.scrollTo(0, 0));
     const firstTwo = page.locator('details.category').first().locator('a.card');
     const a = await firstTwo.nth(0).boundingBox();
     const b = await firstTwo.nth(1).boundingBox();
@@ -99,15 +135,16 @@ test.describe('link hub', () => {
 
     // search filter
     await page.locator('#q').fill('晨興');
-    await expect(page.locator('a.card:visible')).toHaveCount(1);
+    await expect(page.locator('a.card:visible')).toHaveCount(2);
     await expect(page.getByRole('link', { name: /中英晨興聖言/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /歷年特會訓練文獻檢索/ })).toBeVisible();
     await expect(page.locator('details.category:visible')).toHaveCount(1);
 
     await page.locator('#q').fill('沒有這個關鍵字xyz');
     await expect(page.locator('#empty')).toBeVisible();
 
     await page.locator('#q').fill('');
-    await expect(page.locator('a.card:visible')).toHaveCount(21);
+    await expect(page.locator('a.card:visible')).toHaveCount(itemCount);
 
     // collapse one category
     const first = cats.first();
@@ -150,6 +187,11 @@ test.describe('link hub', () => {
             current = new URL(r.location, current).toString();
             continue;
           }
+          // Blogger and some hosts answer 429 when a scripted GET arrives too quickly.
+          if ((status === 429 || status === 503) && i < 4) {
+            await new Promise((resolve) => setTimeout(resolve, 800 * (i + 1)));
+            continue;
+          }
           // Some social sites send 400/403 to scripted GET but the URL is valid.
           // Retry with a browser context navigation for those hosts.
           note = 'non-2xx ' + status;
@@ -161,7 +203,7 @@ test.describe('link hub', () => {
       }
       if (!ok) {
         const host = new URL(href).hostname;
-        const social = /(^|\.)(instagram|facebook|youtube|soundcloud)\.com$/.test(host);
+        const social = /(^|\.)(instagram|facebook|youtube|soundcloud|blogspot)\.com$/.test(host);
         if (social) {
           const br = await page.context().request.get(href, { maxRedirects: 5, timeout: 25000, failOnStatusCode: false });
           status = br.status();

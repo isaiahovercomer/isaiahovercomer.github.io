@@ -415,7 +415,15 @@ test.describe('台中全時間服事百寶箱', () => {
     expect(futureColor).not.toBe(firstColor);
     await expect(futureCard.locator('.tool-letter')).toHaveText('未');
     await expect(page.locator('#builtin .category > h2')).toHaveText([...groups.map((g) => g.title), '新分類']);
-    await expect(page.locator('#builtin .category').first().locator('h3')).toHaveText([...groups[0].items.map((i) => i.title), '新增測試工具']);
+    // 未列入 ITEM_ORDER 的項目（含這次插入的測試工具）排在已知項目之後，並維持資料裡的相對順序。
+    const bibleOrder = itemOrder.bible;
+    const bibleRank = (id) => (bibleOrder.includes(id) ? bibleOrder.indexOf(id) : bibleOrder.length);
+    const expectedBible = bible.items
+      .filter((item) => item.title !== '自身別名')
+      .map((item, index) => ({ item, index }))
+      .sort((a, b) => bibleRank(a.item.id) - bibleRank(b.item.id) || a.index - b.index)
+      .map(({ item }) => item.title);
+    await expect(page.locator('#builtin .category').first().locator('h3')).toHaveText(expectedBible);
   });
 
   test('homepage data failure is explained while the submission area remains available', async ({ page }) => {
@@ -434,7 +442,7 @@ test.describe('台中全時間服事百寶箱', () => {
       expect(emoji.test(text), f).toBeFalsy();
     }
     const sw = fs.readFileSync(path.join(boxDir, 'sw.js'), 'utf8');
-    expect(sw).toMatch(/const CACHE = 'toolbox-v6'/);
+    expect(sw).toMatch(/const CACHE = 'toolbox-v7'/);
     const iconMap = JSON.parse(fs.readFileSync(path.join(boxDir, 'icons', 'map.json'), 'utf8'));
     expect(sw).toContain('icons/map.json');
     for (const file of Object.values(iconMap.byId)) {
