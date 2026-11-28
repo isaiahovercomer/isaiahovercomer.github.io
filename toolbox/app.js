@@ -230,7 +230,7 @@
       id: 'taichung-church-reports-site',
       title: '行動報導平台',
       description: '建立與瀏覽台中市召會的行動報導。',
-      url: 'https://isaiahovercomer.github.io/taichung-church-reports-site/',
+      url: 'https://taichung-church-reports.pages.dev/',
     },
   ];
 

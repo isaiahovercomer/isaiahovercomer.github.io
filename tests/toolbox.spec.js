@@ -28,7 +28,7 @@ const extraTools = [
     id: 'taichung-church-reports-site',
     title: '行動報導平台',
     description: '建立與瀏覽台中市召會的行動報導。',
-    url: 'https://isaiahovercomer.github.io/taichung-church-reports-site/',
+    url: 'https://taichung-church-reports.pages.dev/',
   },
 ];
 const groups = [...hub.categories.map((g) => ({ ...g, items: g.items.filter((i) => i.id !== 'toolbox') })),
@@ -466,7 +466,7 @@ test.describe('台中全時間服事百寶箱', () => {
           items: [
             { name: '<img src=x onerror="window.__xss=1">台中召會', url: 'https://example.org/a?b=1&c=2',
               description: '<script>window.__xss=1</script>說明文字' },
-            { name: '原文對照聖經', url: 'https://isaiahovercomer.github.io/interlinear-bible/', description: '已審核' },
+            { name: '原文對照聖經', url: 'https://interlinear-bible-bcq.pages.dev/', description: '已審核' },
             { name: '壞連結', url: 'javascript:window.__xss=1', description: '不應顯示' },
             { name: '資料網址', url: 'data:text/html,<script>window.__xss=1</script>', description: '不應顯示' },
             { name: '沒有協定', url: 'example.org', description: '不應顯示' },
