@@ -55,6 +55,12 @@
   <script>
     (function () {
       var token = '';
+      var loginClient = '';
+      try { loginClient = localStorage.getItem('toolbox-admin-client') || ''; } catch (e) {}
+      if (!/^[a-f0-9]{32}$/.test(loginClient)) {
+        loginClient = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        try { localStorage.setItem('toolbox-admin-client', loginClient); } catch (e) {}
+      }
       var tab = 'pending';
       var items = [];
       var $ = function (id) { return document.getElementById(id); };
@@ -143,7 +149,7 @@
         var pw = $('pw').value;
         $('pw').value = '';
         msg('登入中…');
-        call('adminLogin', [pw]).then(function (res) {
+        call('adminLogin', [pw, loginClient]).then(function (res) {
           if (res && res.ok) { token = res.token; msg(''); showPanel(); } else { msg((res && res.error) || '登入失敗。', true); }
         }).catch(fail);
       });

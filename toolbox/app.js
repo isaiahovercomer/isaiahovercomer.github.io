@@ -406,6 +406,8 @@
     return { data: { name, url, description } };
   }
 
+  let pendingSubmission = null;
+
   function setupForm(base) {
     if (!base) {
       closed.hidden = false;
@@ -439,25 +441,39 @@
       sendBtn.disabled = true;
       formStatus.textContent = '送出中…';
       try {
-        const res = await fetch(base, {
-          method: 'POST',
-          // text/plain 不會觸發 CORS 預檢，Apps Script 才收得到
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(Object.assign({ action: 'submit', website: '', client: clientId() }, v.data)),
-          credentials: 'omit',
-        });
-        const out = await res.json().catch(() => null);
-        if (!res.ok || !out || !out.ok) {
+        const fingerprint = JSON.stringify(v.data);
+        if (!pendingSubmission || pendingSubmission.fingerprint !== fingerprint) {
+          const bytes = crypto.getRandomValues(new Uint8Array(16));
+          bytes[6] = (bytes[6] & 15) | 64;
+          bytes[8] = (bytes[8] & 63) | 128;
+          const hex = Array.from(bytes, x => x.toString(16).padStart(2, '0')).join('');
+          pendingSubmission = { fingerprint, id: `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}` };
+        }
+        const id = pendingSubmission.id;
+        const ctrl = new AbortController();
+        const timeout = setTimeout(() => ctrl.abort(), 15000);
+        try {
+          await fetch(base, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.assign({ action: 'submit', website: '', client: clientId(), requestId: id }, v.data)),
+            credentials: 'omit', signal: ctrl.signal,
+          });
+        } finally { clearTimeout(timeout); }
+        const statusUrl = base + (base.includes('?') ? '&' : '?') + 'action=submission_status&id=' + encodeURIComponent(id);
+        const out = await jsonp(statusUrl, 10000);
+        if (!out || !out.ok) {
           const code = out && typeof out.error === 'string' ? out.error : '';
           formStatus.textContent = '';
-          formError.textContent = messages[code] || '送出失敗，請稍後再試。';
+          formError.textContent = messages[code] || '尚無法確認投稿結果，請保留內容並重試。';
           return;
         }
+        pendingSubmission = null;
         form.reset();
         formStatus.textContent = '已送出，謝謝！經審核後就會出現在本頁。';
       } catch (e) {
         formStatus.textContent = '';
-        formError.textContent = '送出失敗，請檢查網路後再試。';
+        formError.textContent = '尚無法確認投稿結果，請保留內容並檢查網路後重試。';
       } finally {
         sendBtn.disabled = false;
       }

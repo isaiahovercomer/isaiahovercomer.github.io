@@ -7,6 +7,7 @@ const boxDir = path.join(__dirname, '..', 'toolbox');
 // Code points only — do not put these glyphs in page copy or icons.（與 line.spec.js 相同）
 const forbidden = /[✝✞✟†☦✠⛪☧☨☩]/u;
 const emoji = /\p{Extended_Pictographic}/u;
+const postResults = new WeakMap();
 const FAKE_API = 'https://toolbox-api.example/exec';
 
 const hub = require('../links.json');
@@ -97,15 +98,22 @@ async function useFakeApi(page, handler) {
     body: `window.TOOLBOX_CONFIG = { API_URL: '${FAKE_API}' };`,
   }));
   const calls = [];
+  let postResult = { ok: true };
   await page.route('https://toolbox-api.example/**', async (route) => {
     const req = route.request();
     calls.push({ method: req.method(), url: req.url(), body: req.postData() });
+    const params = new URL(req.url()).searchParams;
+    if (params.get('action') === 'submission_status') {
+      return route.fulfill({ contentType: 'application/javascript', body: params.get('callback') + '(' + JSON.stringify(postResult) + ');' });
+    }
+    postResults.set(route, obj => { if (req.method() === 'POST') postResult = obj; });
     await handler(route, req);
   });
   return calls;
 }
 
 function json(route, obj) {
+  if (postResults.has(route)) postResults.get(route)(obj);
   return route.fulfill({
     status: 200,
     contentType: 'application/json',
@@ -219,6 +227,7 @@ test.describe('台中全時間服事百寶箱', () => {
       let release;
       const pending = new Promise(resolve => { release = resolve; });
       await page.route('https://toolbox-api.example/**', async route => {
+        if (route.request().method() !== 'POST') return route.fallback();
         await pending;
         await json(route, { ok: true });
       });
@@ -442,7 +451,7 @@ test.describe('台中全時間服事百寶箱', () => {
       expect(emoji.test(text), f).toBeFalsy();
     }
     const sw = fs.readFileSync(path.join(boxDir, 'sw.js'), 'utf8');
-    expect(sw).toMatch(/const CACHE = 'toolbox-v7'/);
+    expect(sw).toMatch(/const CACHE = 'toolbox-v8'/);
     const iconMap = JSON.parse(fs.readFileSync(path.join(boxDir, 'icons', 'map.json'), 'utf8'));
     expect(sw).toContain('icons/map.json');
     for (const file of Object.values(iconMap.byId)) {
@@ -576,6 +585,29 @@ test.describe('台中全時間服事百寶箱', () => {
         action: 'submit', name: '台中召會網站', url: 'https://example.org/tc', description: '聚會時間與地點', website: '',
       });
       await expect(page.locator('#f-name')).toHaveValue('');
+    });
+
+    test('unconfirmed submission can be retried with the same identifier', async ({ page }) => {
+      const calls = await useFakeApi(page, route => json(route, { ok: true, items: [] }));
+      let checks = 0;
+      await page.route('https://toolbox-api.example/**', route => {
+        const url = new URL(route.request().url());
+        if (url.searchParams.get('action') !== 'submission_status') return route.fallback();
+        checks++;
+        const result = checks === 1 ? { ok: false, error: 'pending' } : { ok: true };
+        return route.fulfill({ contentType: 'application/javascript', body: url.searchParams.get('callback') + '(' + JSON.stringify(result) + ');' });
+      });
+      await page.goto('/toolbox/');
+      await page.locator('#f-name').fill('測試');
+      await page.locator('#f-url').fill('https://example.org/');
+      await page.locator('#send').click();
+      await expect(page.locator('#form-error')).toContainText('尚無法確認');
+      await page.locator('#send').click();
+      await expect(page.locator('#form-status')).toContainText('已送出');
+      const posts = calls.filter(c => c.method === 'POST').map(c => JSON.parse(c.body));
+      expect(posts).toHaveLength(2);
+      expect(posts[0].requestId).toMatch(/^[0-9a-f-]{36}$/);
+      expect(posts[1].requestId).toBe(posts[0].requestId);
     });
 
     test('shows backend errors in the page, not an alert', async ({ page }) => {

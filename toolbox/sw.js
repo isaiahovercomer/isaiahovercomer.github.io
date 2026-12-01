@@ -1,7 +1,8 @@
-// 只快取本頁（/toolbox/）自己的靜態檔；LIFF 連結、後端 API 與其他網址一律直接走網路。
-const CACHE = 'toolbox-v7';
+// 快取本頁靜態檔及首頁連結資料；LIFF 連結、後端 API 與其他網址一律直接走網路。
+const CACHE = 'toolbox-v8';
 const FILES = [
   './',
+  '../links.json',
   'index.html',
   'style.css',
   'app.js',
@@ -70,10 +71,13 @@ self.addEventListener('fetch', (event) => {
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(url.href, copy));
+          return caches.open(CACHE).then((c) => c.put(url.href, copy)).then(() => res);
+        }
+        if (!res.ok && url.href === new URL('../links.json', self.registration.scope).href) {
+          return caches.match(url.href).then((hit) => hit || res);
         }
         return res;
       })
-      .catch(() => caches.match(url.href).then((hit) => hit || caches.match(new URL('./', self.registration.scope).href)))
+      .catch(() => caches.match(url.href).then((hit) => hit || Response.error()))
   );
 });
