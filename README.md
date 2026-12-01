@@ -33,7 +33,7 @@ GitHub 使用者網站的首頁，用來分類整理目前公開的網頁與工�
 
 ## 子頁 `toolbox/`
 
-「台中全時間服事百寶箱」：自動列出首頁 `links.json` 的各分類卡片（內建，永遠顯示；以賽亞的園地、AI額度即時儀表板只在首頁顯示），加上「新增連結」投稿區；投稿經管理者審核後才會出現在頁面上。可加到手機主畫面（PWA：`toolbox/manifest.webmanifest`、`toolbox/sw.js`，只快取本頁靜態檔，不快取 LIFF 與後端 API）。
+「台中全時間服事百寶箱」：自動列出首頁 `links.json` 的各分類卡片（內建，永遠顯示；以賽亞的園地、AI額度即時儀表板只在首頁顯示），加上「新增連結」投稿區；投稿經管理者審核後才會出現在頁面上。可加到手機主畫面（PWA：`toolbox/manifest.webmanifest`、`toolbox/sw.js`，快取本頁靜態檔與首頁連結資料，不快取 LIFF 與後端 API）。
 
 - 後端網址設定在 `toolbox/config.js` 的 `API_URL`（Apps Script 網頁應用程式 `/exec`，不是金鑰）。留空時頁面照常顯示首頁的各分類工具，「新增連結」顯示暫未開放。
 - 後端原始碼與部署、審核說明：[`backend/toolbox-script/README.md`](backend/toolbox-script/README.md)。密碼、Sheet ID 只存在 Apps Script 的指令碼屬性，不在 repo。

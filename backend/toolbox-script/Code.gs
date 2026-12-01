@@ -58,6 +58,9 @@ function doGet(e) {
       .setTitle('台中全時間百寶箱｜審核')
       .addMetaTag('viewport', 'width=device-width, initial-scale=1');
   }
+  if (p.action === 'submission_status') {
+    return output_(submissionStatus_(p.id), p.callback);
+  }
   if (p.action === 'list') {
     return output_({ ok: true, items: approvedList_() }, p.callback);
   }
@@ -72,7 +75,11 @@ function doPost(e) {
     body = (e && e.parameter) || {};
   }
   if (body.action !== 'submit') return output_({ ok: false, error: 'unknown_action' });
-  return output_(submit_(body));
+  var result = submit_(body);
+  if (validRequestId_(body.requestId) && !result.ok) {
+    CacheService.getScriptCache().put('submit:' + body.requestId, JSON.stringify(result), 600);
+  }
+  return output_(result);
 }
 
 function output_(obj, callback) {
@@ -115,6 +122,17 @@ function safeCell_(s) {
 
 /* ---------------- public: submit ---------------- */
 
+function validRequestId_(id) {
+  return typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+}
+
+function submissionStatus_(id) {
+  if (!validRequestId_(id)) return { ok: false, error: 'invalid_id' };
+  if (findRow_(id)) return { ok: true };
+  var cached = CacheService.getScriptCache().get('submit:' + id);
+  return cached ? JSON.parse(cached) : { ok: false, error: 'pending' };
+}
+
 function submit_(body) {
   // 蜜罐欄位：有填就回成功，但不寫入
   if (body.website) return { ok: true };
@@ -126,19 +144,23 @@ function submit_(body) {
   var desc = cleanText_(body.description, LIMITS.description);
   if (desc === null) return { ok: false, error: 'invalid_description' };
 
+  if (body.requestId && !validRequestId_(body.requestId)) return { ok: false, error: 'invalid_id' };
+  var requestId = body.requestId || Utilities.getUuid();
+
   // Apps Script 拿不到訪客 IP：以瀏覽器端隨機 ID（雜湊後）做個別限制，再加全域上限。
   var client = /^[a-z0-9]{12,40}$/.test(String(body.client || '')) ? String(body.client) : 'anon';
   var clientHash = sha256_(client).slice(0, 16);
-  if (!rateOk_('rate:c:' + clientHash, RATE.perClientPerHour) || !rateOk_('rate:all', RATE.globalPerHour)) {
-    return { ok: false, error: 'rate_limited' };
-  }
-
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return { ok: false, error: 'busy' };
   try {
     var sh = sheet_();
+    if (findRow_(requestId)) return { ok: true };
+    if (!rateOk_('rate:c:' + clientHash, RATE.perClientPerHour) || !rateOk_('rate:all', RATE.globalPerHour)) {
+      return { ok: false, error: 'rate_limited' };
+    }
+    CacheService.getScriptCache().remove('submit:' + requestId);
     sh.appendRow([
-      Utilities.getUuid(),
+      requestId,
       new Date().toISOString(),
       safeCell_(name),
       safeCell_(url),
@@ -235,15 +257,17 @@ function adminWhoami() {
 }
 
 /** 以管理密碼登入（密碼只與 Script Properties 比對，不記錄、不回傳）。 */
-function adminLogin(password) {
+function adminLogin(password, client) {
+  if (!/^[a-f0-9]{32}$/.test(String(client || ''))) return { ok: false, error: '請重新整理頁面。' };
+  var key = 'adm:fails:' + sha256_(client);
   var cache = CacheService.getScriptCache();
-  var fails = Number(cache.get('adm:fails') || 0);
+  var fails = Number(cache.get(key) || 0);
   if (fails >= LOGIN_FAIL_MAX) return { ok: false, error: '嘗試次數太多，請 15 分鐘後再試。' };
 
   var expected = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD') || '';
   var given = typeof password === 'string' ? password : '';
   if (expected.length < 8 || !given) {
-    cache.put('adm:fails', String(fails + 1), 900);
+    cache.put(key, String(fails + 1), 900);
     return { ok: false, error: expected.length < 8 ? '管理密碼尚未設定。' : '密碼錯誤。' };
   }
   var a = sha256_(expected);
@@ -251,9 +275,10 @@ function adminLogin(password) {
   var diff = 0;
   for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   if (diff !== 0) {
-    cache.put('adm:fails', String(fails + 1), 900);
+    cache.put(key, String(fails + 1), 900);
     return { ok: false, error: '密碼錯誤。' };
   }
+  cache.remove(key);
   return { ok: true, token: newSession_('admin-password') };
 }
 
