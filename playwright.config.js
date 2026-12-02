@@ -17,6 +17,7 @@ module.exports = {
   reporter: [['list']],
   timeout: 60000,
   use: {
+    locale: 'zh-TW',
     baseURL: `http://127.0.0.1:${port}`,
     launchOptions: {
       executablePath: require('fs').existsSync(chrome) ? chrome : undefined,

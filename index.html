@@ -12,9 +12,15 @@
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
   <div class="page">
+    <div class="lang-bar">
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="切換語言 中 / EN">中 / EN</button>
+    </div>
     <header class="profile">
-      <img class="avatar" src="assets/avatar.jpg" alt="簡晨光" width="108" height="108"
-           onerror="this.onerror=null;this.src='assets/avatar-fallback.svg'" />
+      <picture>
+        <source srcset="assets/avatar.webp" type="image/webp" />
+        <img class="avatar" src="assets/avatar.jpg" alt="簡晨光" width="108" height="108" fetchpriority="high" decoding="async"
+             onerror="this.onerror=null;this.src='assets/avatar-fallback.svg'" />
+      </picture>
       <p class="eyebrow">網頁總覽</p>
       <h1>簡晨光 <span class="en">Isaiah Chien</span></h1>
       <hr class="rule" />
@@ -40,6 +46,7 @@
       <p id="footer-note"></p>
     </footer>
   </div>
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
+  <script src="i18n.js" defer></script>
 </body>
 </html>

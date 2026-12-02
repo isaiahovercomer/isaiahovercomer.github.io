@@ -60,7 +60,7 @@
       btn.textContent = '已複製';
       setTimeout(() => { btn.textContent = '複製網址'; }, 2500);
     } else {
-      window.prompt('請長按複製這個網址：', url);
+      window.prompt(window.siteLanguageTranslate('請長按複製這個網址：'), url);
     }
   });
 

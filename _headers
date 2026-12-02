@@ -1,0 +1,26 @@
+/*
+  Cache-Control: public, max-age=86400
+
+/*.html
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+/links.json
+  Cache-Control: no-cache
+
+/line/
+  Cache-Control: no-cache
+
+/toolbox/
+  Cache-Control: no-cache
+
+/signup/
+  Cache-Control: no-cache
+
+/line/sw.js
+  Cache-Control: no-cache
+
+/toolbox/sw.js
+  Cache-Control: no-cache

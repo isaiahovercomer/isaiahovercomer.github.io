@@ -9,7 +9,12 @@
   :root { --color-primary: #3A6848; --color-secondary: #385A7C; --color-danger: #A2412F; --surface: #FFFCF7; --border: #E3DCD0; --radius: 20px; --shadow: 0 8px 24px rgba(38,36,31,.08); --space-2: 8px; --space-4: 16px; --space-6: 24px; --text-body: 20px; --text-title: 28px; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #F4F2EE; color: #1F2A1C; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-size: 20px; line-height: 1.8; }
-  main { width: min(760px, calc(100% - 32px)); margin: 32px auto; padding: clamp(24px, 5vw, 44px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+  main { width: min(760px, calc(100% - 32px)); margin: 12px auto 32px; padding: clamp(24px, 5vw, 44px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+  .lang-bar { width: min(760px, calc(100% - 32px)); margin: 16px auto 0; display: flex; justify-content: flex-end; }
+  .lang-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; min-height: 44px; padding: 8px 14px; border: 1px solid #53665a; border-radius: 10px; background: #fff; color: #193b27; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+  .lang-toggle:hover { background: #f3f7f4; }
+  .lang-toggle:active { background: #e8f0ea; }
+  .lang-toggle:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
   h1 { font-size: 28px; line-height: 1.4; color: #2E652E; }
   a { color: #1F5F99; }
   li { margin: 12px 0; }
@@ -19,6 +24,9 @@
 </style>
 </head>
 <body>
+<div class="lang-bar">
+  <button class="lang-toggle" type="button" data-lang-toggle aria-label="切換語言 中 / EN">中 / EN</button>
+</div>
 <main>
 <h1>台中市召會特會行動報名系統</h1>
 <p>召會特會、聚會的免費線上報名工具。</p>
@@ -29,5 +37,6 @@
 </ul>
 <p>聯絡：<a href="mailto:isaiah.overcomer@gmail.com">isaiah.overcomer@gmail.com</a></p>
 </main>
+  <script src="../i18n.js" defer></script>
 </body>
 </html>
