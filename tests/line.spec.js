@@ -12,7 +12,7 @@ const tools = [
   { title: 'LINE簡易活動登記建立平台', url: 'https://liff.line.me/2012412693-a7phfbWa',
     desc: '群組內登記活動、愛筵帶菜、帶人接龍累計。年長聖徒可以一鍵登記。' },
   { title: 'LINE網頁圖卡分享建立平台', url: 'https://liff.line.me/2012412693-IKxGZtWK',
-    desc: '增加分享單一網址的顯眼可讀性，同時可在裡面填上行動資訊，自動產生邀請卡。' },
+    desc: '增加分享單一網址的顯眼可讀性，同時可在裏面填上行動資訊，自動產生邀請卡。' },
   { title: 'LINE流通愛圖卡建立平台', url: 'https://liff.line.me/2012412693-IhnpCNtr',
     desc: '推動題名代禱後下一步在LINE上寫封問候信關心小羊福友，聖徒們也可以彼此牧養。' },
   { title: '我的代禱卡．小區代禱牆', url: 'https://liff.line.me/2012412693-LFVpYPMf',

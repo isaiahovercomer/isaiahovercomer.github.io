@@ -352,3 +352,19 @@ footer .links {
   .card-body p { font-size: 0.84rem; }
 }
 footer .version { margin-top: 6px; font-size: 12px; opacity: .7; }
+
+/* 共用互動尺度 */
+:root {
+  --color-primary: #4F6548;
+  --color-secondary: #385A7C;
+  --color-danger: #A2412F;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --text-small: .875rem; --text-body: 1rem; --text-title: 1.85rem;
+  --radius-control: 14px;
+}
+.social a { min-height: 44px; }
+.category > summary { min-height: 48px; }
+.card:active { transform: translateY(0); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
