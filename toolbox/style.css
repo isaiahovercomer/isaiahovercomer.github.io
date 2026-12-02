@@ -298,3 +298,18 @@ footer a { color: #385A7C; text-underline-offset: 4px; }
 .tool { overflow-wrap: anywhere; }
 
 .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }
+
+/* 共用色彩與互動尺度 */
+:root {
+  --color-primary: #3A6848; --color-secondary: #385A7C; --color-danger: #A2412F;
+  --color-surface: #FFFCF7; --color-border: #D8CFBF;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --text-small: 16px; --text-body: 20px; --text-title: 28px; --radius-control: 14px;
+}
+:where(a, button, input, textarea, summary):focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.btn:hover { filter: brightness(.94); }
+.btn:disabled { cursor: progress; }
+.tool-head h2, .tool-head h3, .tool-desc { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
