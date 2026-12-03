@@ -6,7 +6,7 @@
     "tagline": "這裡彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.03"
+    "version": "2026.12.04"
   },
   "categories": [
     {
@@ -43,8 +43,8 @@
         },
         {
           "title": "信息文字閱讀",
-          "description": "PDF、Word、TXT、照片或網址，照 LSM 綱目規則重新排版，字可放大縮小。",
-          "url": "https://isaiahovercomer.github.io/message-reader/",
+          "description": "PDF、Word、TXT、照片或網址，照 LSM 綱目規則排版；可編輯、LINE 分享。",
+          "url": "https://message-reader.pages.dev/",
           "id": "message-reader",
           "icon": "img/sites/message-reader.png"
         }
