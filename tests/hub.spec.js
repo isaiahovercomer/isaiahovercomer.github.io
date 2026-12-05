@@ -154,6 +154,34 @@ test.describe('link hub', () => {
     await expect(first).toHaveAttribute('open', '');
   });
 
+  test('share preview meta tags and og-image', async ({ page }) => {
+    await page.goto('/');
+    const desc = await page.locator('meta[name="description"]').getAttribute('content');
+    const img = 'https://isaiah-hub.pages.dev/img/og-image.png';
+    const meta = {
+      'og:type': 'website', 'og:locale': 'zh_TW',
+      'og:title': '簡晨光 Isaiah 的網頁總覽', 'og:description': desc,
+      'og:url': 'https://isaiah-hub.pages.dev/', 'og:image': img,
+      'og:image:type': 'image/png', 'og:image:width': '1200', 'og:image:height': '630',
+    };
+    for (const [prop, value] of Object.entries(meta)) {
+      await expect(page.locator(`meta[property="${prop}"]`), prop).toHaveAttribute('content', value);
+    }
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /簡晨光/);
+    for (const [name, value] of Object.entries({
+      'twitter:card': 'summary_large_image', 'twitter:title': meta['og:title'],
+      'twitter:description': desc, 'twitter:image': img,
+    })) {
+      await expect(page.locator(`meta[name="${name}"]`), name).toHaveAttribute('content', value);
+    }
+
+    // 1200x630 PNG under 300KB (PNG IHDR: width/height at bytes 16-23)
+    const png = fs.readFileSync(path.join(__dirname, '..', 'img', 'og-image.png'));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect(png.length).toBeLessThan(300 * 1024);
+    expect((await page.request.get('/img/og-image.png')).ok()).toBeTruthy();
+  });
+
   test('every listed link returns OK', async ({ page }, testInfo) => {
     // Run the heavy outbound check once (desktop project only)
     test.skip(testInfo.project.name !== 'desktop', 'link check once');
