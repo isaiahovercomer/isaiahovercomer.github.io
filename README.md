@@ -39,6 +39,10 @@ GitHub 使用者網站的首頁，用來分類整理目前公開的網頁與工�
 - 後端原始碼與部署、審核說明：[`backend/toolbox-script/README.md`](backend/toolbox-script/README.md)。密碼、Sheet ID 只存在 Apps Script 的指令碼屬性，不在 repo。
 - 圖示原檔 `toolbox/img/app-icon.svg`；PNG（含首頁卡片圖示 `img/sites/toolbox.png`）用 `node scripts/render-toolbox-icons.js` 以 Chromium 轉出。
 
+## 分享預覽圖
+
+`img/og-image.png`（首頁）與 `toolbox/img/og-image.png`（百寶箱）為 1200×630 的連結預覽縮圖，用 `python3 scripts/gen-og-images.py` 產出。
+
 ## 測試
 
 先另開一個本機伺服器，再跑 Playwright（最多 2 workers）：
