@@ -214,7 +214,7 @@
   const CATEGORY_ORDER = ['bible', 'church', 'line-cards', 'tools', 'music', 'family', 'games', 'social', 'info'];
   const ITEM_ORDER = {
     bible: ['morning-revival-today-site', 'interlinear-bible'],
-    church: ['forms-app-web', 'taichung-church-reports-site', '2026-tcchlife-pyramid', '2026-twyp-chlife'],
+    church: ['forms-app-web', 'taichung-church-reports-site', 'global-prayer-globe', '2026-tcchlife-pyramid', '2026-twyp-chlife'],
     'line-cards': ['line-tools', 'line-signup', 'line-link-card', 'line-love-letter', 'line-prayer-wall', 'line-outreach', 'fulltime-weekly-report'],
     tools: ['pdb-workbench'],
     music: ['isaiahs-garden', 'numbered-score-studio'],
