@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.06"
+    "version": "2026.12.07"
   },
   "categories": [
     {
@@ -101,6 +101,13 @@
           "url": "https://praywall.pages.dev/",
           "id": "line-prayer-wall",
           "icon": "img/sites/line-prayer-wall.png"
+        },
+        {
+          "title": "主恢復全球開展代禱地圖",
+          "description": "探索 3D 地球與世界地圖，瀏覽各國開展足跡與召會人數，並為有負擔的國家插旗與代禱。",
+          "url": "https://propaoverseas.pages.dev/",
+          "id": "global-prayer-globe",
+          "icon": "img/sites/global-prayer-globe.png"
         },
         {
           "title": "全臺青年統計",
