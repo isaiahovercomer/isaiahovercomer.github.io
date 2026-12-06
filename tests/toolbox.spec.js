@@ -369,6 +369,28 @@ test.describe('台中全時間服事百寶箱', () => {
     expect((await page.request.get(new URL(apple, page.url()).href)).ok()).toBeTruthy();
     await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', '服事百寶箱');
 
+    // share preview (Open Graph / Twitter card)
+    const ogImage = 'https://isaiah-hub.pages.dev/toolbox/img/og-image.png';
+    const ogDesc = await page.locator('meta[property="og:description"]').getAttribute('content');
+    expect(ogDesc).toContain('可投稿');
+    for (const [prop, value] of Object.entries({
+      'og:type': 'website', 'og:locale': 'zh_TW', 'og:title': '台中全時間服事百寶箱',
+      'og:url': 'https://isaiah-hub.pages.dev/toolbox/', 'og:image': ogImage,
+      'og:image:type': 'image/png', 'og:image:width': '1200', 'og:image:height': '630',
+    })) {
+      await expect(page.locator(`meta[property="${prop}"]`), prop).toHaveAttribute('content', value);
+    }
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /百寶箱/);
+    for (const [name, value] of Object.entries({
+      'twitter:card': 'summary_large_image', 'twitter:title': '台中全時間服事百寶箱',
+      'twitter:description': ogDesc, 'twitter:image': ogImage,
+    })) {
+      await expect(page.locator(`meta[name="${name}"]`), name).toHaveAttribute('content', value);
+    }
+    const ogPng = fs.readFileSync(path.join(boxDir, 'img', 'og-image.png'));
+    expect([ogPng.readUInt32BE(16), ogPng.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect(ogPng.length).toBeLessThan(300 * 1024);
+
     // icon files on disk (+ hub card icon)
     for (const f of ['signup.svg', 'link-card.svg', 'love-letter.svg', 'app-icon.svg',
       'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png']) {

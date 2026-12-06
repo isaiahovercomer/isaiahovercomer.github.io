@@ -22,7 +22,8 @@
     "line-outreach": "line-outreach.png",
     "line-prayer-wall": "line-prayer-wall.png",
     "pdb-workbench": "pdb-workbench.png",
-    "hymn-translation": "hymn-translation.png"
+    "hymn-translation": "hymn-translation.png",
+    "message-reader": "message-reader.png"
   },
   "byPath": {
     "/morning-revival-today-site": "morning-revival-today-site.png",
@@ -81,6 +82,8 @@
     "gospel-tracts-animation.pages.dev": "gospel-tracts-animation.png",
     "curd-honey-bible-journey.pages.dev": "curd-honey-bible-journey.png",
     "hymn-translation.pages.dev": "hymn-translation.png",
-    "praywall.pages.dev": "line-prayer-wall.png"
+    "message-reader.pages.dev": "message-reader.png",
+    "/message-reader": "message-reader.png",
+    "isaiahovercomer.github.io/message-reader": "message-reader.png"
   }
 }

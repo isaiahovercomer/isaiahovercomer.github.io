@@ -23,6 +23,7 @@ const FILES = [
   'icons/interlinear-bible.png',
   'icons/lsm-outline-index.png',
   'icons/recovery-transcript.png',
+  'icons/message-reader.png',
   'icons/forms-app-web.png',
   'icons/2026-tcchlife-pyramid.png',
   'icons/2026-twyp-chlife.png',
