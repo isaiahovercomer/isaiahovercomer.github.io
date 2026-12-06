@@ -473,7 +473,7 @@ test.describe('台中全時間服事百寶箱', () => {
       expect(emoji.test(text), f).toBeFalsy();
     }
     const sw = fs.readFileSync(path.join(boxDir, 'sw.js'), 'utf8');
-    expect(sw).toMatch(/const CACHE = 'toolbox-v10'/);
+    expect(sw).toMatch(/const CACHE = 'toolbox-v11'/);
     const iconMap = JSON.parse(fs.readFileSync(path.join(boxDir, 'icons', 'map.json'), 'utf8'));
     expect(sw).toContain('icons/map.json');
     for (const file of Object.values(iconMap.byId)) {
