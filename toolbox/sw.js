@@ -1,5 +1,5 @@
 // 快取本頁靜態檔及首頁連結資料；LIFF 連結、後端 API 與其他網址一律直接走網路。
-const CACHE = 'toolbox-v13';
+const CACHE = 'toolbox-v14';
 const FILES = [
   './',
   '../i18n.js',

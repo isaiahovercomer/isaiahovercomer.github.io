@@ -241,7 +241,7 @@
         {
           "title": "AI額度即時儀表板",
           "description": "各家 AI 的使用額度、花費與重置倒數集中一頁，可加到主畫面。",
-          "url": "https://isaiahovercomer.github.io/ai-quota-dashboard-site/app/",
+          "url": "https://ai-quota-dashboard-site.pages.dev/app/",
           "id": "ai-quota-dashboard",
           "icon": "img/sites/ai-quota-dashboard.png"
         }
