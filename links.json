@@ -208,6 +208,26 @@
       ]
     },
     {
+      "id": "games",
+      "title": "聖經遊戲",
+      "items": [
+        {
+          "title": "嘿！你讀過聖經嗎？",
+          "description": "聖經與書報裝備大挑戰，福音與救恩副本不用登入就能玩。",
+          "url": "https://heybiblos.pages.dev/",
+          "id": "bible-quiz-game",
+          "icon": "img/sites/bible-quiz-game.png"
+        },
+        {
+          "title": "一生",
+          "description": "抽一位聖經或召會歷史人物，沿時間軸走過他的一生。",
+          "url": "https://isaiahovercomer.github.io/lives-of-faith/",
+          "id": "lives-of-faith",
+          "icon": "img/sites/lives-of-faith.png"
+        }
+      ]
+    },
+    {
       "id": "tools",
       "title": "實用工具",
       "items": [

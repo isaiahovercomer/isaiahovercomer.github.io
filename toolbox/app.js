@@ -211,7 +211,7 @@
   // 僅在百寶箱隱藏；未列入排除表的首頁新增資料仍自動顯示。
   const EXCLUDED_CATEGORY_IDS = new Set(['social', 'info']);
   const EXCLUDED_ITEM_IDS = new Set(['isaiahs-garden', 'ai-quota-dashboard']);
-  const CATEGORY_ORDER = ['bible', 'church', 'line-cards', 'tools', 'music', 'family', 'social', 'info'];
+  const CATEGORY_ORDER = ['bible', 'church', 'line-cards', 'tools', 'music', 'family', 'games', 'social', 'info'];
   const ITEM_ORDER = {
     bible: ['morning-revival-today-site', 'interlinear-bible'],
     church: ['forms-app-web', 'taichung-church-reports-site', '2026-tcchlife-pyramid', '2026-twyp-chlife'],
@@ -219,6 +219,7 @@
     tools: ['pdb-workbench'],
     music: ['isaiahs-garden', 'numbered-score-studio'],
     family: ['family-story-365', 'gospel-tracts-animation', 'curd-honey-bible-journey'],
+    games: ['bible-quiz-game', 'lives-of-faith'],
     social: ['youtube', 'soundcloud', 'blog', 'facebook', 'instagram'],
     info: ['privacy', 'terms'],
   };
