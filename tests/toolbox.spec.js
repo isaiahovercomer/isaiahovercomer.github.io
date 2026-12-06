@@ -11,7 +11,7 @@ const postResults = new WeakMap();
 const FAKE_API = 'https://toolbox-api.example/exec';
 
 const hub = require('../links.json');
-const categoryOrder = ['bible', 'church', 'line-cards', 'tools', 'music', 'family', 'social', 'info'];
+const categoryOrder = ['bible', 'church', 'line-cards', 'tools', 'music', 'family', 'games', 'social', 'info'];
 const itemOrder = {
   social: ['youtube', 'soundcloud', 'blog', 'facebook', 'instagram'],
   info: ['privacy', 'terms'],
@@ -21,6 +21,7 @@ const itemOrder = {
   tools: ['pdb-workbench'],
   music: ['isaiahs-garden', 'numbered-score-studio'],
   family: ['family-story-365', 'gospel-tracts-animation', 'curd-honey-bible-journey'],
+  games: ['bible-quiz-game', 'lives-of-faith'],
 };
 const rank = (order, id) => order.includes(id) ? order.indexOf(id) : order.length;
 const extraTools = [
@@ -473,7 +474,7 @@ test.describe('台中全時間服事百寶箱', () => {
       expect(emoji.test(text), f).toBeFalsy();
     }
     const sw = fs.readFileSync(path.join(boxDir, 'sw.js'), 'utf8');
-    expect(sw).toMatch(/const CACHE = 'toolbox-v12'/);
+    expect(sw).toMatch(/const CACHE = 'toolbox-v13'/);
     const iconMap = JSON.parse(fs.readFileSync(path.join(boxDir, 'icons', 'map.json'), 'utf8'));
     expect(sw).toContain('icons/map.json');
     for (const file of Object.values(iconMap.byId)) {

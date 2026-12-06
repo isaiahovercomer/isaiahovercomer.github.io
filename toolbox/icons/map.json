@@ -23,7 +23,9 @@
     "line-prayer-wall": "line-prayer-wall.png",
     "pdb-workbench": "pdb-workbench.png",
     "hymn-translation": "hymn-translation.png",
-    "message-reader": "message-reader.png"
+    "message-reader": "message-reader.png",
+    "bible-quiz-game": "bible-quiz-game.png",
+    "lives-of-faith": "lives-of-faith.png"
   },
   "byPath": {
     "/morning-revival-today-site": "morning-revival-today-site.png",
@@ -84,6 +86,9 @@
     "hymn-translation.pages.dev": "hymn-translation.png",
     "message-reader.pages.dev": "message-reader.png",
     "/message-reader": "message-reader.png",
-    "isaiahovercomer.github.io/message-reader": "message-reader.png"
+    "isaiahovercomer.github.io/message-reader": "message-reader.png",
+    "heybiblos.pages.dev": "bible-quiz-game.png",
+    "/lives-of-faith": "lives-of-faith.png",
+    "isaiahovercomer.github.io/lives-of-faith": "lives-of-faith.png"
   }
 }

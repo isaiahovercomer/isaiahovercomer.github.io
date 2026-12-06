@@ -198,6 +198,7 @@ h1 .en {
 .category[data-id="church"]     { --cat: #E4EEEC; --cat-ink: #2F534C; }
 .category[data-id="line-cards"] { --cat: #F3EBE4; --cat-ink: #6A4B3A; }
 .category[data-id="family"]     { --cat: #F6EBE6; --cat-ink: #8A4E42; }
+.category[data-id="games"]      { --cat: #F3E8EB; --cat-ink: #8C1D3C; }
 .category[data-id="tools"]      { --cat: #E6EAF2; --cat-ink: #3A4660; }
 
 .category[hidden],

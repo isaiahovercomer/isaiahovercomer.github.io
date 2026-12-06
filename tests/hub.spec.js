@@ -54,7 +54,7 @@ test.describe('link hub', () => {
     await expect(page.getByRole('heading', { name: /簡晨光/ })).toBeVisible();
 
     const cats = page.locator('details.category');
-    await expect(cats).toHaveCount(6);
+    await expect(cats).toHaveCount(hub.categories.length);
     for (const el of await cats.all()) {
       await expect(el).toHaveAttribute('open', '');
     }
