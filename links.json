@@ -82,8 +82,8 @@
       "title": "召會活動與報名",
       "items": [
         {
-          "title": "台中的民數記",
-          "description": "台中市召會行動報名與採購統計平台。",
+          "title": "主恢復的民數記",
+          "description": "特會行動報名系統。",
           "url": "https://tc-numbers-signup.pages.dev/",
           "id": "forms-app-web",
           "icon": "img/sites/forms-app-web.png"

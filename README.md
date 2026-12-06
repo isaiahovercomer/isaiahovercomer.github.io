@@ -8,11 +8,11 @@ GitHub 使用者網站的首頁，用來分類整理目前公開的網頁與工�
 
 改版前，這個倉只有：
 
-- `index.html`：台中市召會特會行動報名系統入口（連到 `forms-app-web`）
+- `index.html`：當時是「台中市召會特會行動報名系統」入口（現已更名為「主恢復的民數記｜特會行動報名系統」，連到報名系統）
 - `googledf203d55a348fa29.html`：Google Search Console 驗證檔（已保留在根目錄）
 - `.nojekyll`
 
-原首頁完整保留在 [`signup/index.html`](signup/index.html)，合併後網址為 `/signup/`。頁尾仍提供報名系統的隱私權政策、服務條款，以及聯絡信箱。
+原報名入口保留在 [`signup/index.html`](signup/index.html)，合併後網址為 `/signup/`；標題已與現行系統名稱「主恢復的民數記｜特會行動報名系統」對齊。頁尾仍提供報名系統的隱私權政策、服務條款，以及聯絡信箱。
 
 ## 如何新增或修改連結
 

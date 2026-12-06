@@ -88,7 +88,7 @@ test.describe('link hub', () => {
 
     const churchTitles = await page.locator('details.category[data-id="church"] .card-title').allTextContents();
     expect(churchTitles.map((t) => t.trim())).toEqual([
-      '台中的民數記',
+      '主恢復的民數記',
       '行動報導協作平台',
       '我的代禱卡．小區代禱牆',
       '全臺青年統計',
