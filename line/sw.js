@@ -1,7 +1,8 @@
 // 只快取本頁（/line/）自己的靜態檔；LIFF 連結與其他網址一律直接走網路。
-const CACHE = 'line-tools-v4';
+const CACHE = 'line-tools-v5';
 const FILES = [
   './',
+  '../i18n.js',
   'index.html',
   'style.css',
   'app.js',

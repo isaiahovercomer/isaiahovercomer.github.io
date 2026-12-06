@@ -33,6 +33,9 @@
 </head>
 <body>
   <div class="page">
+    <div class="lang-bar">
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="切換語言 中 / EN">中 / EN</button>
+    </div>
     <header class="top">
       <img class="top-icon" src="img/app-icon.svg" alt="" width="64" height="64" />
       <h1>台中全時間服事百寶箱</h1>
@@ -93,7 +96,8 @@
       </section>
     </main>
   </div>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="../i18n.js" defer></script>
 </body>
 </html>

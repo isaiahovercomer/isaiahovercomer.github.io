@@ -31,7 +31,9 @@
     main.innerHTML = data.categories.map((cat) => {
       const cards = cat.items.map((item) => {
         const icon = item.icon
-          ? `<img class="card-icon" src="${escapeHtml(item.icon)}" alt="" width="52" height="52" loading="lazy">`
+          ? (/\.png$/i.test(item.icon)
+              ? `<picture><source srcset="${escapeHtml(item.icon.replace(/\.png$/i, '.webp'))}" type="image/webp"><img class="card-icon" src="${escapeHtml(item.icon)}" alt="" width="52" height="52" loading="lazy" decoding="async"></picture>`
+              : `<img class="card-icon" src="${escapeHtml(item.icon)}" alt="" width="52" height="52" loading="lazy" decoding="async">`)
           : '';
         const text = `${item.title} ${item.description} ${cat.title}`.toLowerCase();
         return `
@@ -77,7 +79,7 @@
     document.querySelectorAll('.category').forEach((cat) => {
       let n = 0;
       cat.querySelectorAll('.card').forEach((card) => {
-        const ok = !q || (card.getAttribute('data-text') || '').includes(q);
+        const ok = !q || ((card.getAttribute('data-text') || '') + ' ' + card.textContent.toLowerCase()).includes(q);
         card.hidden = !ok;
         if (ok) n += 1;
       });
