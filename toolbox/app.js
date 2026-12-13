@@ -58,7 +58,7 @@
     if (ok) {
       say('已複製網址，可以貼到 LINE 群組。');
       btn.textContent = '已複製';
-      setTimeout(() => { btn.textContent = '複製網址'; }, 2500);
+      setTimeout(() => { btn.textContent = '複製'; }, 2500);
     } else {
       window.prompt(window.siteLanguageTranslate('請長按複製這個網址：'), url);
     }
@@ -199,7 +199,7 @@
     b.type = 'button';
     b.dataset.url = item.url;
     b.setAttribute('aria-label', '複製 ' + item.name + ' 網址');
-    b.textContent = '複製網址';
+    b.textContent = '複製';
     actions.appendChild(a);
     actions.appendChild(b);
     li.appendChild(actions);

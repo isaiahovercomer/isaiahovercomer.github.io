@@ -324,3 +324,45 @@ footer a { color: #385A7C; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 精簡列表（2026.12.13.3）：一個工具一列，整列點了就打開，右邊小按鈕複製網址 */
+.tools { gap: 8px; }
+.category .tools { margin-top: 10px; }
+.category { margin-top: 24px; }
+.category > h2 { font-size: 23px; }
+.tool {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 56px;
+  grid-template-areas: "icon title copy" "icon desc copy";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 0;
+  min-height: 72px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 16px;
+}
+.tool-head, .tool .actions { display: contents; }
+.tool-head img, .tool-letter { grid-area: icon; width: 48px; height: 48px; border-radius: 12px; font-size: 22px; }
+.tool h2, .tool h3 { grid-area: title; align-self: end; font-size: 19px; line-height: 1.35; }
+.tool-desc {
+  grid-area: desc; align-self: start; margin: 2px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tool-desc:empty { display: none; }
+/* 「打開」蓋住整列：點哪裏都會打開；文字仍留給讀屏軟體 */
+.tool .btn-open {
+  position: absolute; inset: 0; min-height: 0; padding: 0; border: 0; border-radius: 16px;
+  background: transparent; color: transparent; font-size: 0; z-index: 1;
+}
+.tool .btn-open:hover { background: rgba(0, 0, 0, 0.03); filter: none; }
+.tool .btn-open:active { background: rgba(0, 0, 0, 0.06); filter: none; }
+.tool .btn-open:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tool .btn-copy {
+  grid-area: copy; position: relative; z-index: 2; width: 56px; min-height: 48px; padding: 0;
+  font-size: 15px; letter-spacing: 0; line-height: 1.2; border-width: 1.5px; border-radius: 12px;
+}
+.tool-shared { border-left-width: 6px; }
+@media (min-width: 900px) {
+  .tools { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}

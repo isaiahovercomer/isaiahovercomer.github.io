@@ -418,7 +418,7 @@ test.describe('台中全時間服事百寶箱', () => {
     fs.mkdirSync(shotsDir, { recursive: true });
     const name = testInfo.project.name === 'desktop' ? 'toolbox-desktop.png' : 'toolbox-390.png';
     await page.locator('#status').evaluate((el) => { el.textContent = ''; });
-    await expect(cards.nth(1).locator('button.btn-copy')).toHaveText('複製網址', { timeout: 5000 });
+    await expect(cards.nth(1).locator('button.btn-copy')).toHaveText('複製', { timeout: 5000 });
     await page.screenshot({ path: path.join(shotsDir, name), fullPage: true });
   });
 
