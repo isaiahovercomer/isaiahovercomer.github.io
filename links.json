@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.07"
+    "version": "2026.12.13"
   },
   "categories": [
     {
@@ -37,7 +37,7 @@
         {
           "title": "信息逐字稿與會議記錄生成器",
           "description": "綱要辨識排版附經文；長錄音降噪轉逐字稿，合併到綱目並匯出 Word、PDF。",
-          "url": "https://isaiahovercomer.github.io/recovery-transcript/",
+          "url": "https://recovery-transcript.pages.dev/",
           "id": "recovery-transcript",
           "icon": "img/sites/recovery-transcript.png"
         },
@@ -112,14 +112,14 @@
         {
           "title": "全臺青年統計",
           "description": "全臺青年聚會與受浸人數統計（2023–2026）。",
-          "url": "https://isaiahovercomer.github.io/2026-twyp-chlife/",
+          "url": "https://2026-twyp-chlife.pages.dev/",
           "id": "2026-twyp-chlife",
           "icon": "img/sites/2026-twyp-chlife.png"
         },
         {
           "title": "台中聚會統計",
           "description": "2026 年台中市召會聚會人數年度統計。",
-          "url": "https://isaiahovercomer.github.io/2026-tcchlife-pyramid/",
+          "url": "https://2026-tcchlife-pyramid.pages.dev/",
           "id": "2026-tcchlife-pyramid",
           "icon": "img/sites/2026-tcchlife-pyramid.png"
         },
@@ -167,14 +167,14 @@
         {
           "title": "開展隊記錄彙整代禱平台",
           "description": "記錄每次出外開展的人數與名單，自動彙整，附代禱牆。",
-          "url": "https://isaiahovercomer.github.io/line-outreach/",
+          "url": "https://line-outreach.pages.dev/",
           "id": "line-outreach",
           "icon": "img/sites/line-outreach.png"
         },
         {
           "title": "全時間工作回報",
           "description": "全時間服事者每週填報工作重點，自動彙整與統計。",
-          "url": "https://isaiahovercomer.github.io/fulltime-weekly-report/",
+          "url": "https://fulltime-weekly-report.pages.dev/",
           "id": "fulltime-weekly-report",
           "icon": "img/sites/fulltime-weekly-report.png"
         }
@@ -187,7 +187,7 @@
         {
           "title": "主恢復寶寶命名大師",
           "description": "依聖經和恢復本註解，為寶寶取英文名字或中文名字。",
-          "url": "https://isaiahovercomer.github.io/baby-naming-master/",
+          "url": "https://baby-naming-master.pages.dev/",
           "id": "baby-naming-master",
           "icon": "img/sites/baby-naming-master.png"
         },
@@ -241,7 +241,7 @@
         {
           "title": "PDB 文件工作台",
           "description": "把網頁、書報與詩歌編成電子書，製作或轉換 PDB、EPUB。",
-          "url": "https://isaiahovercomer.github.io/pdb-workbench/",
+          "url": "https://pdb-workbench.pages.dev/",
           "id": "pdb-workbench",
           "icon": "img/sites/pdb-workbench.png"
         },
