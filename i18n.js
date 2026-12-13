@@ -35,7 +35,7 @@
   if (lang !== 'zh' && lang !== 'zh-Hant' && lang !== 'en') lang = detectSystemLang();
   lang = lang === 'en' ? 'en' : 'zh';
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
-  function translate(s) { return dict[s] || s.replace(/^版本 /, 'Version '); }
+  function translate(s) { return dict[s] || s.replace(/^版本 /, 'Version ').replace(/^網頁總覽 v(\S+)（(.*)）$/, 'Website Overview v$1 ($2)'); }
   window.siteLanguageTranslate = (s) => (lang === 'en' ? translate(s) : s);
   function translateAttribute(zh) {
     let en = translate(zh);

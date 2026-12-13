@@ -68,7 +68,7 @@
     if (data.site.version) {
       const ver = document.createElement('p');
       ver.className = 'version';
-      ver.textContent = '版本 ' + data.site.version;
+      ver.textContent = '網頁總覽 v' + data.site.version + (data.site.date ? '（' + data.site.date + '）' : '');
       footerNote.after(ver);
     }
   };
