@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.13.3",
-    "date": "2026/12/13"
+    "version": "2026.12.16.1",
+    "date": "2026/12/16"
   },
   "categories": [
     {
@@ -138,13 +138,6 @@
       "title": "LINE 建立平台",
       "items": [
         {
-          "title": "LINE功能整理",
-          "description": "召會生活實行常用的五個 LINE 建立平台，可加到手機主畫面。",
-          "url": "line/",
-          "id": "line-tools",
-          "icon": "img/sites/line-tools.png"
-        },
-        {
           "title": "活動登記圖卡",
           "description": "為活動建立可在 LINE 分享的登記圖卡。",
           "url": "https://line-signup.pages.dev/",
@@ -171,6 +164,13 @@
           "url": "https://line-outreach.pages.dev/",
           "id": "line-outreach",
           "icon": "img/sites/line-outreach.png"
+        },
+        {
+          "title": "聖經書報共同追求",
+          "description": "在 LINE 群組一起讀經、讀書報，每天打卡互相激勵。",
+          "url": "https://line-read-together.pages.dev/",
+          "id": "line-read-together",
+          "icon": "img/sites/line-read-together.png"
         },
         {
           "title": "全時間工作回報",

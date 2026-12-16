@@ -17,7 +17,7 @@ const itemOrder = {
   info: ['privacy', 'terms'],
   bible: ['morning-revival-today-site', 'interlinear-bible'],
   church: ['forms-app-web', 'taichung-church-reports-site', 'global-prayer-globe', '2026-tcchlife-pyramid', '2026-twyp-chlife'],
-  'line-cards': ['line-tools', 'line-signup', 'line-link-card', 'line-love-letter', 'line-prayer-wall', 'line-outreach', 'fulltime-weekly-report'],
+  'line-cards': ['line-signup', 'line-link-card', 'line-love-letter', 'line-prayer-wall', 'line-outreach', 'line-read-together', 'fulltime-weekly-report'],
   tools: ['pdb-workbench'],
   music: ['isaiahs-garden', 'numbered-score-studio'],
   family: ['family-story-365', 'gospel-tracts-animation', 'curd-honey-bible-journey'],
