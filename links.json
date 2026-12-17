@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.16.1",
-    "date": "2026/12/16"
+    "version": "2026.12.17.1",
+    "date": "2026/12/17"
   },
   "categories": [
     {
@@ -178,6 +178,13 @@
           "url": "https://fulltime-weekly-report.pages.dev/",
           "id": "fulltime-weekly-report",
           "icon": "img/sites/fulltime-weekly-report.png"
+        },
+        {
+          "title": "一生全時間守護小幫手",
+          "description": "全時間每日晨興讀經、一週時間表與禱告簿，可和同伴一起操練。",
+          "url": "https://full-time-growing.pages.dev/",
+          "id": "full-time-growing",
+          "icon": "img/sites/full-time-growing.png"
         }
       ]
     },

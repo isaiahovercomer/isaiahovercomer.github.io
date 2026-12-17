@@ -136,10 +136,11 @@ test.describe('link hub', () => {
 
     // search filter
     await page.locator('#q').fill('晨興');
-    await expect(page.locator('a.card:visible')).toHaveCount(2);
+    await expect(page.locator('a.card:visible')).toHaveCount(3);
     await expect(page.getByRole('link', { name: /中英晨興聖言/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /歷年特會訓練文獻檢索/ })).toBeVisible();
-    await expect(page.locator('details.category:visible')).toHaveCount(1);
+    await expect(page.getByRole('link', { name: /一生全時間守護小幫手/ })).toBeVisible();
+    await expect(page.locator('details.category:visible')).toHaveCount(2);
 
     await page.locator('#q').fill('沒有這個關鍵字xyz');
     await expect(page.locator('#empty')).toBeVisible();
