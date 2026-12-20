@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.20.2",
+    "version": "2026.12.20.3",
     "date": "2026/12/20"
   },
   "categories": [
@@ -51,7 +51,7 @@
         },
         {
           "title": "青草地上－牧養家排材料庫",
-          "description": "牧養材料（中、英）、讀經材料（馬太、約翰福音）、福音見證；可閱讀、劃重點、全站搜尋。",
+          "description": "牧養材料六個系列 96 題，可閱讀、劃重點、全站搜尋，附詩歌。",
           "url": "https://green-pasture.pages.dev/",
           "id": "green-pasture",
           "icon": "img/sites/green-pasture.png"
@@ -226,6 +226,13 @@
           "url": "https://curd-honey-bible-journey.pages.dev/",
           "id": "curd-honey-bible-journey",
           "icon": "img/sites/curd-honey-bible-journey.png"
+        },
+        {
+          "title": "台灣人生時光機",
+          "description": "輸入出生年，沿著台灣的時間軸走一遍你的人生：解嚴、九二一、SARS、太陽花、疫情。",
+          "url": "https://taiwan-life-time-machine.pages.dev/",
+          "id": "taiwan-life-time-machine",
+          "icon": "img/sites/taiwan-life-time-machine.png"
         }
       ]
     },
