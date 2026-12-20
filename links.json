@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.20.3",
+    "version": "2026.12.20.4",
     "date": "2026/12/20"
   },
   "categories": [
@@ -192,6 +192,13 @@
           "url": "https://fulltime-weekly-report.pages.dev/",
           "id": "fulltime-weekly-report",
           "icon": "img/sites/fulltime-weekly-report.png"
+        },
+        {
+          "title": "LINE 活動行事曆",
+          "description": "用白話文或海報 AI 建立活動，連動 Google 日曆，並以 LINE 圖卡邀約回覆。",
+          "url": "https://line-calendar.pages.dev/",
+          "id": "line-calendar",
+          "icon": "img/sites/line-calendar.png"
         }
       ]
     },

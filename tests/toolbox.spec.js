@@ -17,7 +17,7 @@ const itemOrder = {
   info: ['privacy', 'terms'],
   bible: ['morning-revival-today-site', 'interlinear-bible'],
   church: ['forms-app-web', 'taichung-church-reports-site', 'global-prayer-globe', '2026-tcchlife-pyramid', '2026-twyp-chlife'],
-  'line-cards': ['line-signup', 'line-link-card', 'line-love-letter', 'line-prayer-wall', 'line-outreach', 'line-read-together', 'fulltime-weekly-report'],
+  'line-cards': ['line-signup', 'line-link-card', 'line-love-letter', 'line-prayer-wall', 'line-outreach', 'line-read-together', 'fulltime-weekly-report', 'line-calendar'],
   tools: ['pdb-workbench'],
   music: ['isaiahs-garden', 'numbered-score-studio'],
   family: ['family-story-365', 'gospel-tracts-animation', 'curd-honey-bible-journey'],
@@ -474,7 +474,7 @@ test.describe('台中全時間服事百寶箱', () => {
       expect(emoji.test(text), f).toBeFalsy();
     }
     const sw = fs.readFileSync(path.join(boxDir, 'sw.js'), 'utf8');
-    expect(sw).toMatch(/const CACHE = 'toolbox-v15'/);
+    expect(sw).toMatch(/const CACHE = 'toolbox-v20'/);
     const iconMap = JSON.parse(fs.readFileSync(path.join(boxDir, 'icons', 'map.json'), 'utf8'));
     expect(sw).toContain('icons/map.json');
     for (const file of Object.values(iconMap.byId)) {
