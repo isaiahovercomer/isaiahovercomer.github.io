@@ -27,7 +27,8 @@
     "message-reader": "message-reader.png",
     "bible-quiz-game": "bible-quiz-game.png",
     "lives-of-faith": "lives-of-faith.png",
-    "global-prayer-globe": "global-prayer-globe.png"
+    "global-prayer-globe": "global-prayer-globe.png",
+    "green-pasture": "green-pasture.png"
   },
   "byPath": {
     "/morning-revival-today-site": "morning-revival-today-site.png",
@@ -94,6 +95,7 @@
     "/lives-of-faith": "lives-of-faith.png",
     "isaiahovercomer.github.io/lives-of-faith": "lives-of-faith.png",
     "propaoverseas.pages.dev": "global-prayer-globe.png",
-    "full-time-growing.pages.dev": "full-time-growing.png"
+    "full-time-growing.pages.dev": "full-time-growing.png",
+    "green-pasture.pages.dev": "green-pasture.png"
   }
 }

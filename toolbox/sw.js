@@ -1,5 +1,5 @@
 // 快取本頁靜態檔及首頁連結資料；LIFF 連結、後端 API 與其他網址一律直接走網路。
-const CACHE = 'toolbox-v18';
+const CACHE = 'toolbox-v19';
 const FILES = [
   './',
   '../i18n.js',
@@ -24,6 +24,7 @@ const FILES = [
   'icons/lsm-outline-index.png',
   'icons/recovery-transcript.png',
   'icons/message-reader.png',
+  'icons/green-pasture.png',
   'icons/forms-app-web.png',
   'icons/2026-tcchlife-pyramid.png',
   'icons/2026-twyp-chlife.png',
