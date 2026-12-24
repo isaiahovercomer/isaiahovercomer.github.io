@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.24.3",
+    "version": "2026.12.24.4",
     "date": "2026/12/24"
   },
   "categories": [
@@ -52,7 +52,7 @@
         {
           "title": "聖經史地時間軸",
           "description": "拖動時間軸，看聖經歷史在地圖上展開：列國疆域、地名、事件與人物行程。",
-          "url": "https://bible-timeline-atlas.pages.dev/",
+          "url": "https://bible-timemap.pages.dev/",
           "id": "bible-atlas",
           "icon": "img/sites/bible-atlas.png"
         },
