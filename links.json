@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.24.4",
+    "version": "2026.12.24.5",
     "date": "2026/12/24"
   },
   "categories": [
@@ -137,6 +137,13 @@
           "url": "https://propaoverseas.pages.dev/",
           "id": "global-prayer-globe",
           "icon": "img/sites/global-prayer-globe.png"
+        },
+        {
+          "title": "適婚聖徒交通平台",
+          "description": "適婚聖徒填寫資料、交託服事的父老；系統只告訴您可以找哪一位父老交通。",
+          "url": "https://isaiahovercomer.github.io/marriage-fellowship/",
+          "id": "marriage-fellowship",
+          "icon": "img/sites/marriage-fellowship.png"
         },
         {
           "title": "全臺青年統計",
