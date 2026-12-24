@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.23.1",
-    "date": "2026/12/23"
+    "version": "2026.12.24.1",
+    "date": "2026/12/24"
   },
   "categories": [
     {
@@ -48,6 +48,13 @@
           "url": "https://message-reader.pages.dev/",
           "id": "message-reader",
           "icon": "img/sites/message-reader.png"
+        },
+        {
+          "title": "聖經史地時間軸",
+          "description": "拖動時間軸，看聖經歷史在地圖上展開：列國疆域、地名、事件與人物行程。",
+          "url": "https://bible-timeline-atlas.pages.dev/",
+          "id": "bible-atlas",
+          "icon": "img/sites/bible-atlas.png"
         },
         {
           "title": "青草地上－牧養家排材料庫",
