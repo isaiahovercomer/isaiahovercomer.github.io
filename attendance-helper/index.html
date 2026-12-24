@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1849A9">
-<title>點名小幫手</title>
-<meta name="description" content="聚會自助點名：LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。輔助點名系統介面（PWA）。">
+<title>主恢復的烏陵土明｜點名系統前端介面小幫手</title>
+<meta name="description" content="主恢復的烏陵土明｜點名系統前端介面小幫手：LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表（PWA）。">
 <link rel="icon" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
-<meta property="og:title" content="點名小幫手">
-<meta property="og:description" content="聚會到了，自己點一下就好。LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。">
+<meta property="og:title" content="主恢復的烏陵土明">
+<meta property="og:description" content="點名系統前端介面小幫手。LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。">
 <meta property="og:image" content="https://chlife-stat.pages.dev/og.png">
 <meta property="og:url" content="https://chlife-stat.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="點名小幫手">
-<meta name="twitter:description" content="聚會自助點名 PWA：LINE／Google 登入、掃永久 QR、依權限總覽。">
+<meta name="twitter:title" content="主恢復的烏陵土明">
+<meta name="twitter:description" content="點名系統前端介面小幫手 PWA：LINE／Google 登入、掃永久 QR、依權限總覽。">
 <meta name="twitter:image" content="https://chlife-stat.pages.dev/og.png">
 <style>
   :root{
@@ -64,6 +64,7 @@
   input,select{height:48px;width:100%;border:2px solid #98A2B3;border-radius:12px;padding:0 12px;font-size:16px;
     font-family:inherit;color:var(--ink);background:#fff}
   input::placeholder{color:#98A2B3}
+    .emblem60{width:60px;height:60px;border-radius:17px;overflow:hidden;box-shadow:0 8px 20px rgba(20,60,134,.28), inset 0 1px 0 rgba(255,255,255,.35)}
   .logo{width:60px;height:60px;border-radius:17px;background:linear-gradient(145deg,#2A63CC,#143C86);display:flex;align-items:center;justify-content:center;
     box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 8px 18px rgba(20,60,134,.3)}
   /* member check-in tiles */
@@ -126,7 +127,7 @@
    前端 + localStorage 資料層 + 永久 QR + 依權限隱藏頁面 + B 匯出
    寫回 chlife-stat.org = 可抽換的 syncAdapter（預設 B：匯出/人工覆核）
    ============================================================ */
-var VERSION="0.3.2";
+var VERSION="0.4.0";
 
 /* ====== 登入設定：填入你自己的「公開 ID」即啟用真實登入 ======
    LIFF_ID：LINE Developers → LINE Login channel → LIFF，端點網址填本頁網址
@@ -138,14 +139,14 @@ var CONFIG={ LIFF_ID:"2013415240-CtGuRHpd", GOOGLE_CLIENT_ID:"189929465847-o6g05
 /* ---------- i18n（介面語系，中／英切換） ---------- */
 var LANG = (function(){ try{return localStorage.getItem('att_lang')||'zh';}catch(e){return 'zh';} })();
 var I18N={
-  zh:{app:"點名小幫手",tagline:"聚會到了，自己點一下就好",
+  zh:{app:"主恢復的烏陵土明",tagline:"點名系統前端介面小幫手",
     nav_check:"點名",nav_scan:"掃碼",nav_photo:"合照",nav_zone:"小區",nav_me:"我",
     login_line:"用 LINE 登入",login_google:"用 Google 登入",demo:"示範身分（體驗不同權限）",
     week_this:"本週",week_last:"上週",done:"已同步",wait:"待上傳",notyet:"還沒點",
     my_check:"我的點名",overview:"總覽",qr:"聚會 QR code",review:"覆核與同步",addmember:"新增聖徒",
     myinfo:"我的資料",export:"匯出給點名系統",upload_now:"現在上傳",
     permanent:"永久碼，換週繼續掃",en:"EN"},
-  en:{app:"Check-in Helper",tagline:"Meeting's on — just tap once.",
+  en:{app:"Urim & Thummim",tagline:"Attendance system front-end helper",
     nav_check:"Check-in",nav_scan:"Scan",nav_photo:"Photo",nav_zone:"Group",nav_me:"Me",
     login_line:"Sign in with LINE",login_google:"Sign in with Google",demo:"Demo role (try each permission)",
     week_this:"This week",week_last:"Last week",done:"Synced",wait:"Pending",notyet:"Not yet",
@@ -398,6 +399,7 @@ function toast(msg){
   setTimeout(function(){if(_toast){_toast.remove();_toast=null;}},2200);
 }
 function tick(color){return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="'+(color||'#fff')+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+function emblem(px){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="'+px+'" height="'+px+'" style="display:block" role="img" aria-label="主恢復的烏陵土明"><defs><linearGradient id="uv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BD6"/><stop offset="1" stop-color="#123A86"/></linearGradient><radialGradient id="uv-glow" cx="50%" cy="40%" r="46%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="112" fill="url(#uv-bg)"/><rect width="512" height="512" rx="112" fill="url(#uv-glow)"/><circle cx="200" cy="110" r="13" fill="none" stroke="#E7C98A" stroke-width="9"/><circle cx="312" cy="110" r="13" fill="none" stroke="#E7C98A" stroke-width="9"/><rect x="146" y="122" width="220" height="268" rx="26" fill="#F4E8CB" stroke="#C39A4E" stroke-width="9"/><rect x="156" y="132" width="200" height="248" rx="18" fill="none" stroke="#8A6A2E" stroke-width="2" opacity="0.45"/><rect x="174.3" y="151.0" width="46.0" height="42.0" rx="10" fill="#E05B52" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 155.0 L202.9 155.0 L178.3 177.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="151.0" width="46.0" height="42.0" rx="10" fill="#F3C457" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 155.0 L261.5 155.0 L237.0 177.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="151.0" width="46.0" height="42.0" rx="10" fill="#37B07A" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 155.0 L320.2 155.0 L295.7 177.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="174.3" y="207.0" width="46.0" height="42.0" rx="10" fill="#3FBEC6" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 211.0 L202.9 211.0 L178.3 233.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="207.0" width="46.0" height="42.0" rx="10" fill="#3E7CE4" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 211.0 L261.5 211.0 L237.0 233.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="207.0" width="46.0" height="42.0" rx="10" fill="#EAF0FA" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 211.0 L320.2 211.0 L295.7 233.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="174.3" y="263.0" width="46.0" height="42.0" rx="10" fill="#E98A3A" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 267.0 L202.9 267.0 L178.3 289.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="263.0" width="46.0" height="42.0" rx="10" fill="#EFE7D2" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 267.0 L261.5 267.0 L237.0 289.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="263.0" width="46.0" height="42.0" rx="10" fill="#9B74D8" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 267.0 L320.2 267.0 L295.7 289.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="174.3" y="319.0" width="46.0" height="42.0" rx="10" fill="#2FA78E" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 323.0 L202.9 323.0 L178.3 345.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="319.0" width="46.0" height="42.0" rx="10" fill="#C26233" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 323.0 L261.5 323.0 L237.0 345.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="319.0" width="46.0" height="42.0" rx="10" fill="#63BE46" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 323.0 L320.2 323.0 L295.7 345.0 Z" fill="#FFFFFF" opacity="0.30"/></svg>';}
 function mname(m){return m;}
 
 /* ---------- 畫面 render ---------- */
@@ -424,9 +426,9 @@ function vLogin(app){
   if(CONFIG.LIFF_ID && !window.__liffResumed){ window.__liffResumed=true; liffAutoResume(); }
   var sc=el('div',{class:'screen pad-sm'});
   var hd=el('div',{class:'col',style:'align-items:center;text-align:center;gap:8px;margin:14px 0 4px'});
-  hd.appendChild(el('div',{class:'logo'},tick('#fff').replace('14','30').replace('14','30')));
+  hd.appendChild(el('div',{class:'emblem60'},emblem(60)));
   hd.appendChild(el('h1',{style:'font-size:30px;line-height:38px'},t('app')));
-  hd.appendChild(el('p',{class:'muted',style:'font-size:15px'},t('tagline')));
+  hd.appendChild(el('p',{style:'font-family:var(--serif);font-size:16px;letter-spacing:3px;color:#45618F;font-weight:700;margin-top:2px'},t('tagline')));
   sc.appendChild(hd);
   sc.appendChild(el('div',{style:'height:10px'}));
   var line=el('button',{class:'btn green'},
