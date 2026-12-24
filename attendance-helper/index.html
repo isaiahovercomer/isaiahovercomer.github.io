@@ -126,7 +126,7 @@
    前端 + localStorage 資料層 + 永久 QR + 依權限隱藏頁面 + B 匯出
    寫回 chlife-stat.org = 可抽換的 syncAdapter（預設 B：匯出/人工覆核）
    ============================================================ */
-var VERSION="0.3.1";
+var VERSION="0.3.2";
 
 /* ====== 登入設定：填入你自己的「公開 ID」即啟用真實登入 ======
    LIFF_ID：LINE Developers → LINE Login channel → LIFF，端點網址填本頁網址
@@ -328,16 +328,31 @@ function onRealLogin(provider,info){
   if(mid){ store.set('att_me_member',mid); go('check'); }
   else { store.set('att_me_member',null); go('pair'); }
 }
-function initGoogle(containerId){
-  if(!CONFIG.GOOGLE_CLIENT_ID) return;
-  function draw(){ try{
-    google.accounts.id.initialize({client_id:CONFIG.GOOGLE_CLIENT_ID,callback:function(resp){var p=decodeJwt(resp.credential);onRealLogin('google',{name:p.name,email:p.email,id:p.sub});}});
-    var c=document.getElementById(containerId);
-    if(c){c.innerHTML="";google.accounts.id.renderButton(c,{theme:'outline',size:'large',width:300,text:'signin_with',locale:(LANG==='en'?'en':'zh_TW')});}
-  }catch(e){} }
-  if(window.google&&google.accounts&&google.accounts.id) draw();
-  else loadScript('https://accounts.google.com/gsi/client',draw);
+/* Google 登入：自訂按鈕（與 LINE 鍵同款），走 OAuth2 取得個人資料 */
+var _gTokenClient=null;
+function googleLogin(){
+  if(!CONFIG.GOOGLE_CLIENT_ID){ doLogin('google'); return; }
+  function run(){ try{
+    if(!_gTokenClient){
+      _gTokenClient=google.accounts.oauth2.initTokenClient({
+        client_id:CONFIG.GOOGLE_CLIENT_ID,
+        scope:'openid email profile',
+        callback:function(resp){
+          if(!resp||!resp.access_token){ return; }
+          fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+resp.access_token}})
+            .then(function(r){return r.json();})
+            .then(function(info){ onRealLogin('google',{name:info.name,email:info.email,id:info.sub}); })
+            .catch(function(){ toast('Google 登入失敗'); });
+        }
+      });
+    }
+    _gTokenClient.requestAccessToken();
+  }catch(e){ toast('Google 登入失敗，改用示範'); doLogin('google'); } }
+  if(window.google&&google.accounts&&google.accounts.oauth2) run();
+  else loadScript('https://accounts.google.com/gsi/client',run);
 }
+/* 官方 Google 多彩 G 標誌 */
+function googleG(){return '<svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';}
 function liffLogin(){
   if(!CONFIG.LIFF_ID){ doLogin('line'); return; }
   function run(){ try{
@@ -418,16 +433,9 @@ function vLogin(app){
     '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 21l1.3-3.6C3.9 16 3 13.9 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"/></svg>'+t('login_line'));
   line.onclick=function(){ CONFIG.LIFF_ID?liffLogin():doLogin('line'); };
   sc.appendChild(line); sc.appendChild(el('div',{style:'height:10px'}));
-  if(CONFIG.GOOGLE_CLIENT_ID){
-    var gc=el('div',{id:'gbtn',style:'display:flex;justify-content:center'});
-    sc.appendChild(gc);
-    setTimeout(function(){initGoogle('gbtn');},0);
-  } else {
-    var g=el('button',{class:'btn ghost'},
-      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>'+t('login_google'));
-    g.onclick=function(){doLogin('google');};
-    sc.appendChild(g);
-  }
+  var g=el('button',{class:'btn ghost'}, googleG()+t('login_google'));
+  g.onclick=function(){ CONFIG.GOOGLE_CLIENT_ID?googleLogin():doLogin('google'); };
+  sc.appendChild(g);
 
   sc.appendChild(el('div',{style:'height:18px'}));
   var demo=el('div',{class:'card col gap10'});
