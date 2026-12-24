@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.24.2",
+    "version": "2026.12.24.3",
     "date": "2026/12/24"
   },
   "categories": [
@@ -96,6 +96,13 @@
       "id": "church",
       "title": "召會活動與報名",
       "items": [
+        {
+          "title": "點名小幫手",
+          "description": "聚會自助點名：LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。",
+          "url": "https://isaiahovercomer.github.io/attendance-helper/",
+          "id": "attendance-helper",
+          "icon": "img/sites/attendance-helper.png"
+        },
         {
           "title": "一生全時間長大",
           "description": "全時間每日晨興讀經、一週時間表與禱告簿，可和同伴一起操練。",
