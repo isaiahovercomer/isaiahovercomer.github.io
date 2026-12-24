@@ -1,14 +1,24 @@
 {
-  "name": "點名小幫手",
-  "short_name": "點名",
-  "description": "聚會自助點名：LINE／Google 登入、掃永久 QR、依權限總覽。",
+  "name": "主恢復的烏陵土明",
+  "short_name": "烏陵土明",
+  "description": "點名系統前端介面小幫手（PWA）",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "background_color": "#F4F6FA",
   "theme_color": "#1849A9",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

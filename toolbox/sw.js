@@ -1,5 +1,5 @@
 // 快取本頁靜態檔及首頁連結資料；LIFF 連結、後端 API 與其他網址一律直接走網路。
-const CACHE = 'toolbox-v24';
+const CACHE = 'toolbox-v26';
 const FILES = [
   './',
   '../i18n.js',
@@ -51,6 +51,7 @@ const FILES = [
   'icons/bible-quiz-game.png',
   'icons/lives-of-faith.png',
   'icons/global-prayer-globe.png',
+  'icons/marriage-fellowship.png',
 ];
 const URLS = new Set(FILES.map((f) => new URL(f, self.registration.scope).href));
 

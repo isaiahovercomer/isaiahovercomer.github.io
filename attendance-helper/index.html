@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1849A9">
-<title>點名小幫手</title>
-<meta name="description" content="聚會自助點名：LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。輔助點名系統介面（PWA）。">
+<title>主恢復的烏陵土明｜點名系統前端介面小幫手</title>
+<meta name="description" content="主恢復的烏陵土明｜點名系統前端介面小幫手：LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表（PWA）。">
 <link rel="icon" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
-<meta property="og:title" content="點名小幫手">
-<meta property="og:description" content="聚會到了，自己點一下就好。LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。">
+<meta property="og:title" content="主恢復的烏陵土明">
+<meta property="og:description" content="點名系統前端介面小幫手。LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。">
 <meta property="og:image" content="https://chlife-stat.pages.dev/og.png">
 <meta property="og:url" content="https://chlife-stat.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="點名小幫手">
-<meta name="twitter:description" content="聚會自助點名 PWA：LINE／Google 登入、掃永久 QR、依權限總覽。">
+<meta name="twitter:title" content="主恢復的烏陵土明">
+<meta name="twitter:description" content="點名系統前端介面小幫手 PWA：LINE／Google 登入、掃永久 QR、依權限總覽。">
 <meta name="twitter:image" content="https://chlife-stat.pages.dev/og.png">
 <style>
   :root{
@@ -64,6 +64,7 @@
   input,select{height:48px;width:100%;border:2px solid #98A2B3;border-radius:12px;padding:0 12px;font-size:16px;
     font-family:inherit;color:var(--ink);background:#fff}
   input::placeholder{color:#98A2B3}
+    .emblem60{width:60px;height:60px;border-radius:17px;overflow:hidden;box-shadow:0 8px 20px rgba(20,60,134,.28), inset 0 1px 0 rgba(255,255,255,.35)}
   .logo{width:60px;height:60px;border-radius:17px;background:linear-gradient(145deg,#2A63CC,#143C86);display:flex;align-items:center;justify-content:center;
     box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 8px 18px rgba(20,60,134,.3)}
   /* member check-in tiles */
@@ -131,14 +132,14 @@
    前端 + localStorage 資料層 + 永久 QR + 依權限隱藏頁面 + B 匯出
    寫回 chlife-stat.org = 可抽換的 syncAdapter（預設 B：匯出/人工覆核）
    ============================================================ */
-var VERSION="0.3.0";
+var VERSION="0.4.0";
 
 /* ====== 登入設定：填入你自己的「公開 ID」即啟用真實登入 ======
    LIFF_ID：LINE Developers → LINE Login channel → LIFF，端點網址填本頁網址
    GOOGLE_CLIENT_ID：Google Cloud → OAuth 用戶端（網頁），授權來源填本站網域
    兩者都是公開 ID，可放前端；Channel Secret／Client Secret 不要放這裡。
    留空則使用示範登入。 */
-var CONFIG={ LIFF_ID:"", GOOGLE_CLIENT_ID:"" };
+var CONFIG={ LIFF_ID:"2013415240-CtGuRHpd", GOOGLE_CLIENT_ID:"189929465847-o6g05rptvpj8meqc5o08np6l2ul2q74q.apps.googleusercontent.com" };
 
 /* ---------- i18n（介面語系，中／英切換） ---------- */
 /* 有手動選擇（att_lang）就用；沒有則依系統首選語言：zh 開頭→繁中，其他→英文 */
@@ -150,7 +151,7 @@ function detectLang(){
 }
 var LANG = detectLang();
 var I18N={
-  zh:{app:"點名小幫手",tagline:"聚會到了，自己點一下就好",
+  zh:{app:"主恢復的烏陵土明",tagline:"點名系統前端介面小幫手",
     nav_check:"點名",nav_scan:"掃碼",nav_photo:"合照",nav_zone:"小區",nav_me:"我",
     login_line:"用 LINE 登入",login_google:"用 Google 登入",demo:"示範身分（體驗不同權限）",
     week_this:"本週",week_last:"上週",done:"已同步",wait:"待上傳",notyet:"還沒點",
@@ -158,9 +159,9 @@ var I18N={
     myinfo:"我的資料",export:"匯出給點名系統",upload_now:"現在上傳",
     permanent:"永久碼，換週繼續掃",nav_qr:"聚會 QR code",nav_review:"覆核與同步",nav_add:"新增聖徒",
     lang_aria:"切換語言 中 / EN"},
-  en:{app:"Check-in Helper",tagline:"When the meeting starts, just check yourself in.",
-    nav_check:"Check-in",nav_scan:"Scan",nav_photo:"Photo",nav_zone:"Area",nav_me:"Me",
-    login_line:"Sign in with LINE",login_google:"Sign in with Google",demo:"Demo accounts (try each permission level)",
+  en:{app:"Urim & Thummim",tagline:"Attendance system front-end helper",
+    nav_check:"Check-in",nav_scan:"Scan",nav_photo:"Photo",nav_zone:"Group",nav_me:"Me",
+    login_line:"Sign in with LINE",login_google:"Sign in with Google",demo:"Demo role (try each permission)",
     week_this:"This week",week_last:"Last week",done:"Synced",wait:"Pending",notyet:"Not yet",
     my_check:"My check-in",overview:"Overview",qr:"Meeting QR code",review:"Review & sync",addmember:"Add a saint",
     myinfo:"My profile",export:"Export to system",upload_now:"Upload now",
@@ -356,16 +357,31 @@ function onRealLogin(provider,info){
   if(mid){ store.set('att_me_member',mid); go('check'); }
   else { store.set('att_me_member',null); go('pair'); }
 }
-function initGoogle(containerId){
-  if(!CONFIG.GOOGLE_CLIENT_ID) return;
-  function draw(){ try{
-    google.accounts.id.initialize({client_id:CONFIG.GOOGLE_CLIENT_ID,callback:function(resp){var p=decodeJwt(resp.credential);onRealLogin('google',{name:p.name,email:p.email,id:p.sub});}});
-    var c=document.getElementById(containerId);
-    if(c){c.innerHTML="";google.accounts.id.renderButton(c,{theme:'outline',size:'large',width:300,text:'signin_with',locale:(LANG==='en'?'en':'zh_TW')});}
-  }catch(e){} }
-  if(window.google&&google.accounts&&google.accounts.id) draw();
-  else loadScript('https://accounts.google.com/gsi/client',draw);
+/* Google 登入：自訂按鈕（與 LINE 鍵同款），走 OAuth2 取得個人資料 */
+var _gTokenClient=null;
+function googleLogin(){
+  if(!CONFIG.GOOGLE_CLIENT_ID){ doLogin('google'); return; }
+  function run(){ try{
+    if(!_gTokenClient){
+      _gTokenClient=google.accounts.oauth2.initTokenClient({
+        client_id:CONFIG.GOOGLE_CLIENT_ID,
+        scope:'openid email profile',
+        callback:function(resp){
+          if(!resp||!resp.access_token){ return; }
+          fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+resp.access_token}})
+            .then(function(r){return r.json();})
+            .then(function(info){ onRealLogin('google',{name:info.name,email:info.email,id:info.sub}); })
+            .catch(function(){ toast('Google 登入失敗'); });
+        }
+      });
+    }
+    _gTokenClient.requestAccessToken();
+  }catch(e){ toast('Google 登入失敗，改用示範'); doLogin('google'); } }
+  if(window.google&&google.accounts&&google.accounts.oauth2) run();
+  else loadScript('https://accounts.google.com/gsi/client',run);
 }
+/* 官方 Google 多彩 G 標誌 */
+function googleG(){return '<svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';}
 function liffLogin(){
   if(!CONFIG.LIFF_ID){ doLogin('line'); return; }
   function run(){ try{
@@ -411,6 +427,7 @@ function toast(msg){
   setTimeout(function(){if(_toast){_toast.remove();_toast=null;}},2200);
 }
 function tick(color){return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="'+(color||'#fff')+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+function emblem(px){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="'+px+'" height="'+px+'" style="display:block" role="img" aria-label="主恢復的烏陵土明"><defs><linearGradient id="uv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BD6"/><stop offset="1" stop-color="#123A86"/></linearGradient><radialGradient id="uv-glow" cx="50%" cy="40%" r="46%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="112" fill="url(#uv-bg)"/><rect width="512" height="512" rx="112" fill="url(#uv-glow)"/><circle cx="200" cy="110" r="13" fill="none" stroke="#E7C98A" stroke-width="9"/><circle cx="312" cy="110" r="13" fill="none" stroke="#E7C98A" stroke-width="9"/><rect x="146" y="122" width="220" height="268" rx="26" fill="#F4E8CB" stroke="#C39A4E" stroke-width="9"/><rect x="156" y="132" width="200" height="248" rx="18" fill="none" stroke="#8A6A2E" stroke-width="2" opacity="0.45"/><rect x="174.3" y="151.0" width="46.0" height="42.0" rx="10" fill="#E05B52" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 155.0 L202.9 155.0 L178.3 177.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="151.0" width="46.0" height="42.0" rx="10" fill="#F3C457" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 155.0 L261.5 155.0 L237.0 177.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="151.0" width="46.0" height="42.0" rx="10" fill="#37B07A" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 155.0 L320.2 155.0 L295.7 177.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="174.3" y="207.0" width="46.0" height="42.0" rx="10" fill="#3FBEC6" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 211.0 L202.9 211.0 L178.3 233.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="207.0" width="46.0" height="42.0" rx="10" fill="#3E7CE4" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 211.0 L261.5 211.0 L237.0 233.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="207.0" width="46.0" height="42.0" rx="10" fill="#EAF0FA" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 211.0 L320.2 211.0 L295.7 233.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="174.3" y="263.0" width="46.0" height="42.0" rx="10" fill="#E98A3A" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 267.0 L202.9 267.0 L178.3 289.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="263.0" width="46.0" height="42.0" rx="10" fill="#EFE7D2" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 267.0 L261.5 267.0 L237.0 289.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="263.0" width="46.0" height="42.0" rx="10" fill="#9B74D8" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 267.0 L320.2 267.0 L295.7 289.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="174.3" y="319.0" width="46.0" height="42.0" rx="10" fill="#2FA78E" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M178.3 323.0 L202.9 323.0 L178.3 345.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="233.0" y="319.0" width="46.0" height="42.0" rx="10" fill="#C26233" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M237.0 323.0 L261.5 323.0 L237.0 345.0 Z" fill="#FFFFFF" opacity="0.30"/><rect x="291.7" y="319.0" width="46.0" height="42.0" rx="10" fill="#63BE46" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/><path d="M295.7 323.0 L320.2 323.0 L295.7 345.0 Z" fill="#FFFFFF" opacity="0.30"/></svg>';}
 function mname(m){return m;}
 
 /* ---------- 畫面 render ---------- */
@@ -439,25 +456,18 @@ function vLogin(app){
   if(CONFIG.LIFF_ID && !window.__liffResumed){ window.__liffResumed=true; liffAutoResume(); }
   var sc=el('div',{class:'screen pad-sm'});
   var hd=el('div',{class:'col',style:'align-items:center;text-align:center;gap:8px;margin:14px 0 4px'});
-  hd.appendChild(el('div',{class:'logo'},tick('#fff').replace('14','30').replace('14','30')));
+  hd.appendChild(el('div',{class:'emblem60'},emblem(60)));
   hd.appendChild(el('h1',{style:'font-size:30px;line-height:38px'},t('app')));
-  hd.appendChild(el('p',{class:'muted',style:'font-size:15px'},t('tagline')));
+  hd.appendChild(el('p',{style:'font-family:var(--serif);font-size:16px;letter-spacing:3px;color:#45618F;font-weight:700;margin-top:2px'},t('tagline')));
   sc.appendChild(hd);
   sc.appendChild(el('div',{style:'height:10px'}));
   var line=el('button',{class:'btn green'},
     '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 21l1.3-3.6C3.9 16 3 13.9 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"/></svg>'+t('login_line'));
   line.onclick=function(){ CONFIG.LIFF_ID?liffLogin():doLogin('line'); };
   sc.appendChild(line); sc.appendChild(el('div',{style:'height:10px'}));
-  if(CONFIG.GOOGLE_CLIENT_ID){
-    var gc=el('div',{id:'gbtn',style:'display:flex;justify-content:center'});
-    sc.appendChild(gc);
-    setTimeout(function(){initGoogle('gbtn');},0);
-  } else {
-    var g=el('button',{class:'btn ghost'},
-      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>'+t('login_google'));
-    g.onclick=function(){doLogin('google');};
-    sc.appendChild(g);
-  }
+  var g=el('button',{class:'btn ghost'}, googleG()+t('login_google'));
+  g.onclick=function(){ CONFIG.GOOGLE_CLIENT_ID?googleLogin():doLogin('google'); };
+  sc.appendChild(g);
 
   sc.appendChild(el('div',{style:'height:18px'}));
   var demo=el('div',{class:'card col gap10'});

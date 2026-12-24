@@ -79,11 +79,11 @@ test('手動切換會記住，並優先於系統語言', async () => {
   assert.strictEqual(await page.evaluate(() => localStorage.getItem('att_lang')), 'zh');
   await page.reload();
   assert.strictEqual(await htmlLang(page), 'zh-Hant');
-  assert.strictEqual(await page.title(), '點名小幫手');
+  assert.strictEqual(await page.title(), '主恢復的烏陵土明');
   await toggle.click();
   await page.reload();
   assert.strictEqual(await htmlLang(page), 'en');
-  assert.strictEqual(await page.title(), 'Check-in Helper');
+  assert.strictEqual(await page.title(), 'Urim & Thummim');
   assert.deepStrictEqual(errors, []);
   await context.close();
 });

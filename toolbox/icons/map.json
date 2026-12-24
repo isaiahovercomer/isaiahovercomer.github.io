@@ -29,6 +29,7 @@
     "bible-quiz-game": "bible-quiz-game.png",
     "lives-of-faith": "lives-of-faith.png",
     "global-prayer-globe": "global-prayer-globe.png",
+    "marriage-fellowship": "marriage-fellowship.png",
     "green-pasture": "green-pasture.png",
     "line-calendar": "line-calendar.png",
     "album-keeper": "album-keeper.png"
@@ -105,6 +106,9 @@
     "green-pasture.pages.dev": "green-pasture.png",
     "line-calendar.pages.dev": "line-calendar.png",
     "album-keeper.pages.dev": "album-keeper.png",
-    "isaiahovercomer.github.io/photo-tidy": "album-keeper.png"
+    "isaiahovercomer.github.io/photo-tidy": "album-keeper.png",
+    "/marriage-fellowship": "marriage-fellowship.png",
+    "isaiahovercomer.github.io/marriage-fellowship": "marriage-fellowship.png",
+    "greatmystery.pages.dev": "marriage-fellowship.png"
   }
 }
