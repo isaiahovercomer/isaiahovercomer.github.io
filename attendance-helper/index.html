@@ -113,7 +113,12 @@
   .facecircle{width:50px;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center}
   .facecircle.done{background:var(--blue)}
   .facecircle.todo{border:2px dashed var(--sub);background:#fff}
-  .langbtn{position:absolute;top:14px;right:14px;height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--ink);z-index:5}
+  .langbar{display:flex;justify-content:flex-end;padding:10px 14px 0}
+  .langbtn{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #98A2B3;background:#fff;font-size:15px;font-weight:700;line-height:1.2;color:var(--ink)}
+  .langbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .langbar + .screen{padding-top:8px}
+  .tile .tname{overflow-wrap:anywhere}
+  nav.tab a span{text-align:center;line-height:13px;padding:0 2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -136,7 +141,14 @@ var VERSION="0.3.0";
 var CONFIG={ LIFF_ID:"", GOOGLE_CLIENT_ID:"" };
 
 /* ---------- i18n（介面語系，中／英切換） ---------- */
-var LANG = (function(){ try{return localStorage.getItem('att_lang')||'zh';}catch(e){return 'zh';} })();
+/* 有手動選擇（att_lang）就用；沒有則依系統首選語言：zh 開頭→繁中，其他→英文 */
+function detectLang(){
+  try{var saved=localStorage.getItem('att_lang'); if(saved==='zh'||saved==='en') return saved;}catch(e){}
+  var n=window.navigator||{};
+  var first=(n.languages&&n.languages[0])||n.language||'';
+  return /^zh/i.test(first)?'zh':'en';
+}
+var LANG = detectLang();
 var I18N={
   zh:{app:"點名小幫手",tagline:"聚會到了，自己點一下就好",
     nav_check:"點名",nav_scan:"掃碼",nav_photo:"合照",nav_zone:"小區",nav_me:"我",
@@ -144,16 +156,24 @@ var I18N={
     week_this:"本週",week_last:"上週",done:"已同步",wait:"待上傳",notyet:"還沒點",
     my_check:"我的點名",overview:"總覽",qr:"聚會 QR code",review:"覆核與同步",addmember:"新增聖徒",
     myinfo:"我的資料",export:"匯出給點名系統",upload_now:"現在上傳",
-    permanent:"永久碼，換週繼續掃",en:"EN"},
-  en:{app:"Check-in Helper",tagline:"Meeting's on — just tap once.",
-    nav_check:"Check-in",nav_scan:"Scan",nav_photo:"Photo",nav_zone:"Group",nav_me:"Me",
-    login_line:"Sign in with LINE",login_google:"Sign in with Google",demo:"Demo role (try each permission)",
+    permanent:"永久碼，換週繼續掃",nav_qr:"聚會 QR code",nav_review:"覆核與同步",nav_add:"新增聖徒",
+    lang_aria:"切換語言 中 / EN"},
+  en:{app:"Check-in Helper",tagline:"When the meeting starts, just check yourself in.",
+    nav_check:"Check-in",nav_scan:"Scan",nav_photo:"Photo",nav_zone:"Area",nav_me:"Me",
+    login_line:"Sign in with LINE",login_google:"Sign in with Google",demo:"Demo accounts (try each permission level)",
     week_this:"This week",week_last:"Last week",done:"Synced",wait:"Pending",notyet:"Not yet",
-    my_check:"My check-in",overview:"Overview",qr:"Meeting QR code",review:"Review & sync",addmember:"Add saint",
+    my_check:"My check-in",overview:"Overview",qr:"Meeting QR code",review:"Review & sync",addmember:"Add a saint",
     myinfo:"My profile",export:"Export to system",upload_now:"Upload now",
-    permanent:"Permanent code — keeps working each week",en:"中"}
+    permanent:"It's a permanent code that keeps working every week",nav_qr:"QR code",nav_review:"Review",nav_add:"Add",
+    lang_aria:"Switch language 中 / EN"}
 };
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.zh[k]||k;}
+/* 行內字串：L('中文','English') */
+function L(zh,en){return LANG==='en'?en:zh;}
+function applyLang(){
+  document.documentElement.lang=(LANG==='en'?'en':'zh-Hant');
+  document.title=t('app');
+}
 function toggleLang(){LANG=(LANG==='zh'?'en':'zh');try{localStorage.setItem('att_lang',LANG);}catch(e){} render();}
 
 /* ---------- 資料層（localStorage，附記憶體備援） ---------- */
@@ -169,8 +189,14 @@ var DL=null;
 
 /* 啟用中的點名項目（對齊點名系統） */
 var MEETINGS=["主日","禱告","家聚會出訪","家聚會受訪","小排","晨興","福音出訪","生命讀經","兒童排"];
-var MEETINGS_EN={"主日":"Lord's Day","禱告":"Prayer","家聚會出訪":"HM visit","家聚會受訪":"HM hosted","小排":"Small grp","晨興":"Morning","福音出訪":"Gospel","生命讀經":"Life-study","兒童排":"Children"};
+var MEETINGS_EN={"主日":"Lord's Day","禱告":"Prayer","家聚會出訪":"Visiting homes","家聚會受訪":"Visited at home","小排":"Small group","晨興":"Morning revival","福音出訪":"Gospel visit","生命讀經":"Life-study","兒童排":"Children's mtg"};
 var GROUPS=["學齡前","國小","國中","高中","大學","青職","青壯","中壯","年長"];
+/* 固定選項的英文顯示（存檔與匯出的值維持中文，與點名系統一致） */
+var OPTION_EN={"學齡前":"Preschool","國小":"Elementary","國中":"Junior high","高中":"High school","大學":"College",
+  "青職":"Young working","青壯":"Young adult","中壯":"Middle-aged","年長":"Senior",
+  "弟兄":"Brother","姊妹":"Sister","聖徒":"Saint","福音朋友":"Gospel friend",
+  "本地受浸":"Baptized locally","外地受浸":"Baptized elsewhere"};
+function lbl(v){return LANG==='en'?(MEETINGS_EN[v]||OPTION_EN[v]||v):v;}
 var DEFAULT_DAY={ "主日":0, "禱告":2 }; // 星期日=0 預設主日；星期二=2 預設禱告
 
 /* ISO 週（週一～週日），與點名系統一致 */
@@ -194,7 +220,7 @@ function weekRange(year,week){
   return {mon:mon,sun:sun};
 }
 function fmtMD(d){return (d.getUTCMonth()+1)+"/"+d.getUTCDate();}
-function weekLabel(y,w){var r=weekRange(y,w);return "第 "+w+" 週 "+fmtMD(r.mon)+"–"+fmtMD(r.sun);}
+function weekLabel(y,w){var r=weekRange(y,w);return L("第 "+w+" 週 ","Week "+w+" · ")+fmtMD(r.mon)+"–"+fmtMD(r.sun);}
 function nowWeek(){return isoWeek(new Date());}
 
 /* ---------- 種子資料：會所 → 大區 → 小區 → 排 ---------- */
@@ -273,6 +299,8 @@ var DEMO_ACCOUNTS=[
   {id:"a3",name:"小區負責（民生）",level:"xiao",scopeId:"x11",role:"admin"},
   {id:"a4",name:"陳恩典（弟兄，只點自己）",level:"member",scopeId:null,role:"member"}
 ];
+/* 示範帳號按鈕的英文顯示（session 內的 name 不變） */
+var DEMO_EN={a1:"簡晨光 (church admin)",a2:"District leader (一大區)",a3:"Area leader (民生)",a4:"陳恩典 (brother, self check-in only)"};
 var LEVEL_RANK={church:3,daq:2,xiao:1,pai:1,member:0};
 function session(){return store.get('att_session',null);}
 function setSession(s){store.set('att_session',s);}
@@ -344,7 +372,7 @@ function liffLogin(){
     liff.init({liffId:CONFIG.LIFF_ID}).then(function(){
       if(!liff.isLoggedIn()){ liff.login({redirectUri:location.href}); return; }
       liff.getProfile().then(function(pf){ onRealLogin('line',{name:pf.displayName,id:pf.userId}); });
-    }).catch(function(){ toast('LINE 登入失敗，改用示範'); doLogin('line'); });
+    }).catch(function(){ toast(L('LINE 登入失敗，改用示範','LINE sign-in failed. Using demo sign-in instead.')); doLogin('line'); });
   }catch(e){ doLogin('line'); } }
   if(window.liff) run(); else loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js',run);
 }
@@ -391,15 +419,17 @@ function render(){
   var app=document.getElementById('app');
   var nav=document.getElementById('nav');
   app.innerHTML=""; nav.innerHTML="";
+  applyLang();
   var r=currentRoute();
   var s=session();
   if(!s && r.name!=='login'){ go('login'); return; }
+  // 語言鈕（中 / EN）
+  var bar=el('div',{class:'langbar'});
+  var lang=el('button',{type:'button',class:'langbtn','data-lang-toggle':'','aria-label':t('lang_aria')},'中 / EN');
+  lang.onclick=toggleLang; bar.appendChild(lang); app.appendChild(bar);
   var views={login:vLogin,pair:vPair,check:vCheck,scan:vScan,photo:vPhoto,me:vMe,
     zone:vZone,qr:vQR,review:vReview,add:vAdd};
   (views[r.name]||vLogin)(app,r.args);
-  // 語言鈕
-  var lang=el('button',{class:'langbtn'},t('en'));
-  lang.onclick=toggleLang; app.appendChild(lang);
   // 底部導覽（依權限）
   if(s && r.name!=='login') buildNav(nav,r.name,s);
 }
@@ -434,16 +464,16 @@ function vLogin(app){
   demo.appendChild(el('label',null,t('demo')));
   DEMO_ACCOUNTS.forEach(function(a){
     var b=el('button',{class:'btn ghost',style:'justify-content:space-between;height:48px;font-size:15px'},
-      '<span>'+a.name+'</span><span style="color:#98A2B3">›</span>');
+      '<span>'+(LANG==='en'?DEMO_EN[a.id]:a.name)+'</span><span style="color:#98A2B3" aria-hidden="true">›</span>');
     b.onclick=function(){ pickDemo(a); };
     demo.appendChild(b);
   });
   sc.appendChild(demo);
 
-  var reset=el('button',{class:'tiny',style:'margin-top:14px;color:#98A2B3;text-decoration:underline;align-self:center'},'重設示範資料');
-  reset.onclick=function(){ store.set('att_seed_v',0); try{localStorage.removeItem('att_session');localStorage.removeItem('att_me_member');}catch(e){} seed(); toast('已重設'); };
+  var reset=el('button',{class:'tiny',style:'margin-top:14px;color:#98A2B3;text-decoration:underline;align-self:center'},L('重設示範資料','Reset demo data'));
+  reset.onclick=function(){ store.set('att_seed_v',0); try{localStorage.removeItem('att_session');localStorage.removeItem('att_me_member');}catch(e){} seed(); toast(L('已重設','Demo data reset')); };
   sc.appendChild(reset);
-  sc.appendChild(el('div',{class:'foot'},'輔助介面，非點名系統官方功能 · v'+VERSION));
+  sc.appendChild(el('div',{class:'foot'},L('輔助介面，非點名系統官方功能','A helper interface, not an official feature of the attendance system')+' · v'+VERSION));
   app.appendChild(sc);
 }
 function doLogin(provider){
@@ -468,9 +498,9 @@ function pickDemo(a){
 function vPair(app){
   var s=session();
   var sc=el('div',{class:'screen pad-sm col gap16'});
-  sc.appendChild(el('p',{class:'tiny',style:'color:var(--blue);font-weight:700'},'示範小區 · 第 2 步'));
-  sc.appendChild(el('h1',null,'名單上哪一位是你？'));
-  sc.appendChild(el('p',{class:'muted'},'依你的名稱「'+(s.name||'')+'」找到這幾位，請選一位。'));
+  sc.appendChild(el('p',{class:'tiny',style:'color:var(--blue);font-weight:700'},L('示範小區 · 第 2 步','Demo area · Step 2')));
+  sc.appendChild(el('h1',null,L('名單上哪一位是你？','Which one on the roster is you?')));
+  sc.appendChild(el('p',{class:'muted'},L('依你的名稱「'+(s.name||'')+'」找到這幾位，請選一位。','We found these people matching your name “'+(s.name||'')+'”. Please pick one.')));
   var cand=getMembers().slice(0,3);
   var box=el('div',{class:'col gap10'});
   var picked={id:cand[0].id};
@@ -480,8 +510,8 @@ function vPair(app){
       var on=picked.id===m.id;
       var b=el('button',{class:'tile'+(on?' on':''),style:'height:68px'});
       b.innerHTML='<span class="mark">'+(on?tick(on?'#1849A9':'#fff'):'')+'</span>'+
-        '<span class="col" style="flex:1"><span class="tname">'+m.name+'</span><span class="tsub">'+m.xiao+' · '+m.pai+' · '+m.sex+'</span></span>'+
-        '<span class="pill" style="background:#fff;border:1px solid #98A2B3;color:#344054">'+(i===0?'名字相同':'名字相近')+'</span>';
+        '<span class="col" style="flex:1"><span class="tname">'+m.name+'</span><span class="tsub">'+m.xiao+' · '+m.pai+' · '+lbl(m.sex)+'</span></span>'+
+        '<span class="pill" style="background:#fff;border:1px solid #98A2B3;color:#344054">'+(i===0?L('名字相同','Same name'):L('名字相近','Similar name'))+'</span>';
       b.querySelector('.mark').innerHTML=on?tick('#1849A9'):'';
       b.onclick=function(){picked.id=m.id;draw();};
       box.appendChild(b);
@@ -490,15 +520,15 @@ function vPair(app){
   draw();
   sc.appendChild(box);
   var g=el('div',{class:'grid2'});
-  var b1=el('button',{class:'btn ghost sm',style:'width:100%'},'搜尋其他名字');
-  var b2=el('button',{class:'btn ghost sm',style:'width:100%'},'名單上沒有我');
+  var b1=el('button',{class:'btn ghost sm',style:'width:100%'},L('搜尋其他名字','Search other names'));
+  var b2=el('button',{class:'btn ghost sm',style:'width:100%'},L('名單上沒有我','I’m not listed'));
   b2.onclick=function(){go('me');};
   g.appendChild(b1);g.appendChild(b2); sc.appendChild(g);
   var info=el('div',{class:'card col gap12'});
-  info.innerHTML='<div class="row"><span class="pill ok">你確認</span><span class="muted">選出自己的名字</span></div>'+
-    '<div class="row"><span class="pill warn">區負責覆核</span><span class="muted">通過後才算連結成功</span></div>';
+  info.innerHTML='<div class="row"><span class="pill ok">'+L('你確認','You confirm')+'</span><span class="muted">'+L('選出自己的名字','Pick your own name')+'</span></div>'+
+    '<div class="row"><span class="pill warn">'+L('區負責覆核','Leader reviews')+'</span><span class="muted">'+L('通過後才算連結成功','The link is complete once approved')+'</span></div>';
   sc.appendChild(info);
-  var submit=el('button',{class:'btn'},'就是我，送出確認');
+  var submit=el('button',{class:'btn'},L('就是我，送出確認','That’s me — submit'));
   submit.onclick=function(){
     var m=getMembers().filter(function(x){return x.id===picked.id;})[0];
     var pend=store.get('att_pending',[]);
@@ -508,11 +538,11 @@ function vPair(app){
     var ss=session();
     if(ss&&ss.provider){var map=store.get('att_bindmap',{});map[bindKey(ss.provider,ss.extId)]=m.id;store.set('att_bindmap',map);}
     setSession({id:ss?ss.id:"guest",name:ss.name,level:"member",role:"member",provider:ss.provider,extId:ss?ss.extId:"",pendingName:m.name});
-    toast('已送出，等區負責弟兄覆核');
+    toast(L('已送出，等區負責弟兄覆核','Submitted. Waiting for a leader to review.'));
     go('check');
   };
   sc.appendChild(submit);
-  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},'這裡只會看到姓名和所在的排，看不到別人的電話、生日等資料。'));
+  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},L('這裡只會看到姓名和所在的排，看不到別人的電話、生日等資料。','You can only see names and groups here — not other people’s phone numbers, birthdays, or other details.')));
   app.appendChild(sc);
 }
 
@@ -525,10 +555,10 @@ function vCheck(app){
   var state=store.get('att_check_week',null)||{y:nw.year,w:nw.week};
   var isThis=(state.y===nw.year&&state.w===nw.week);
   var head=el('div',{class:'row'});
-  head.innerHTML='<div class="col" style="flex:1"><h1>'+t('my_check')+'</h1><div class="tiny">'+(me?me.name+' · '+me.xiao+' '+me.pai:'尚未配對')+'</div></div>';
+  head.innerHTML='<div class="col" style="flex:1"><h1>'+t('my_check')+'</h1><div class="tiny">'+(me?me.name+' · '+me.xiao+' '+me.pai:L('尚未配對','Not linked yet'))+'</div></div>';
   var att=getAtt();
   var waiting=0; MEETINGS.forEach(function(ty){var k=attKey(meId,ty,state.y,state.w);if(att[k]&&att[k].status==='wait')waiting++;});
-  var pill=el('span',{class:'pill'+(waiting?' warn':' ok'),style:'margin-right:46px'}, waiting?('待上傳 '+waiting):'已同步');
+  var pill=el('span',{class:'pill'+(waiting?' warn':' ok')}, waiting?(t('wait')+' '+waiting):t('done'));
   head.appendChild(pill);
   sc.appendChild(head);
 
@@ -546,7 +576,7 @@ function vCheck(app){
 
   if(!isThis){
     sc.appendChild(el('div',{class:'card',style:'background:var(--amber-bg);border-color:var(--amber);color:#7A2710;font-size:14px;line-height:21px'},
-      '<b>正在補點上週。</b>補點會改到已統計的數字，區負責弟兄會收到通知。'));
+      L('<b>正在補點上週。</b>補點會改到已統計的數字，區負責弟兄會收到通知。','<b>You’re filling in last week.</b> This changes numbers already counted, so your leader will be notified.')));
   }
 
   // 九宮格
@@ -558,7 +588,7 @@ function vCheck(app){
     var tile=el('button',{class:'tile'+(on?' on':'')});
     var sub=rec?(rec.status==='done'?t('done'):t('wait')):t('notyet');
     tile.innerHTML='<span class="mark">'+(on?tick('#1849A9'):'')+'</span>'+
-      '<span class="col" style="min-width:0"><span class="tname">'+(LANG==='en'?MEETINGS_EN[ty]:ty)+'</span><span class="tsub">'+sub+'</span></span>';
+      '<span class="col" style="min-width:0"><span class="tname">'+lbl(ty)+'</span><span class="tsub">'+sub+'</span></span>';
     tile.onclick=function(){
       var a=getAtt();
       if(a[k]){delete a[k];}
@@ -569,10 +599,10 @@ function vCheck(app){
   });
   var cnt=0;MEETINGS.forEach(function(ty){if(att[attKey(meId,ty,state.y,state.w)])cnt++;});
   var box=el('div',{class:'tile',style:'border-style:dashed;justify-content:center;flex-direction:column;gap:0'});
-  box.innerHTML='<div style="font-size:20px;font-weight:900">'+cnt+' 項</div><div class="tsub">這一週已點</div>';
+  box.innerHTML='<div style="font-size:20px;font-weight:900">'+L(cnt+' 項',cnt+(cnt===1?' item':' items'))+'</div><div class="tsub">'+L('這一週已點','checked this week')+'</div>';
   grid.appendChild(box);
   sc.appendChild(grid);
-  sc.appendChild(el('p',{class:'tiny',style:'text-align:center;margin-top:4px'},'點一下是有參加，再點一次就取消。v'+VERSION));
+  sc.appendChild(el('p',{class:'tiny',style:'text-align:center;margin-top:4px'},L('點一下是有參加，再點一次就取消。','Tap once to mark attended; tap again to undo. ')+'v'+VERSION));
   app.appendChild(sc);
 }
 
@@ -582,13 +612,13 @@ function vScan(app,args){
   // args: [type]（模擬掃到的永久碼），無則顯示「對準 QR」
   if(!args || !args[0]){
     sc.appendChild(el('h1',null,t('nav_scan')));
-    sc.appendChild(el('p',{class:'muted'},'對準聚會的 QR code，掃到就自動點名。'+t('permanent')+'。'));
+    sc.appendChild(el('p',{class:'muted'},L('對準聚會的 QR code，掃到就自動點名。','Point at the meeting’s QR code and you’re checked in automatically. ')+t('permanent')+L('。','.')));
     var frame=el('div',{class:'card',style:'aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px dashed #98A2B3'},
-      '<div class="tiny" style="text-align:center">相機畫面<br>（示範：點下面任一聚會模擬掃到永久碼）</div>');
+      L('<div class="tiny" style="text-align:center">相機畫面<br>（示範：點下面任一聚會模擬掃到永久碼）</div>','<div class="tiny" style="text-align:center">Camera view<br>(Demo: tap a meeting below to simulate scanning its permanent code)</div>'));
     sc.appendChild(frame);
     var sim=el('div',{class:'chipbar'});
     ["主日","禱告","小排","晨興"].forEach(function(ty){
-      var c=el('button',{class:'chip'},'掃到：'+ty);
+      var c=el('button',{class:'chip'},L('掃到：','Scan: ')+lbl(ty));
       c.onclick=function(){go('scan/'+encodeURIComponent(ty));};
       sim.appendChild(c);
     });
@@ -604,41 +634,42 @@ function vScan(app,args){
   if(!a[k]){a[k]={status:syncAdapter.mode()==='instant'?'done':'wait',by:'qr',ts:Date.now()};setAtt(a);}
   sc.appendChild(el('div',{class:'col',style:'align-items:center;text-align:center;gap:10px;margin-top:10px'},
     '<svg width="88" height="88" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="48" fill="#1849A9"/><path d="M28 50l14 14 26-30" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
-    '<h1>點名完成</h1><p class="muted">永久碼解析為本週，已幫你點上</p>'));
+    L('<h1>點名完成</h1><p class="muted">永久碼解析為本週，已幫你點上</p>','<h1>You’re checked in</h1><p class="muted">The permanent code was applied to this week.</p>')));
   var card=el('div',{class:'card col gap10'});
-  card.innerHTML='<div class="row"><div style="flex:1;font-size:22px;font-weight:900">'+type+'</div><span class="pill ok">'+t('done')+'</span></div>'+
-    '<div class="tiny" style="line-height:24px">姓名　'+(me?me.name:'-')+'<br>時間　'+new Date().toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'<br>週次　'+weekLabel(nw.year,nw.week)+'<br>區排　'+(me?me.xiao+' '+me.pai:'-')+'</div>';
+  var sep=L('　',': ');
+  card.innerHTML='<div class="row"><div style="flex:1;font-size:22px;font-weight:900">'+lbl(type)+'</div><span class="pill ok">'+t('done')+'</span></div>'+
+    '<div class="tiny" style="line-height:24px">'+L('姓名','Name')+sep+(me?me.name:'-')+'<br>'+L('時間','Time')+sep+new Date().toLocaleString(L('zh-TW','en-US'),{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'<br>'+L('週次','Week')+sep+weekLabel(nw.year,nw.week)+'<br>'+L('區排','Area/group')+sep+(me?me.xiao+' '+me.pai:'-')+'</div>';
   sc.appendChild(card);
-  var b=el('button',{class:'btn'},'看我這一週'); b.onclick=function(){go('check');};
+  var b=el('button',{class:'btn'},L('看我這一週','See my week')); b.onclick=function(){go('check');};
   sc.appendChild(b);
-  var c=el('button',{class:'btn ghost'},'點錯了，取消這一筆');
-  c.onclick=function(){var aa=getAtt();delete aa[k];setAtt(aa);toast('已取消');go('scan');};
+  var c=el('button',{class:'btn ghost'},L('點錯了，取消這一筆','Wrong one — cancel this check-in'));
+  c.onclick=function(){var aa=getAtt();delete aa[k];setAtt(aa);toast(L('已取消','Canceled'));go('scan');};
   sc.appendChild(c);
-  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},'這是永久碼：下週再掃，會自動落到下一週的「'+type+'」。'));
+  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},L('這是永久碼：下週再掃，會自動落到下一週的「'+type+'」。','This is a permanent code: scan it again next week and it will count for next week’s “'+lbl(type)+'”.')));
   app.appendChild(sc);
 }
 
 /* ===== 合照辨識（示範） ===== */
 function vPhoto(app){
   var sc=el('div',{class:'screen col gap12 pad-sm'});
-  sc.appendChild(el('h1',null,'合照點名'));
-  sc.appendChild(el('p',{class:'muted'},'主日 · 本週 · 示範小區'));
-  sc.appendChild(el('div',{class:'card',style:'aspect-ratio:2;background:#DDE3EC;display:flex;align-items:center;justify-content:center;color:#667085;font-weight:700'},'上傳合照（示範）'));
+  sc.appendChild(el('h1',null,L('合照點名','Group photo check-in')));
+  sc.appendChild(el('p',{class:'muted'},L('主日 · 本週 · 示範小區','Lord’s Day · This week · Demo area')));
+  sc.appendChild(el('div',{class:'card',style:'aspect-ratio:2;background:#DDE3EC;display:flex;align-items:center;justify-content:center;color:#667085;font-weight:700'},L('上傳合照（示範）','Upload a group photo (demo)')));
   var found=membersInScope(session()).slice(0,6);
-  sc.appendChild(el('p',{style:'font-weight:700'},'找到 8 張臉：認出 '+found.length+' 位、1 位請確認、1 位認不出'));
+  sc.appendChild(el('p',{style:'font-weight:700'},L('找到 8 張臉：認出 '+found.length+' 位、1 位請確認、1 位認不出','Found 8 faces: '+found.length+' recognized, 1 needs your confirmation, 1 not recognized')));
   var chips=el('div',{class:'chipbar'});
   found.forEach(function(m){chips.appendChild(el('span',{class:'chip on',style:'pointer-events:none'},m.name));});
   sc.appendChild(chips);
   sc.appendChild(el('div',{class:'card',style:'background:var(--amber-bg);border:2px dashed var(--amber)'},
-    '<div class="row"><div style="flex:1"><div class="tiny" style="color:#7A2710;font-weight:700">右上這位不太確定</div><div style="font-weight:700;font-size:17px">是張平安嗎？</div></div><button class="btn sm" style="width:auto">是</button><button class="btn ghost sm" style="width:auto">不是</button></div>'));
-  var b=el('button',{class:'btn'},'確認 '+found.length+' 位，點上主日');
+    '<div class="row"><div style="flex:1"><div class="tiny" style="color:#7A2710;font-weight:700">'+L('右上這位不太確定','Not sure about the person at top right')+'</div><div style="font-weight:700;font-size:17px">'+L('是張平安嗎？','Is this 張平安?')+'</div></div><button class="btn sm" style="width:auto">'+L('是','Yes')+'</button><button class="btn ghost sm" style="width:auto">'+L('不是','No')+'</button></div>'));
+  var b=el('button',{class:'btn'},L('確認 '+found.length+' 位，點上主日','Confirm '+found.length+' and check in for Lord’s Day'));
   b.onclick=function(){
     var a=getAtt();var nw=nowWeek();
     found.forEach(function(m){a[attKey(m.id,"主日",nw.year,nw.week)]={status:syncAdapter.mode()==='instant'?'done':'wait',by:'face',ts:Date.now()};});
-    setAtt(a); toast('已點上 '+found.length+' 位'); go('zone');
+    setAtt(a); toast(L('已點上 '+found.length+' 位','Checked in '+found.length+' people')); go('zone');
   };
   sc.appendChild(b);
-  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},'只比對自己同意登錄臉部的人。合照比對完就刪除，不會留存。未成年需家長同意。'));
+  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},L('只比對自己同意登錄臉部的人。合照比對完就刪除，不會留存。未成年需家長同意。','Only people who opted in to face matching are compared. The photo is deleted right after matching and never kept. Minors need a parent’s consent.')));
   app.appendChild(sc);
 }
 
@@ -647,47 +678,47 @@ function vMe(app){
   var meId=store.get('att_me_member',null);
   var me=getMembers().filter(function(m){return m.id===meId;})[0]||{name:session().name,sex:"姊妹",group:"青職",identity:"聖徒",birth:"",baptism:""};
   var sc=el('div',{class:'screen col gap16 pad-sm'});
-  var h=el('div',{class:'row'});h.innerHTML='<h1 style="flex:1">我的資料</h1><span class="pill ok" style="margin-right:46px">已連結名單</span>';
+  var h=el('div',{class:'row'});h.innerHTML='<h1 style="flex:1">'+t('myinfo')+'</h1><span class="pill ok">'+L('已連結名單','Linked to roster')+'</span>';
   sc.appendChild(h);
   // 人臉
   var face=el('div',{class:'card col gap12'});
   var faceN=me.face||3;
-  var angles=["正面","偏左","偏右","抬頭","戴眼鏡"];
+  var angles=LANG==='en'?["Front","Left","Right","Chin up","Glasses"]:["正面","偏左","偏右","抬頭","戴眼鏡"];
   var fg=el('div',{class:'grid3',style:'grid-template-columns:repeat(5,1fr);text-align:center'});
   angles.forEach(function(a,i){
     var done=i<faceN;
     fg.appendChild(el('div',{class:'col',style:'align-items:center;gap:6px;font-size:12px'},
       '<div class="facecircle '+(done?'done':'todo')+'">'+(done?tick('#fff'):'')+'</div>'+a));
   });
-  face.innerHTML='<div class="row"><label style="flex:1;font-size:16px;font-weight:700">用合照幫我點名</label><span class="pill ok">已開</span></div>'+
-    '<div class="muted">自願開啟。拍 5 個角度，只存比對數值、不存照片；隨時可關掉並刪除。未成年需家長同意。</div>';
+  face.innerHTML='<div class="row"><label style="flex:1;font-size:16px;font-weight:700">'+L('用合照幫我點名','Check me in from group photos')+'</label><span class="pill ok">'+L('已開','On')+'</span></div>'+
+    '<div class="muted">'+L('自願開啟。拍 5 個角度，只存比對數值、不存照片；隨時可關掉並刪除。未成年需家長同意。','Optional. Take 5 angles; only matching data is stored, never the photos. You can turn it off and delete it anytime. Minors need a parent’s consent.')+'</div>';
   face.appendChild(fg);
   var fb=el('div',{class:'grid2'});
-  fb.innerHTML='<button class="btn sm" style="width:100%">繼續拍（'+faceN+'／5）</button><button class="btn ghost sm" style="width:100%">刪除臉部資料</button>';
+  fb.innerHTML='<button class="btn sm" style="width:100%">'+L('繼續拍（'+faceN+'／5）','Continue ('+faceN+'/5)')+'</button><button class="btn ghost sm" style="width:100%">'+L('刪除臉部資料','Delete face data')+'</button>';
   face.appendChild(fb);
   sc.appendChild(face);
   // 基本資料
   function field(lbl,val,ph){return '<div class="col gap8"><label>'+lbl+'</label><input value="'+(val||'')+'" placeholder="'+(ph||'')+'"></div>';}
-  function sel(lbl,opts,val){var o=opts.map(function(x){return '<option'+(x===val?' selected':'')+'>'+x+'</option>';}).join('');return '<div class="col gap8"><label>'+lbl+'</label><select>'+o+'</select></div>';}
+  function sel(lb,opts,val){var o=opts.map(function(x){return '<option value="'+x+'"'+(x===val?' selected':'')+'>'+lbl(x)+'</option>';}).join('');return '<div class="col gap8"><label>'+lb+'</label><select>'+o+'</select></div>';}
   var basic=el('div',{class:'card col gap12'});
-  basic.innerHTML='<h2>基本資料</h2>'+field('姓名（必填）',me.name)+
-    '<div class="grid2">'+sel('性別（必填）',["弟兄","姊妹"],me.sex)+sel('群組（必填）',GROUPS,me.group)+
-    field('出生日期（必填）',me.birth,'1995-03-21')+sel('身分（必填）',["聖徒","福音朋友"],me.identity)+
-    field('受浸日期（聖徒必填）',me.baptism)+sel('受浸狀態',["本地受浸","外地受浸"],"本地受浸")+'</div>'+
-    '<p class="tiny">只記得出生年份也可以；福音朋友不用填受浸日期。</p>';
+  basic.innerHTML='<h2>'+L('基本資料','Basic info')+'</h2>'+field(L('姓名（必填）','Name (required)'),me.name)+
+    '<div class="grid2">'+sel(L('性別（必填）','Gender (required)'),["弟兄","姊妹"],me.sex)+sel(L('群組（必填）','Age group (required)'),GROUPS,me.group)+
+    field(L('出生日期（必填）','Date of birth (required)'),me.birth,'1995-03-21')+sel(L('身分（必填）','Status (required)'),["聖徒","福音朋友"],me.identity)+
+    field(L('受浸日期（聖徒必填）','Baptism date (required for saints)'),me.baptism)+sel(L('受浸狀態','Baptism'),["本地受浸","外地受浸"],"本地受浸")+'</div>'+
+    '<p class="tiny">'+L('只記得出生年份也可以；福音朋友不用填受浸日期。','The birth year alone is fine. Gospel friends don’t need a baptism date.')+'</p>';
   sc.appendChild(basic);
   var contact=el('div',{class:'card col gap12'});
-  contact.innerHTML='<h2>聯絡方式</h2><div class="grid2">'+field('手機','','09XX-XXX-XXX')+field('Email','','電子信箱')+'</div>'+
-    field('住家地址','','縣市、郵遞區號、地址')+'<a style="font-weight:700">其他可補欄位：婚姻、學歷、學校、公司、緊急聯絡人…</a>';
+  contact.innerHTML='<h2>'+L('聯絡方式','Contact')+'</h2><div class="grid2">'+field(L('手機','Mobile'),'','09XX-XXX-XXX')+field('Email','',L('電子信箱','Email address'))+'</div>'+
+    field(L('住家地址','Home address'),'',L('縣市、郵遞區號、地址','City, postal code, address'))+'<a style="font-weight:700">'+L('其他可補欄位：婚姻、學歷、學校、公司、緊急聯絡人…','More optional fields: marital status, education, school, workplace, emergency contact…')+'</a>';
   sc.appendChild(contact);
-  var b=el('button',{class:'btn'},'送出給區負責弟兄確認');
+  var b=el('button',{class:'btn'},L('送出給區負責弟兄確認','Send to a leader for confirmation'));
   b.onclick=function(){
     var pend=store.get('att_pending',[]);
     pend.push({kind:'newinfo',memberName:me.name,ts:Date.now()});
-    store.set('att_pending',pend); toast('已送出，待覆核');
+    store.set('att_pending',pend); toast(L('已送出，待覆核','Submitted for review'));
   };
   sc.appendChild(b);
-  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},'確認後才會新增或更新到點名系統的名單。這裡不收身分證字號。'));
+  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},L('確認後才會新增或更新到點名系統的名單。這裡不收身分證字號。','The attendance system roster is only added to or updated after confirmation. National ID numbers are not collected here.')));
   app.appendChild(sc);
 }
 
@@ -696,7 +727,7 @@ function vZone(app){
   var acc=session();
   var sc=el('div',{class:'screen col gap12 pad-sm'});
   var node=acc.level==='church'?getTree():findNode(acc.scopeId);
-  var scopeName=node?node.name:'我的範圍';
+  var scopeName=node?node.name:L('我的範圍','My scope');
   var mem=membersInScope(acc);
   var bound=mem.filter(function(m){return m.bound;}).length;
   var nw=nowWeek();
@@ -705,25 +736,25 @@ function vZone(app){
   var pending=store.get('att_pending',[]).length;
   head.innerHTML='<h1 style="flex:1">'+scopeName+'</h1>';
   if(acc.role==='admin'){
-    var rv=el('button',{class:'pill warn',style:'cursor:pointer;margin-right:46px'},'覆核 '+pending);
+    var rv=el('button',{class:'pill warn',style:'cursor:pointer'},L('覆核 ','To review: ')+pending);
     rv.onclick=function(){go('review');};
     head.appendChild(rv);
   }
   sc.appendChild(head);
-  sc.appendChild(el('div',{class:'tiny'},'名單 '+mem.length+' 人 · '+scopeLabel(acc)+' · 上週資料'));
+  sc.appendChild(el('div',{class:'tiny'},L('名單 '+mem.length+' 人','Roster: '+mem.length)+' · '+scopeLabel(acc)+' · '+L('上週資料','Last week’s data')));
 
   // 統計（上週）
   function count(ty){var a=getAtt();var c=0;mem.forEach(function(m){if(a[attKey(m.id,ty,lw.year,lw.week)])c++;});return c;}
   var hero=el('div',{class:'grid3'});
   [["主日",true],["禱告",false],["小排",false]].forEach(function(p){
     var s=el('div',{class:'stat'+(p[1]?' hero':'')});
-    s.innerHTML='<div class="t">'+p[0]+'</div><div class="n">'+count(p[0])+'</div><div class="d">'+(p[1]?'本週範圍':'人')+'</div>';
+    s.innerHTML='<div class="t">'+lbl(p[0])+'</div><div class="n">'+count(p[0])+'</div><div class="d">'+(p[1]?L('本週範圍','In scope'):L('人','people'))+'</div>';
     hero.appendChild(s);
   });
   sc.appendChild(hero);
   var g2=el('div',{class:'grid3'});
   ["晨興","生命讀經","兒童排","家聚會出訪","家聚會受訪","福音出訪"].forEach(function(ty){
-    g2.appendChild(el('div',{class:'stat',style:'padding:8px 11px'},'<div class="tiny" style="color:var(--sub)">'+ty+'</div><div style="font-size:23px;font-weight:900">'+count(ty)+'</div>'));
+    g2.appendChild(el('div',{class:'stat',style:'padding:8px 11px'},'<div class="tiny" style="color:var(--sub)">'+lbl(ty)+'</div><div style="font-size:23px;font-weight:900">'+count(ty)+'</div>'));
   });
   sc.appendChild(g2);
 
@@ -731,32 +762,32 @@ function vZone(app){
   var a=getAtt();var wait=0,done=0;
   Object.keys(a).forEach(function(k){ if(a[k].status==='wait')wait++; else done++; });
   var up=el('div',{class:'card row'});
-  up.innerHTML='<div style="flex:1" class="muted"><b>已上傳 '+done+' 筆</b>，待上傳 '+wait+' 筆</div>';
+  up.innerHTML='<div style="flex:1" class="muted">'+L('<b>已上傳 '+done+' 筆</b>，待上傳 '+wait+' 筆','<b>'+done+' uploaded</b>, '+wait+' pending')+'</div>';
   var upb=el('button',{class:'btn sm',style:'width:auto'},t('upload_now'));
-  upb.onclick=function(){var aa=getAtt();Object.keys(aa).forEach(function(k){aa[k].status='done';});setAtt(aa);toast('已標記為已上傳（示範）');render();};
+  upb.onclick=function(){var aa=getAtt();Object.keys(aa).forEach(function(k){aa[k].status='done';});setAtt(aa);toast(L('已標記為已上傳（示範）','Marked as uploaded (demo)'));render();};
   up.appendChild(upb); sc.appendChild(up);
 
   // 各群組表（上週）
   var tbl=el('div',{class:'card',style:'padding:10px 6px 6px'});
-  tbl.appendChild(el('h2',{style:'padding:0 10px 6px'},'各群組人數（主日）'));
+  tbl.appendChild(el('h2',{style:'padding:0 10px 6px'},L('各群組人數（主日）','Attendance by age group (Lord’s Day)')));
   var rows=GROUPS.map(function(gp){
     var c=mem.filter(function(m){return m.group===gp && a[attKey(m.id,"主日",lw.year,lw.week)];}).length;
-    return '<tr><th>'+gp+'</th><td>'+c+'</td></tr>';
+    return '<tr><th>'+lbl(gp)+'</th><td>'+c+'</td></tr>';
   }).join('');
   var total=count("主日");
-  tbl.innerHTML+='<table><thead><tr><th>群組</th><th>主日</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th>合計</th><td>'+total+'</td></tr></tfoot></table>';
+  tbl.innerHTML+='<table><thead><tr><th>'+L('群組','Age group')+'</th><th>'+lbl('主日')+'</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th>'+L('合計','Total')+'</th><td>'+total+'</td></tr></tfoot></table>';
   sc.appendChild(tbl);
 
   var g=el('div',{class:'grid2'});
-  var shareB=el('button',{class:'btn',style:'width:100%'},'做成分享圖');
+  var shareB=el('button',{class:'btn',style:'width:100%'},L('做成分享圖','Make share image'));
   shareB.onclick=function(){shareCard(scopeName,lw,mem);};
-  var repB=el('button',{class:'btn ghost',style:'width:100%'},'複製數字報表');
+  var repB=el('button',{class:'btn ghost',style:'width:100%'},L('複製數字報表','Copy report'));
   repB.onclick=function(){copyReport(scopeName,lw,mem);};
   g.appendChild(shareB);g.appendChild(repB);sc.appendChild(g);
   app.appendChild(sc);
 }
 function scopeLabel(acc){
-  return ({church:'全會所',daq:'大區範圍',xiao:'小區範圍',member:'只有自己'})[acc.level]||'';
+  return (LANG==='en'?{church:'Whole church',daq:'District',xiao:'Area',member:'Only me'}:{church:'全會所',daq:'大區範圍',xiao:'小區範圍',member:'只有自己'})[acc.level]||'';
 }
 
 /* ===== 永久 QR 產生 ===== */
@@ -764,11 +795,11 @@ function vQR(app){
   var acc=session();
   var sc=el('div',{class:'screen col gap12 pad-sm'});
   sc.appendChild(el('h1',null,t('qr')));
-  sc.appendChild(el('p',{class:'muted'},'選聚會，產生這個範圍的永久碼。'+t('permanent')+'。'));
+  sc.appendChild(el('p',{class:'muted'},L('選聚會，產生這個範圍的永久碼。','Pick a meeting to create a permanent code for this scope. ')+t('permanent')+L('。','.')));
   var sel=store.get('att_qr_sel','小排');
   var chips=el('div',{class:'chipbar'});
   MEETINGS.forEach(function(ty){
-    var c=el('button',{class:'chip'+(sel===ty?' on':'')},ty);
+    var c=el('button',{class:'chip'+(sel===ty?' on':'')},lbl(ty));
     c.onclick=function(){store.set('att_qr_sel',ty);render();};
     chips.appendChild(c);
   });
@@ -777,15 +808,15 @@ function vQR(app){
   var payload={v:1,type:sel,scopeId:acc.scopeId||'c1',scope:node?node.name:'全會所'};
   var card=el('div',{class:'card col',style:'align-items:center;gap:8px'});
   card.appendChild(qrSvg(JSON.stringify(payload)));
-  card.appendChild(el('div',{style:'font-size:20px;font-weight:900'},sel+' · '+(node?node.name:'全會所')));
-  card.appendChild(el('div',{class:'muted'},'永久有效，不含日期。到了就掃，自動點當週'));
+  card.appendChild(el('div',{style:'font-size:20px;font-weight:900;text-align:center'},lbl(sel)+' · '+(node?node.name:L('全會所','Whole church'))));
+  card.appendChild(el('div',{class:'muted',style:'text-align:center'},L('永久有效，不含日期。到了就掃，自動點當週','Valid permanently, with no date. Scan on arrival to check in for that week.')));
   sc.appendChild(card);
   sc.appendChild(el('div',{class:'card col gap8'},
-    '<div class="row"><input type="checkbox" checked style="width:24px;height:24px;flex:0 0 auto;accent-color:var(--blue)"><span class="muted" style="margin-left:4px">投影時每 30 秒換一次顯示碼（印出來的那張維持永久）</span></div>'));
+    '<label class="row"><input type="checkbox" checked style="width:24px;height:24px;flex:0 0 auto;accent-color:var(--blue)"><span class="muted" style="margin-left:4px">'+L('投影時每 30 秒換一次顯示碼（印出來的那張維持永久）','When projected, refresh the displayed code every 30 seconds (printed copies stay permanent)')+'</span></label>'));
   var g=el('div',{class:'grid3'});
-  g.innerHTML='<button class="btn sm" style="width:100%">全螢幕</button><button class="btn ghost sm" style="width:100%">存成圖片</button><button class="btn ghost sm" style="width:100%">列印 A4</button>';
+  g.innerHTML='<button class="btn sm" style="width:100%;padding:0 6px">'+L('全螢幕','Full screen')+'</button><button class="btn ghost sm" style="width:100%;padding:0 6px">'+L('存成圖片','Save image')+'</button><button class="btn ghost sm" style="width:100%;padding:0 6px">'+L('列印 A4','Print A4')+'</button>';
   sc.appendChild(g);
-  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},'這張碼永久不變：下週、下下週繼續掃，都會點進當週的「'+sel+'」。'));
+  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},L('這張碼永久不變：下週、下下週繼續掃，都會點進當週的「'+sel+'」。','This code never changes: scan it next week or the week after, and it counts for that week’s “'+lbl(sel)+'”.')));
   app.appendChild(sc);
 }
 function qrSvg(text){
@@ -812,25 +843,25 @@ function vReview(app){
   var acc=session();
   var sc=el('div',{class:'screen col gap12 pad-sm'});
   sc.appendChild(el('div',{class:'topbar'}, ''));
-  var back=el('button',{class:'back'},'‹'); back.onclick=function(){go('zone');};
+  var back=el('button',{class:'back','aria-label':L('返回','Back')},'‹'); back.onclick=function(){go('zone');};
   sc.firstChild.appendChild(back); sc.firstChild.appendChild(el('h1',{style:'margin-left:4px'},t('review')));
-  sc.appendChild(el('p',{class:'muted',style:'margin-top:-6px'},(acc.level==='church'?'全會所':(findNode(acc.scopeId)||{}).name)+' · 只有區負責弟兄看得到'));
+  sc.appendChild(el('p',{class:'muted',style:'margin-top:-6px'},(acc.level==='church'?L('全會所','Whole church'):(findNode(acc.scopeId)||{}).name)+' · '+L('只有區負責弟兄看得到','Visible to leaders only')));
 
   var pend=store.get('att_pending',[]);
   var card=el('div',{class:'card col gap12'});
-  card.innerHTML='<div class="row"><h2 style="flex:1">等你確認</h2><span class="pill warn">'+pend.length+'</span></div>';
-  if(pend.length===0)card.appendChild(el('p',{class:'muted'},'目前沒有待覆核項目。'));
+  card.innerHTML='<div class="row"><h2 style="flex:1">'+L('等你確認','Waiting for you')+'</h2><span class="pill warn">'+pend.length+'</span></div>';
+  if(pend.length===0)card.appendChild(el('p',{class:'muted'},L('目前沒有待覆核項目。','Nothing to review right now.')));
   pend.slice().forEach(function(p,idx){
     var row=el('div',{class:'col gap8',style:'border-bottom:1px solid var(--line2);padding-bottom:12px'});
     if(p.kind==='pair'){
-      row.innerHTML='<div class="tiny" style="color:var(--sub);font-weight:700">連結名字</div>'+
-        '<div style="font-size:16px"><b>'+p.memberName+'</b>（'+p.pai+'）<span class="tiny">← '+p.from+'</span></div>';
+      row.innerHTML='<div class="tiny" style="color:var(--sub);font-weight:700">'+L('連結名字','Name link')+'</div>'+
+        '<div style="font-size:16px"><b>'+p.memberName+'</b>'+L('（'+p.pai+'）',' ('+p.pai+') ')+'<span class="tiny">← '+p.from+'</span></div>';
     } else {
-      row.innerHTML='<div class="tiny" style="color:var(--sub);font-weight:700">新朋友資料</div><div style="font-size:16px"><b>'+(p.memberName||'新朋友')+'</b> 自己填了資料</div>';
+      row.innerHTML='<div class="tiny" style="color:var(--sub);font-weight:700">'+L('新朋友資料','New friend info')+'</div><div style="font-size:16px"><b>'+(p.memberName||L('新朋友','New friend'))+'</b> '+L('自己填了資料','filled in their own info')+'</div>';
     }
     var g=el('div',{class:'grid2'});
-    var ok=el('button',{class:'btn sm',style:'width:100%'},'通過');
-    var no=el('button',{class:'btn ghost sm',style:'width:100%'},'退回');
+    var ok=el('button',{class:'btn sm',style:'width:100%'},L('通過','Approve'));
+    var no=el('button',{class:'btn ghost sm',style:'width:100%'},L('退回','Return'));
     ok.onclick=function(){approve(idx,true);};
     no.onclick=function(){approve(idx,false);};
     g.appendChild(ok);g.appendChild(no);row.appendChild(g);
@@ -841,18 +872,18 @@ function vReview(app){
   // 同步設定
   var mode=syncAdapter.mode();
   var sync=el('div',{class:'card col gap10'});
-  sync.appendChild(el('h2',null,'上傳到點名系統'));
+  sync.appendChild(el('h2',null,L('上傳到點名系統','Upload to the attendance system')));
   function radio(val,title,desc){
     var r=el('label',{class:'row',style:'min-height:44px'});
     r.innerHTML='<input type="radio" name="sync" '+(mode===val?'checked':'')+' style="width:22px;height:22px;flex:0 0 auto;accent-color:var(--blue)"><span style="margin-left:4px"><b>'+title+'</b><br><span class="tiny">'+desc+'</span></span>';
-    r.querySelector('input').onclick=function(){store.set('att_syncmode',val);toast('已切換');render();};
+    r.querySelector('input').onclick=function(){store.set('att_syncmode',val);toast(L('已切換','Switched'));render();};
     return r;
   }
-  sync.appendChild(radio('instant','點了就上傳','大家一點名，系統裡馬上看得到（需 A 官方介面核准後生效）'));
-  sync.appendChild(radio('batch','每週固定時間一次上傳','週日 21:00，上傳前可以先看過'));
+  sync.appendChild(radio('instant',L('點了就上傳','Upload on check-in'),L('大家一點名，系統裡馬上看得到（需 A 官方介面核准後生效）','Check-ins show up in the system right away (takes effect once the official API, option A, is approved)')));
+  sync.appendChild(radio('batch',L('每週固定時間一次上傳','Upload once a week'),L('週日 21:00，上傳前可以先看過','Sundays at 21:00; you can look it over first')));
   sync.appendChild(el('div',{class:'divider'}));
-  sync.appendChild(el('div',{class:'tiny'},'目前走 B：工具先收集，匯出成系統的 Excel 匯入格式，由負責弟兄登入勾核。每筆都記在你的服事帳號名下。'));
-  var exp=el('button',{class:'btn',style:'margin-top:6px'},'匯出本週（系統 Excel 匯入格式）');
+  sync.appendChild(el('div',{class:'tiny'},L('目前走 B：工具先收集，匯出成系統的 Excel 匯入格式，由負責弟兄登入勾核。每筆都記在你的服事帳號名下。','Currently using option B: this tool collects check-ins and exports them in the system’s Excel import format; a responsible brother signs in to verify them. Every entry is recorded under your serving account.')));
+  var exp=el('button',{class:'btn',style:'margin-top:6px;height:auto;min-height:52px;padding:8px 12px;text-align:center'},L('匯出本週（系統 Excel 匯入格式）','Export this week (system Excel import format)'));
   exp.onclick=function(){exportWeek(acc);};
   sync.appendChild(exp);
   sc.appendChild(sync);
@@ -873,25 +904,25 @@ function approve(idx,pass){
     var ms=getMembers();ms.forEach(function(m){if(m.id===p.memberId)m.bound=true;});setMembers(ms);
   }
   pend.splice(idx,1);store.set('att_pending',pend);
-  toast(pass?'已通過':'已退回');render();
+  toast(pass?L('已通過','Approved'):L('已退回','Returned'));render();
 }
 
 /* ===== 新增聖徒 ===== */
 function vAdd(app){
   var sc=el('div',{class:'screen col gap12 pad-sm'});
-  var tb=el('div',{class:'topbar'});var back=el('button',{class:'back'},'‹');back.onclick=function(){go('review');};
+  var tb=el('div',{class:'topbar'});var back=el('button',{class:'back','aria-label':L('返回','Back')},'‹');back.onclick=function(){go('review');};
   tb.appendChild(back);tb.appendChild(el('h1',{style:'margin-left:4px'},t('addmember')));sc.appendChild(tb);
-  sc.appendChild(el('p',{class:'muted',style:'margin-top:-6px'},'欄位與檢查規則，和點名系統的三步表單一致。'));
+  sc.appendChild(el('p',{class:'muted',style:'margin-top:-6px'},L('欄位與檢查規則，和點名系統的三步表單一致。','Fields and validation rules match the attendance system’s three-step form.')));
   var f={};
-  function field(key,lbl,ph){var w=el('div',{class:'col gap8'});w.innerHTML='<label>'+lbl+'</label>';var i=el('input',{placeholder:ph||''});f[key]=i;w.appendChild(i);return w;}
-  function sel(key,lbl,opts){var w=el('div',{class:'col gap8'});w.innerHTML='<label>'+lbl+'</label>';var s=el('select');opts.forEach(function(o){s.appendChild(el('option',null,o));});f[key]=s;w.appendChild(s);return w;}
+  function field(key,lb,ph){var w=el('div',{class:'col gap8'});w.innerHTML='<label>'+lb+'</label>';var i=el('input',{placeholder:ph||''});f[key]=i;w.appendChild(i);return w;}
+  function sel(key,lb,opts){var w=el('div',{class:'col gap8'});w.innerHTML='<label>'+lb+'</label>';var s=el('select');opts.forEach(function(o){s.appendChild(el('option',{value:o},lbl(o)));});f[key]=s;w.appendChild(s);return w;}
   var card=el('div',{class:'card col gap12'});
-  card.appendChild(field('name','姓名（必填）'));
+  card.appendChild(field('name',L('姓名（必填）','Name (required)')));
   var g=el('div',{class:'grid2'});
-  g.appendChild(sel('sex','性別（必填）',["弟兄","姊妹"]));
-  g.appendChild(sel('group','群組（必填）',GROUPS));
-  g.appendChild(field('birth','出生日期（必填）','1995-03-21'));
-  g.appendChild(sel('identity','身分（必填）',["聖徒","福音朋友"]));
+  g.appendChild(sel('sex',L('性別（必填）','Gender (required)'),["弟兄","姊妹"]));
+  g.appendChild(sel('group',L('群組（必填）','Age group (required)'),GROUPS));
+  g.appendChild(field('birth',L('出生日期（必填）','Date of birth (required)'),'1995-03-21'));
+  g.appendChild(sel('identity',L('身分（必填）','Status (required)'),["聖徒","福音朋友"]));
   card.appendChild(g);
   // 區排
   var tree=getTree();
@@ -901,23 +932,24 @@ function vAdd(app){
   function fillPai(){paiSel.innerHTML="";var d=tree.children.filter(function(x){return x.name===daqSel.value;})[0];var x=d.children.filter(function(y){return y.name===xiaoSel.value;})[0];x.children.forEach(function(p){paiSel.appendChild(el('option',null,p.name));});}
   daqSel.onchange=fillXiao;xiaoSel.onchange=fillPai;fillXiao();
   f.daq=daqSel;f.xiao=xiaoSel;f.pai=paiSel;
-  var rr=el('div',{class:'col gap8'});rr.innerHTML='<label>區排（大區／小區／排）</label>';
+  var rr=el('div',{class:'col gap8'});rr.innerHTML='<label>'+L('區排（大區／小區／排）','District / area / group')+'</label>';
+  daqSel.setAttribute('aria-label',L('大區','District'));xiaoSel.setAttribute('aria-label',L('小區','Area'));paiSel.setAttribute('aria-label',L('排','Group'));
   var rg=el('div',{class:'grid3'});rg.appendChild(daqSel);rg.appendChild(xiaoSel);rg.appendChild(paiSel);rr.appendChild(rg);
   card.appendChild(rr);
-  card.appendChild(field('baptism','受浸日期（聖徒必填）','聖徒必填；福音朋友不填'));
-  card.appendChild(el('p',{class:'tiny'},'只記得出生年份也可以。這裡不收身分證字號。'));
+  card.appendChild(field('baptism',L('受浸日期（聖徒必填）','Baptism date (required for saints)'),L('聖徒必填；福音朋友不填','Saints: required. Gospel friends: leave blank')));
+  card.appendChild(el('p',{class:'tiny'},L('只記得出生年份也可以。這裡不收身分證字號。','The birth year alone is fine. National ID numbers are not collected here.')));
   sc.appendChild(card);
-  var b=el('button',{class:'btn'},'新增到名單');
+  var b=el('button',{class:'btn'},L('新增到名單','Add to roster'));
   b.onclick=function(){
-    if(!f.name.value.trim()){toast('請填姓名');return;}
-    if(f.identity.value==='聖徒'&&!f.baptism.value.trim()){toast('聖徒必填受浸日期');return;}
-    if(!f.birth.value.trim()){toast('出生日期必填');return;}
+    if(!f.name.value.trim()){toast(L('請填姓名','Please enter a name'));return;}
+    if(f.identity.value==='聖徒'&&!f.baptism.value.trim()){toast(L('聖徒必填受浸日期','A baptism date is required for saints'));return;}
+    if(!f.birth.value.trim()){toast(L('出生日期必填','Date of birth is required'));return;}
     var ms=getMembers();
     ms.unshift({id:uuid(),uuid:"U"+(10000+ms.length+1),name:f.name.value.trim(),sex:f.sex.value,
       daq:f.daq.value,xiao:f.xiao.value,pai:f.pai.value,group:f.group.value,identity:f.identity.value,
       birth:f.birth.value,baptism:f.baptism.value,status:"啟用",bound:true,face:0});
     setMembers(ms);
-    toast('已新增（待 B 匯出或 A 核准後寫回系統）');
+    toast(L('已新增（待 B 匯出或 A 核准後寫回系統）','Added. It will be written back to the system after a B export or once A is approved.'));
     go('zone');
   };
   sc.appendChild(b);
@@ -938,28 +970,29 @@ function exportWeek(acc){
   var csv="\ufeff"+lines.join("\r\n");
   var fn="點名匯入_"+nw.year+"W"+nw.week+".csv";
   if(DL){
-    DL.save({filename:fn,data:csv}).then(function(){toast('已匯出 '+mem.length+' 人本週點名');})
-      .catch(function(err){ toast(err&&err.code==='declined'?'已取消下載':'匯出失敗，請稍後再試'); });
+    DL.save({filename:fn,data:csv}).then(function(){toast(L('已匯出 '+mem.length+' 人本週點名','Exported this week’s check-ins for '+mem.length+' people'));})
+      .catch(function(err){ toast(err&&err.code==='declined'?L('已取消下載','Download canceled'):L('匯出失敗，請稍後再試','Export failed. Please try again later.')); });
   } else {
     try{
       var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a2=document.createElement('a');a2.href=url;a2.download=fn;
       document.body.appendChild(a2);a2.click();a2.remove();URL.revokeObjectURL(url);
-      toast('已匯出 '+mem.length+' 人本週點名');
-    }catch(e){ toast('此環境不能下載；請在正式網站或電腦開啟'); }
+      toast(L('已匯出 '+mem.length+' 人本週點名','Exported this week’s check-ins for '+mem.length+' people'));
+    }catch(e){ toast(L('此環境不能下載；請在正式網站或電腦開啟','Downloads aren’t available here. Please open the official site or use a computer.')); }
   }
 }
 function copyReport(scopeName,lw,mem){
   var a=getAtt();
   function c(ty){return mem.filter(function(m){return a[attKey(m.id,ty,lw.year,lw.week)];}).length;}
-  var txt=scopeName+"｜"+weekLabel(lw.year,lw.week)+"\n"+
-    "主日 "+c("主日")+"｜禱告 "+c("禱告")+"｜小排 "+c("小排")+"｜晨興 "+c("晨興")+"\n"+
-    "主日各群組："+GROUPS.map(function(g){return g+" "+mem.filter(function(m){return m.group===g&&a[attKey(m.id,"主日",lw.year,lw.week)];}).length;}).join(" ");
-  try{navigator.clipboard.writeText(txt);toast('數字報表已複製');}catch(e){toast(txt);}
+  var bar=L("｜"," | ");
+  var txt=scopeName+bar+weekLabel(lw.year,lw.week)+"\n"+
+    ["主日","禱告","小排","晨興"].map(function(ty){return lbl(ty)+" "+c(ty);}).join(bar)+"\n"+
+    L("主日各群組：","Lord’s Day by age group: ")+GROUPS.map(function(g){return lbl(g)+" "+mem.filter(function(m){return m.group===g&&a[attKey(m.id,"主日",lw.year,lw.week)];}).length;}).join(L(" ",", "));
+  try{navigator.clipboard.writeText(txt);toast(L('數字報表已複製','Report copied'));}catch(e){toast(txt);}
 }
 function shareCard(scopeName,lw,mem){
-  toast('分享圖：以總覽數字產生 1080×1350（正式版輸出 PNG）');
+  toast(L('分享圖：以總覽數字產生 1080×1350（正式版輸出 PNG）','Share image: a 1080×1350 card built from the overview numbers (the full version exports a PNG)'));
 }
 
 /* ===== 底部導覽（依權限隱藏） ===== */
@@ -972,7 +1005,7 @@ function buildNav(nav,route,s){
     items=[["zone","nav_zone",icZ()],["qr","nav_scan",icQ()],["review","nav_check",icR()],["photo","nav_photo",icP()],["add","nav_me",icA()]];
   }
   var wrap=el('nav',{class:'tab'});wrap.style.setProperty('--n',items.length);
-  var labels={check:t('nav_check'),scan:(s.level==='member'?t('nav_scan'):t('qr')),photo:t('nav_photo'),zone:t('nav_zone'),me:(s.level==='member'?t('nav_me'):t('addmember')),qr:t('qr'),review:t('review'),add:t('addmember')};
+  var labels={check:t('nav_check'),scan:(s.level==='member'?t('nav_scan'):t('nav_qr')),photo:t('nav_photo'),zone:t('nav_zone'),me:(s.level==='member'?t('nav_me'):t('nav_add')),qr:t('nav_qr'),review:t('nav_review'),add:t('nav_add')};
   items.forEach(function(it){
     var a=el('a',{href:'#'+it[0],class:(route===it[0]?'on':'')});
     a.innerHTML=it[2]+'<span>'+(labels[it[0]]||t(it[1]))+'</span>';
