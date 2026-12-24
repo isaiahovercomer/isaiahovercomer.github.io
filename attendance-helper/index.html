@@ -126,14 +126,14 @@
    前端 + localStorage 資料層 + 永久 QR + 依權限隱藏頁面 + B 匯出
    寫回 chlife-stat.org = 可抽換的 syncAdapter（預設 B：匯出/人工覆核）
    ============================================================ */
-var VERSION="0.3.0";
+var VERSION="0.3.1";
 
 /* ====== 登入設定：填入你自己的「公開 ID」即啟用真實登入 ======
    LIFF_ID：LINE Developers → LINE Login channel → LIFF，端點網址填本頁網址
    GOOGLE_CLIENT_ID：Google Cloud → OAuth 用戶端（網頁），授權來源填本站網域
    兩者都是公開 ID，可放前端；Channel Secret／Client Secret 不要放這裡。
    留空則使用示範登入。 */
-var CONFIG={ LIFF_ID:"", GOOGLE_CLIENT_ID:"189929465847-o6g05rptvpj8meqc5o08np6l2ul2q74q.apps.googleusercontent.com" };
+var CONFIG={ LIFF_ID:"2013415240-CtGuRHpd", GOOGLE_CLIENT_ID:"189929465847-o6g05rptvpj8meqc5o08np6l2ul2q74q.apps.googleusercontent.com" };
 
 /* ---------- i18n（介面語系，中／英切換） ---------- */
 var LANG = (function(){ try{return localStorage.getItem('att_lang')||'zh';}catch(e){return 'zh';} })();
