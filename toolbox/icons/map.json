@@ -29,7 +29,8 @@
     "lives-of-faith": "lives-of-faith.png",
     "global-prayer-globe": "global-prayer-globe.png",
     "green-pasture": "green-pasture.png",
-    "line-calendar": "line-calendar.png"
+    "line-calendar": "line-calendar.png",
+    "album-keeper": "album-keeper.png"
   },
   "byPath": {
     "/morning-revival-today-site": "morning-revival-today-site.png",
@@ -98,6 +99,8 @@
     "propaoverseas.pages.dev": "global-prayer-globe.png",
     "full-time-growing.pages.dev": "full-time-growing.png",
     "green-pasture.pages.dev": "green-pasture.png",
-    "line-calendar.pages.dev": "line-calendar.png"
+    "line-calendar.pages.dev": "line-calendar.png",
+    "album-keeper.pages.dev": "album-keeper.png",
+    "isaiahovercomer.github.io/photo-tidy": "album-keeper.png"
   }
 }

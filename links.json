@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.20.4",
-    "date": "2026/12/20"
+    "version": "2026.12.23.1",
+    "date": "2026/12/23"
   },
   "categories": [
     {
@@ -273,6 +273,13 @@
           "url": "https://pdb-workbench.pages.dev/",
           "id": "pdb-workbench",
           "icon": "img/sites/pdb-workbench.png"
+        },
+        {
+          "title": "相簿收納大師",
+          "description": "找出相似的照片和影片，依人臉分類並自動命名資料夾，不會上傳。",
+          "url": "https://album-keeper.pages.dev/",
+          "id": "album-keeper",
+          "icon": "img/sites/album-keeper.png"
         },
         {
           "title": "AI額度即時儀表板",
