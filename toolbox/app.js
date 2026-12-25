@@ -148,7 +148,7 @@
     return img;
   }
 
-  const iconMapReady = fetchJson('icons/map.json?v=2026.12.26.1', 8000)
+  const iconMapReady = fetchJson('icons/map.json?v=2026.12.26.2', 8000)
     .then((data) => {
       if (!data || typeof data !== 'object') return;
       const byId = {};

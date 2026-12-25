@@ -34,7 +34,8 @@
     "rcvbibletopics": "rcvbibletopics-lily.png",
     "line-calendar": "line-calendar.png",
     "album-keeper": "album-keeper.png",
-    "ar-cam": "ar-cam.png"
+    "ar-cam": "ar-cam.png",
+    "muse-agora": "muse-agora.png"
   },
   "byPath": {
     "/morning-revival-today-site": "morning-revival-today-site.png",
@@ -110,6 +111,7 @@
     "line-calendar.pages.dev": "line-calendar.png",
     "album-keeper.pages.dev": "album-keeper.png",
     "ar-cam.pages.dev": "ar-cam.png",
+    "muse-agora.pages.dev": "muse-agora.png",
     "isaiahovercomer.github.io/photo-tidy": "album-keeper.png",
     "/marriage-fellowship": "marriage-fellowship.png",
     "isaiahovercomer.github.io/marriage-fellowship": "marriage-fellowship.png",

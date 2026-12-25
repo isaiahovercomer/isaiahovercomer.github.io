@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.26.1",
+    "version": "2026.12.26.2",
     "date": "2026/12/26"
   },
   "categories": [
@@ -315,6 +315,13 @@
           "url": "https://ar-cam.pages.dev/",
           "id": "ar-cam",
           "icon": "img/sites/ar-cam.png"
+        },
+        {
+          "title": "Muse人機共創沙龍",
+          "description": "人類與大家的 Muse 同場進入 8 座 3D 空間，支援語音聲紋、互動白板、網頁共創與 LINE 分享。",
+          "url": "https://muse-agora.pages.dev/",
+          "id": "muse-agora",
+          "icon": "img/sites/muse-agora.png"
         },
         {
           "title": "AI額度即時儀表板",
