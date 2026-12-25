@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.24.7",
+    "version": "2026.12.24.8",
     "date": "2026/12/24"
   },
   "categories": [
@@ -58,7 +58,7 @@
         },
         {
           "title": "青草地上－牧養家排材料庫",
-          "description": "牧養材料（中、英）、讀經材料（馬太、約翰福音）、小排材料（中榮職場排、福音鑰字）、福音見證；可閱讀、劃重點、全站搜尋。",
+          "description": "牧養材料（中、英）、讀經材料（馬太、約翰福音、聖經之旅）、小排材料（中榮職場排、福音鑰字、福音問答）、福音見證與故事；可閱讀、劃重點、全站搜尋。",
           "url": "https://green-pasture.pages.dev/",
           "id": "green-pasture",
           "icon": "img/sites/green-pasture.png"
