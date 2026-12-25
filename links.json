@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.24.8",
-    "date": "2026/12/24"
+    "version": "2026.12.25.1",
+    "date": "2026/12/25"
   },
   "categories": [
     {
@@ -97,18 +97,18 @@
       "title": "召會活動與報名",
       "items": [
         {
-          "title": "主恢復的烏陵土明",
-          "description": "點名系統前端介面小幫手：LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。",
-          "url": "https://chlife-stat.pages.dev/",
-          "id": "attendance-helper",
-          "icon": "img/sites/attendance-helper.png"
-        },
-        {
           "title": "一生全時間長大",
           "description": "全時間每日晨興讀經、一週時間表與禱告簿，可和同伴一起操練。",
           "url": "https://full-time-growing.pages.dev/",
           "id": "full-time-growing",
           "icon": "img/sites/full-time-growing.png"
+        },
+        {
+          "title": "主恢復的烏陵土明",
+          "description": "點名系統前端介面小幫手：LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。",
+          "url": "https://chlife-stat.pages.dev/",
+          "id": "attendance-helper",
+          "icon": "img/sites/attendance-helper.png"
         },
         {
           "title": "主恢復的民數記",
@@ -137,13 +137,6 @@
           "url": "https://propaoverseas.pages.dev/",
           "id": "global-prayer-globe",
           "icon": "img/sites/global-prayer-globe.png"
-        },
-        {
-          "title": "適婚聖徒交通平台",
-          "description": "適婚聖徒填寫資料、交託服事的父老；系統只告訴您可以找哪一位父老交通。",
-          "url": "https://greatmystery.pages.dev/",
-          "id": "marriage-fellowship",
-          "icon": "img/sites/marriage-fellowship.png"
         },
         {
           "title": "全臺青年統計",
@@ -261,6 +254,13 @@
           "url": "https://taiwan-life-time-machine.pages.dev/",
           "id": "taiwan-life-time-machine",
           "icon": "img/sites/taiwan-life-time-machine.png"
+        },
+        {
+          "title": "適婚聖徒交通平台",
+          "description": "適婚聖徒填寫資料、交託服事的父老；系統只告訴您可以找哪一位父老交通。",
+          "url": "https://greatmystery.pages.dev/",
+          "id": "marriage-fellowship",
+          "icon": "img/sites/marriage-fellowship.png"
         }
       ]
     },
@@ -296,7 +296,7 @@
           "icon": "img/sites/pdb-workbench.png"
         },
         {
-          "title": "相簿收納大師",
+          "title": "主恢復相簿收納師",
           "description": "找出相似的照片和影片，依人臉分類並自動命名資料夾，不會上傳。",
           "url": "https://album-keeper.pages.dev/",
           "id": "album-keeper",
