@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.25.4",
-    "date": "2026/12/25"
+    "version": "2026.12.26.1",
+    "date": "2026/12/26"
   },
   "categories": [
     {
@@ -308,6 +308,13 @@
           "url": "https://album-keeper.pages.dev/",
           "id": "album-keeper",
           "icon": "img/sites/album-keeper.png"
+        },
+        {
+          "title": "AR 濾鏡相機",
+          "description": "打開網頁就能拍照、錄影，濾鏡會跟着臉走；照片和影片不會上傳。",
+          "url": "https://ar-cam.pages.dev/",
+          "id": "ar-cam",
+          "icon": "img/sites/ar-cam.png"
         },
         {
           "title": "AI額度即時儀表板",

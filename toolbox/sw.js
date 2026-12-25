@@ -1,5 +1,5 @@
 // 快取本頁靜態檔及首頁連結資料；LIFF 連結、後端 API 與其他網址一律直接走網路。
-const CACHE = 'toolbox-v29';
+const CACHE = 'toolbox-v30';
 const FILES = [
   './',
   '../i18n.js',
@@ -43,6 +43,7 @@ const FILES = [
   'icons/full-time-growing.png',
   'icons/pdb-workbench.png',
   'icons/album-keeper.png',
+  'icons/ar-cam.png',
   'icons/numbered-score-studio.png',
   'icons/family-story-365.png',
   'icons/baby-naming-master.png',
