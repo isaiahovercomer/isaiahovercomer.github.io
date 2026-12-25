@@ -31,7 +31,7 @@
     "global-prayer-globe": "global-prayer-globe.png",
     "marriage-fellowship": "marriage-fellowship.png",
     "green-pasture": "green-pasture.png",
-    "rcvbibletopics": "rcvbibletopics.png",
+    "rcvbibletopics": "rcvbibletopics-lily.png",
     "line-calendar": "line-calendar.png",
     "album-keeper": "album-keeper.png"
   },
@@ -105,7 +105,7 @@
     "propaoverseas.pages.dev": "global-prayer-globe.png",
     "full-time-growing.pages.dev": "full-time-growing.png",
     "green-pasture.pages.dev": "green-pasture.png",
-    "rcvbibletopics.pages.dev": "rcvbibletopics.png",
+    "rcvbibletopics.pages.dev": "rcvbibletopics-lily.png",
     "line-calendar.pages.dev": "line-calendar.png",
     "album-keeper.pages.dev": "album-keeper.png",
     "isaiahovercomer.github.io/photo-tidy": "album-keeper.png",

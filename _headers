@@ -24,3 +24,6 @@
 
 /toolbox/sw.js
   Cache-Control: no-cache
+
+/toolbox/icons/map.json
+  Cache-Control: no-cache

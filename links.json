@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.25.3",
+    "version": "2026.12.25.4",
     "date": "2026/12/25"
   },
   "categories": [
@@ -68,7 +68,7 @@
           "description": "按類別查考聖經恢復本：表號、表徵、豫表，每條解釋附出處；可用交集、聯集、排除搜尋。",
           "url": "https://rcvbibletopics.pages.dev/",
           "id": "rcvbibletopics",
-          "icon": "img/sites/rcvbibletopics.png"
+          "icon": "img/sites/rcvbibletopics-lily.png"
         }
       ]
     },
