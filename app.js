@@ -73,6 +73,39 @@
     }
   };
 
+  // Prefetch only known local pages and their first-party assets on suitable connections.
+  const pageAssets = {
+    '/toolbox/': ['/toolbox/style.css', '/toolbox/config.js', '/toolbox/app.js?v=2026.12.26.4', '/i18n.js'],
+    '/line/': ['/line/style.css', '/line/app.js', '/i18n.js'],
+    '/attendance-helper/': [],
+    '/signup/': ['/i18n.js']
+  };
+  const prefetched = new Set();
+  function prefetchPage(anchor) {
+    const connection = navigator.connection;
+    if (connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || ''))) return;
+    let url;
+    try { url = new URL(anchor.href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin || !Object.prototype.hasOwnProperty.call(pageAssets, url.pathname)) return;
+    [url.pathname, ...pageAssets[url.pathname]].forEach((path) => {
+      if (prefetched.has(path)) return;
+      prefetched.add(path);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = path;
+      document.head.appendChild(link);
+    });
+  }
+  ['pointerover', 'focusin', 'touchstart'].forEach((type) => {
+    document.addEventListener(type, (event) => {
+      const anchor = event.target.closest('a[href]');
+      if (anchor) prefetchPage(anchor);
+    }, { passive: true });
+  });
+  function prefetchVisiblePages() {
+    document.querySelectorAll('a[href]').forEach(prefetchPage);
+  }
+
   const applyFilter = () => {
     const q = (searchEl.value || '').trim().toLowerCase();
     let visible = 0;
@@ -99,6 +132,8 @@
     })
     .then((data) => {
       render(data);
+      if ('requestIdleCallback' in window) requestIdleCallback(prefetchVisiblePages, { timeout: 3000 });
+      else setTimeout(prefetchVisiblePages, 1500);
       searchEl.addEventListener('input', applyFilter);
     })
     .catch((err) => {
