@@ -311,7 +311,7 @@
         },
         {
           "title": "召會生活AR相機",
-          "description": "打開網頁就能拍照、錄影，濾鏡會跟着臉走；照片和影片不會上傳。",
+          "description": "打開網頁就能拍照、錄影，濾鏡會跟着臉走；還能用 AR 看真實大小的約櫃。照片和影片不會上傳。",
           "url": "https://ar-cam.pages.dev/",
           "id": "ar-cam",
           "icon": "img/sites/ar-cam.png"
