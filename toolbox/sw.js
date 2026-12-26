@@ -25,6 +25,7 @@ const FILES = [
   'icons/recovery-transcript.png',
   'icons/message-reader.png',
   'icons/bible-atlas.png',
+  'icons/bible-prep.png',
   'icons/green-pasture.png',
   'icons/rcvbibletopics-lily.png',
   'icons/forms-app-web.png',

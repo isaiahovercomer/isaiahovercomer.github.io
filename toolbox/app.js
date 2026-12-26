@@ -141,6 +141,7 @@
     img.setAttribute('alt', '');
     img.setAttribute('width', '72');
     img.setAttribute('height', '72');
+    img.loading = 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', () => {
       if (img.parentNode) img.replaceWith(letterBadge(item.name));
