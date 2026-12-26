@@ -137,7 +137,7 @@
     const src = iconSrcFor(item.url, item.id);
     if (!src) return letterBadge(item.name);
     const img = document.createElement('img');
-    img.setAttribute('src', src);
+    img.setAttribute('src', src === 'icons/hymnguess.png' ? src + '?v=2026.12.26.6' : src);
     img.setAttribute('alt', '');
     img.setAttribute('width', '72');
     img.setAttribute('height', '72');
@@ -149,7 +149,7 @@
     return img;
   }
 
-  const iconMapReady = fetchJson('icons/map.json?v=2026.12.26.5', 8000)
+  const iconMapReady = fetchJson('icons/map.json?v=2026.12.26.6', 8000)
     .then((data) => {
       if (!data || typeof data !== 'object') return;
       const byId = {};

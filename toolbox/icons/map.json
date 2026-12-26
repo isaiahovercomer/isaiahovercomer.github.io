@@ -36,7 +36,8 @@
     "line-calendar": "line-calendar.png",
     "album-keeper": "album-keeper.png",
     "ar-cam": "ar-cam.png",
-    "muse-agora": "muse-agora.png"
+    "muse-agora": "muse-agora.png",
+    "hymnguess": "hymnguess.png"
   },
   "byPath": {
     "/morning-revival-today-site": "morning-revival-today-site.png",
@@ -114,6 +115,7 @@
     "album-keeper.pages.dev": "album-keeper.png",
     "ar-cam.pages.dev": "ar-cam.png",
     "muse-agora.pages.dev": "muse-agora.png",
+    "hymnguess.pages.dev": "hymnguess.png",
     "isaiahovercomer.github.io/photo-tidy": "album-keeper.png",
     "/marriage-fellowship": "marriage-fellowship.png",
     "isaiahovercomer.github.io/marriage-fellowship": "marriage-fellowship.png",
