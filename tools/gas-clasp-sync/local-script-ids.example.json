@@ -1,0 +1,26 @@
+{
+  "ai-quota-dashboard-site": {
+    "scriptId": "",
+    "deploymentId": ""
+  },
+  "fulltime-weekly-report": {
+    "scriptId": "",
+    "deploymentId": ""
+  },
+  "line-outreach": {
+    "scriptId": "",
+    "deploymentId": ""
+  },
+  "line-prayer-wall": {
+    "scriptId": "",
+    "deploymentId": ""
+  },
+  "line-love-letter": {
+    "scriptId": "",
+    "deploymentId": ""
+  },
+  "line-signup": {
+    "scriptId": "",
+    "deploymentId": ""
+  }
+}

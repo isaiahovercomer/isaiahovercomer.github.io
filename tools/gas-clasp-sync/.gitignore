@@ -1,0 +1,11 @@
+# 本機設定與憑證，絕不提交
+local-script-ids.json
+.clasp.json
+**/.clasp.json
+.clasprc.json
+**/.clasprc.json
+
+# 備份與工作目錄
+backups/
+.work/
+*.log

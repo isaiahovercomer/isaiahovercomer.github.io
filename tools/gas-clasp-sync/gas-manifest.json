@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "sitesRootNote": "6 個站點 repo 的上層目錄；可用 --sites-root 或環境變數 GAS_SITES_ROOT 指定。",
+  "sites": [
+    {
+      "name": "ai-quota-dashboard-site",
+      "repo": "ai-quota-dashboard-site",
+      "title": "AI額度即時儀表板",
+      "codeGs": "backend/Code.gs",
+      "extraBackendFiles": [],
+      "frontendFiles": [
+        "app/index.html",
+        "app/sw.js"
+      ],
+      "apiUrlFile": "app/index.html",
+      "apiUrlPattern": "api:\\s*'https://script\\.google\\.com/macros/s/[^']+/exec'",
+      "frontendVersion": {
+        "file": "app/sw.js",
+        "regex": "const CACHE = '([^']+)'"
+      },
+      "frontendVersionSources": [
+        {
+          "file": "app/sw.js",
+          "regex": "const CACHE = '([^']+)'"
+        }
+      ],
+      "backendVersion": null,
+      "requiresSetup": "conditional",
+      "setupNote": "第一次部署前需執行 setup()；之後更新通常不必重跑，若新增觸發程序再執行。",
+      "scriptId": "",
+      "deploymentId": "",
+      "notes": "後端在 backend/Code.gs。前端沒有語意化版本號，只有 app/sw.js 的快取名稱 aq-vN。Code.gs 沒有版本常數，也沒有 appsscript.json 入庫。"
+    },
+    {
+      "name": "fulltime-weekly-report",
+      "repo": "fulltime-weekly-report",
+      "title": "全時間工作重點回報",
+      "codeGs": "Code.gs",
+      "extraBackendFiles": [],
+      "frontendFiles": [
+        "index.html",
+        "build/app.js",
+        "sw.js",
+        "VERSION"
+      ],
+      "apiUrlFile": "build/app.js",
+      "apiUrlPattern": "const GAS_URL = 'https://script\\.google\\.com/macros/s/[^']+/exec'",
+      "frontendVersion": {
+        "file": "VERSION",
+        "regex": "^(v[0-9]+\\.[0-9]+\\.[0-9]+)"
+      },
+      "frontendVersionSources": [
+        {
+          "file": "VERSION",
+          "regex": "^(v[0-9]+\\.[0-9]+\\.[0-9]+)"
+        },
+        {
+          "file": "sw.js",
+          "regex": "const CACHE = '[a-z]+-(v[0-9]+\\.[0-9]+\\.[0-9]+)'"
+        },
+        {
+          "file": "index.html",
+          "regex": "id=\"app-ver-text\">[^<]*?(v[0-9]+\\.[0-9]+\\.[0-9]+)"
+        }
+      ],
+      "backendVersion": null,
+      "requiresSetup": true,
+      "setupNote": "Code.gs 註明：第一次和每次更新程式後執行一次 setup()，再建立新版本部署。",
+      "scriptId": "",
+      "deploymentId": "",
+      "notes": "版本在 VERSION 檔第一行，並同步到 sw.js 快取名稱與頁尾。index.html 內也有 GAS_URL。"
+    },
+    {
+      "name": "line-outreach",
+      "repo": "line-outreach",
+      "title": "LINE 開展隊紀錄與彙整建立平台",
+      "codeGs": "Code.gs",
+      "extraBackendFiles": [],
+      "frontendFiles": [
+        "index.html",
+        "build/js/01-core.js",
+        "sw.js",
+        "VERSION"
+      ],
+      "apiUrlFile": "build/js/01-core.js",
+      "apiUrlPattern": "const GAS_URL = 'https://script\\.google\\.com/macros/s/[^']+/exec'",
+      "frontendVersion": {
+        "file": "VERSION",
+        "regex": "^(v[0-9]+\\.[0-9]+\\.[0-9]+)"
+      },
+      "frontendVersionSources": [
+        {
+          "file": "VERSION",
+          "regex": "^(v[0-9]+\\.[0-9]+\\.[0-9]+)"
+        },
+        {
+          "file": "sw.js",
+          "regex": "const CACHE = '[a-z]+-(v[0-9]+\\.[0-9]+\\.[0-9]+)'"
+        }
+      ],
+      "backendVersion": null,
+      "requiresSetup": true,
+      "setupNote": "Code.gs 註明：第一次和每次更新程式後執行一次 setup()，再建立新版本部署。",
+      "scriptId": "",
+      "deploymentId": "",
+      "notes": "版本在 VERSION 檔第一行。建置後的 index.html 也含 GAS_URL。"
+    },
+    {
+      "name": "line-prayer-wall",
+      "repo": "line-prayer-wall",
+      "title": "我的代禱卡．小區代禱牆",
+      "codeGs": "Code.gs",
+      "extraBackendFiles": [],
+      "frontendFiles": [
+        "index.html",
+        "sw.js"
+      ],
+      "apiUrlFile": "index.html",
+      "apiUrlPattern": "const GAS_URL = 'https://script\\.google\\.com/macros/s/[^']+/exec'",
+      "frontendVersion": {
+        "file": "index.html",
+        "regex": "const APP_VERSION = '([^']+)'"
+      },
+      "frontendVersionSources": [
+        {
+          "file": "index.html",
+          "regex": "const APP_VERSION = '([^']+)'"
+        },
+        {
+          "file": "sw.js",
+          "regex": "const CACHE = '[a-z-]+-v([0-9]+\\.[0-9]+\\.[0-9]+)'"
+        }
+      ],
+      "backendVersion": null,
+      "requiresSetup": true,
+      "setupNote": "Code.gs 註明：第一次（或更新程式後）執行一次 setup()，再部署新版本。",
+      "scriptId": "",
+      "deploymentId": "",
+      "notes": "版本在 index.html 的 APP_VERSION。"
+    },
+    {
+      "name": "line-love-letter",
+      "repo": "line-love-letter",
+      "title": "LINE 流通神聖的愛圖卡建立平台",
+      "codeGs": "Code.gs",
+      "extraBackendFiles": [],
+      "frontendFiles": [
+        "index.html",
+        "sw.js"
+      ],
+      "apiUrlFile": "index.html",
+      "apiUrlPattern": "const GAS_URL = 'https://script\\.google\\.com/macros/s/[^']+/exec'",
+      "frontendVersion": {
+        "file": "index.html",
+        "regex": "const APP_VERSION = '([^']+)'"
+      },
+      "frontendVersionSources": [
+        {
+          "file": "index.html",
+          "regex": "const APP_VERSION = '([^']+)'"
+        },
+        {
+          "file": "sw.js",
+          "regex": "const CACHE = '[a-z]+-v([0-9]+\\.[0-9]+\\.[0-9]+)'"
+        }
+      ],
+      "backendVersion": null,
+      "requiresSetup": "conditional",
+      "setupNote": "第一次或更新欄位後才需要執行 setup()；若只改程式邏輯，部署新版本即可。",
+      "scriptId": "",
+      "deploymentId": "",
+      "notes": "版本在 index.html 的 APP_VERSION。"
+    },
+    {
+      "name": "line-signup",
+      "repo": "line-signup",
+      "title": "LINE 介面活動登記建立平台",
+      "codeGs": "Code.gs",
+      "extraBackendFiles": [],
+      "frontendFiles": [
+        "index.html",
+        "sw.js"
+      ],
+      "apiUrlFile": "index.html",
+      "apiUrlPattern": "const GAS_URL = 'https://script\\.google\\.com/macros/s/[^']+/exec'",
+      "frontendVersion": {
+        "file": "index.html",
+        "regex": "const APP_VERSION = '([^']+)'"
+      },
+      "frontendVersionSources": [
+        {
+          "file": "index.html",
+          "regex": "const APP_VERSION = '([^']+)'"
+        },
+        {
+          "file": "sw.js",
+          "regex": "const CACHE = '[a-z]+-v([0-9]+\\.[0-9]+\\.[0-9]+)'"
+        }
+      ],
+      "backendVersion": null,
+      "requiresSetup": true,
+      "setupNote": "Code.gs 註明：更新程式後執行一次 setup() 補齊欄位，再部署新版本。",
+      "scriptId": "",
+      "deploymentId": "",
+      "notes": "版本在 index.html 的 APP_VERSION。"
+    }
+  ]
+}
