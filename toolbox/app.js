@@ -141,6 +141,7 @@
     img.setAttribute('alt', '');
     img.setAttribute('width', '72');
     img.setAttribute('height', '72');
+    img.loading = 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', () => {
       if (img.parentNode) img.replaceWith(letterBadge(item.name));
@@ -148,7 +149,7 @@
     return img;
   }
 
-  const iconMapReady = fetchJson('icons/map.json?v=2026.12.26.3', 8000)
+  const iconMapReady = fetchJson('icons/map.json?v=2026.12.26.4', 8000)
     .then((data) => {
       if (!data || typeof data !== 'object') return;
       const byId = {};

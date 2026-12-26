@@ -132,7 +132,7 @@ h1 .en {
   box-shadow: var(--shadow);
 }
 
-.search-wrap input::placeholder { color: #9A948A; }
+.search-wrap input::placeholder { color: #6F6A62; opacity: 1; }
 .search-wrap input:focus {
   outline: var(--focus);
   outline-offset: var(--focus-off);
