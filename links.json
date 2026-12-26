@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.26.5",
-    "date": "2026/12/26"
+    "version": "2026.12.26.6",
+    "date": "2026/12/27"
   },
   "categories": [
     {
@@ -106,7 +106,7 @@
         },
         {
           "title": "這首我會！",
-          "description": "主恢復詩歌你唱我猜：收錄 286 首詩歌，依常用度分 1～5 級，支援百萬挑戰、小排派對、每日一首與排行榜。",
+          "description": "主恢復詩歌你唱我猜：KTV 同步歌詞、詩歌學習圖鑑與徽章收集，透過 LINE 邀約同伴一起搶答，還有水、山、愛等意象專場與排行榜。",
           "url": "https://hymnguess.pages.dev/",
           "id": "hymnguess",
           "icon": "img/sites/hymnguess.png"

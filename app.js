@@ -32,8 +32,8 @@
       const cards = cat.items.map((item) => {
         const icon = item.icon
           ? (/\.png$/i.test(item.icon)
-              ? `<picture><source srcset="${escapeHtml(item.icon.replace(/\.png$/i, '.webp'))}" type="image/webp"><img class="card-icon" src="${escapeHtml(item.icon)}" alt="" width="52" height="52" loading="lazy" decoding="async"></picture>`
-              : `<img class="card-icon" src="${escapeHtml(item.icon)}" alt="" width="52" height="52" loading="lazy" decoding="async">`)
+              ? `<picture><source srcset="${escapeHtml(item.icon.replace(/\.png$/i, '.webp') + (item.id === 'hymnguess' ? '?v=2026.12.26.6' : ''))}" type="image/webp"><img class="card-icon" src="${escapeHtml(item.icon + (item.id === 'hymnguess' ? '?v=2026.12.26.6' : ''))}" alt="" width="52" height="52" loading="lazy" decoding="async"></picture>`
+              : `<img class="card-icon" src="${escapeHtml(item.icon + (item.id === 'hymnguess' ? '?v=2026.12.26.6' : ''))}" alt="" width="52" height="52" loading="lazy" decoding="async">`)
           : '';
         const text = `${item.title} ${item.description} ${cat.title}`.toLowerCase();
         return `
@@ -75,7 +75,7 @@
 
   // Prefetch only known local pages and their first-party assets on suitable connections.
   const pageAssets = {
-    '/toolbox/': ['/toolbox/style.css', '/toolbox/config.js', '/toolbox/app.js?v=2026.12.26.4', '/i18n.js'],
+    '/toolbox/': ['/toolbox/style.css', '/toolbox/config.js', '/toolbox/app.js?v=2026.12.26.6', '/i18n.js?v=13'],
     '/line/': ['/line/style.css', '/line/app.js', '/i18n.js'],
     '/attendance-helper/': [],
     '/signup/': ['/i18n.js']
