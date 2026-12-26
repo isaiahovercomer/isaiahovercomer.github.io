@@ -728,6 +728,12 @@ export async function unlinkOAuthIdentity(env, currentUserId, provider) {
   }
 
   const remaining = identities.find(i => i.provider !== provider);
+  // GEM28: 站長鎖定——若此帳號是站長（users.email 或任一綁定身分的 email 為站長信箱），
+  // 解除綁定前先把站長信箱保留在 users.email，避免解除 Google 綁定後失去站長身分。
+  if (isUserOwner(user, identities) && !isOwnerEmail(user.email)) {
+    await db.prepare('UPDATE users SET email = ? WHERE id = ?').bind(OWNER_ADMIN_EMAIL, currentUserId).run();
+    user.email = OWNER_ADMIN_EMAIL;
+  }
   const now = new Date().toISOString();
 
   await db
