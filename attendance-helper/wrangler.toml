@@ -1,0 +1,8 @@
+name = "chlife-stat"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-25"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chlife-stat-db"
+database_id = "a44426cc-c86d-445b-a562-bdf041a20b51"
