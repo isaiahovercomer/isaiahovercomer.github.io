@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.26.7",
+    "version": "2026.12.27.1",
     "date": "2026/12/27"
   },
   "categories": [
@@ -57,8 +57,8 @@
           "icon": "img/sites/bible-atlas.png"
         },
         {
-          "title": "主恢復聖經介係詞互動學習",
-          "description": "用 3D 動畫看懂 26 種語言的介係詞；可旋轉、發音、測驗，附希臘文、希伯來文的聖經出處。",
+          "title": "主恢復多語言介係詞互動學習",
+          "description": "用 3D 動畫看懂 28 種語言的介係詞；可旋轉、發音、測驗、並排比較，也能從經節查介系詞和字首，附希臘文、希伯來文的聖經出處。",
           "url": "https://bible-prep.pages.dev/",
           "id": "bible-prep",
           "icon": "img/sites/bible-prep.png"

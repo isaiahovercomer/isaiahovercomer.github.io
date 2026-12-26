@@ -75,7 +75,7 @@
 
   // Prefetch only known local pages and their first-party assets on suitable connections.
   const pageAssets = {
-    '/toolbox/': ['/toolbox/style.css', '/toolbox/config.js', '/toolbox/app.js?v=2026.12.26.7', '/i18n.js?v=13'],
+    '/toolbox/': ['/toolbox/style.css', '/toolbox/config.js', '/toolbox/app.js?v=2026.12.27.1', '/i18n.js?v=14'],
     '/line/': ['/line/style.css', '/line/app.js', '/i18n.js'],
     '/attendance-helper/': [],
     '/signup/': ['/i18n.js']
