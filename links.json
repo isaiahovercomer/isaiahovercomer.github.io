@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.26.4",
+    "version": "2026.12.26.5",
     "date": "2026/12/26"
   },
   "categories": [
@@ -55,6 +55,13 @@
           "url": "https://bible-timemap.pages.dev/",
           "id": "bible-atlas",
           "icon": "img/sites/bible-atlas.png"
+        },
+        {
+          "title": "主恢復聖經介係詞互動學習",
+          "description": "用 3D 動畫看懂 26 種語言的介係詞；可旋轉、發音、測驗，附希臘文、希伯來文的聖經出處。",
+          "url": "https://bible-prep.pages.dev/",
+          "id": "bible-prep",
+          "icon": "img/sites/bible-prep.png"
         },
         {
           "title": "青草地上－牧養家排材料庫",
