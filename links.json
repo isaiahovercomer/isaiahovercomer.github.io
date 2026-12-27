@@ -6,8 +6,8 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.27.1",
-    "date": "2026/12/27"
+    "version": "2026.12.28.1",
+    "date": "2026/12/28"
   },
   "categories": [
     {
@@ -50,8 +50,8 @@
           "icon": "img/sites/message-reader.png"
         },
         {
-          "title": "聖經史地時間軸",
-          "description": "拖動時間軸，看聖經歷史在地圖上展開：列國疆域、地名、事件與人物行程。",
+          "title": "聖經之旅",
+          "description": "恢復本聖經實境探索：走進創世記的 3D 現場，認識從亞當到保羅的人物，也有聖經歷史地圖。",
           "url": "https://bible-timemap.pages.dev/",
           "id": "bible-atlas",
           "icon": "img/sites/bible-atlas.png"
