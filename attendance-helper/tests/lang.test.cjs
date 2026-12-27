@@ -54,7 +54,7 @@ for (const [locale, expected] of [['zh-TW', 'zh-Hant'], ['zh-HK', 'zh-Hant'], ['
     const { context, page, errors } = await open(locale);
     assert.strictEqual(await htmlLang(page), expected);
     const label = expected === 'en' ? 'Sign in with LINE' : '用 LINE 登入';
-    assert.ok(await page.getByRole('button', { name: label }).isVisible());
+    await page.getByRole('button', { name: label }).waitFor({ state: 'visible', timeout: 5000 });
     assert.deepStrictEqual(errors, []);
     await context.close();
   });
@@ -89,14 +89,15 @@ test('手動切換會記住，並優先於系統語言', async () => {
 });
 
 // 英文介面各畫面：390px 不水平捲動、按鈕文字不溢出、不殘留中文介面字
-const zhUi = /點名完成|名單上哪一位|我的資料|基本資料|等你確認|上傳到點名系統|新增到名單|合照點名|各群組人數|重設示範資料|做成分享圖|看我這一週|對準聚會/;
+const zhUi = /點名完成|名單上哪一位|我的資料|基本資料|等你確認|上傳到點名系統|新增到名單|合照點名|各群組人數|重設示範資料|做成分享圖|看我這一週|對準聚會|開始點名|示範身分|目前身分|登出|管轄總覽|小區負責|會所管理員/;
 const screens = {
-  admin: ['zone', 'qr', 'review', 'add', 'photo'],
+  admin: ['check', 'zone', 'qr', 'review', 'add', 'photo', 'me'],
   member: ['check', 'scan', 'scan/%E4%B8%BB%E6%97%A5', 'photo', 'me', 'pair'],
 };
 for (const [who, routes] of Object.entries(screens)) {
   test(`英文介面（${who}）各畫面 390px 不破版、無殘留中文介面字`, async () => {
     const { context, page, errors } = await open('en-US');
+    await page.getByRole('button', { name: /Show demo roles/ }).click();
     await page.getByRole('button', { name: who === 'admin' ? /church admin/ : /self check-in only/ }).click();
     for (const route of [...routes, 'login']) {
       if (route === 'login') await page.evaluate(() => localStorage.removeItem('att_session'));
