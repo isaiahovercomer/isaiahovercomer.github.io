@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/auth-admin.css">
+<link rel="stylesheet" href="assets/auth-admin.css?v=0.6.0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="主恢復的烏陵土明">
 <meta property="og:description" content="點名系統前端介面小幫手。LINE／Google 登入、掃永久 QR、依權限看小區總覽與報表。">
@@ -80,8 +80,8 @@
   .seg button{height:42px;border-radius:10px;font-size:15px;font-weight:700;color:var(--ink);background:transparent}
   .seg button.sel{background:#fff}
   /* nav */
-  nav.tab{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));height:62px;background:#fff;border-top:1px solid var(--line);
-    max-width:430px;margin:0 auto;width:100%}
+  nav.tab{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));height:calc(62px + env(safe-area-inset-bottom,0px));
+    padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--line);max-width:430px;margin:0 auto;width:100%}
   nav.tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--sub);text-decoration:none}
   nav.tab a.on{color:var(--blue)}
   nav.tab svg{width:23px;height:23px}
@@ -121,20 +121,37 @@
   .langbar + .screen{padding-top:8px}
   .tile .tname{overflow-wrap:anywhere}
   nav.tab a span{text-align:center;line-height:13px;padding:0 2px;overflow-wrap:anywhere}
+  /* 有底部導覽時，最後的按鈕不被導覽列擋住 */
+  body.has-nav .screen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  /* 登入頁：示範身分收合 */
+  .demo-toggle{align-self:center;margin-top:22px;min-height:44px;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+  .demo-toggle:focus-visible,.chip:focus-visible,.tile:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .demo-panel{margin-top:6px}
+  .whoami{display:flex;align-items:center;gap:12px}
+  .whoami .av{width:44px;height:44px;border-radius:22px;background:var(--blue);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .whoami .nm{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+  .steps{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;line-height:19px;color:var(--sub)}
+  .steps b{color:var(--blue-d)}
+  .rollsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .rollsel select{height:46px;font-size:16px}
+  .roll .tile{height:64px}
+  .roll .chipbar{gap:6px}
+  .roll .chip{height:38px;padding:0 12px;font-size:14px;border-radius:19px}
+  .roll .tile .tname{font-size:16px;line-height:21px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="nav"></div>
-<script src="assets/auth-admin.js"></script>
+<script src="assets/auth-admin.js?v=0.6.0"></script>
 <script>
 "use strict";
 /* ============================================================
-   點名小幫手 — 輔助點名 PWA  v0.5.0
+   點名小幫手 — 輔助點名 PWA  v0.6.0
    前端 + localStorage 資料層 + 永久 QR + 依權限隱藏頁面 + B 匯出
    寫回 chlife-stat.org = 可抽換的 syncAdapter（預設 B：匯出/人工覆核）
    ============================================================ */
-var VERSION="0.5.0";
+var VERSION="0.6.0";
 
 /* ====== 登入設定：填入你自己的「公開 ID」即啟用真實登入 ======
    LIFF_ID：LINE Developers → LINE Login channel → LIFF，端點網址填本頁網址
@@ -154,13 +171,23 @@ function detectLang(){
 var LANG = detectLang();
 var I18N={
   zh:{app:"主恢復的烏陵土明",tagline:"點名系統前端介面小幫手",
-    nav_check:"點名",nav_scan:"掃碼",nav_photo:"合照",nav_zone:"小區",nav_me:"我",
+    nav_check:"點名",nav_scan:"掃碼",nav_photo:"合照",nav_zone:"小區",nav_me:"我的",nav_overview:"管轄總覽",
     login_line:"用 LINE 登入",login_google:"用 Google 登入",demo:"示範身分（體驗不同權限）",
     week_this:"本週",week_last:"上週",done:"已同步",wait:"待上傳",notyet:"還沒點",
     my_check:"我的點名",overview:"總覽",qr:"聚會 QR code",review:"覆核與同步",addmember:"新增聖徒",
     myinfo:"我的資料",export:"匯出給點名系統",upload_now:"現在上傳",
-    permanent:"永久碼，換週繼續掃",nav_qr:"聚會 QR code",nav_review:"覆核與同步",nav_add:"新增聖徒",
-    lang_aria:"切換語言 中 / EN"},
+    permanent:"永久碼，換週繼續掃",nav_qr:"聚會QR",nav_review:"覆核",nav_add:"新增聖徒",
+    lang_aria:"切換語言 中 / EN",
+    login_intro:"用 LINE 或 Google 登入，就能直接開始本週點名。",checking_auth:"正在確認登入狀態…",
+    demo_show:"想先試用？展開示範身分",demo_hide:"收起示範身分",
+    signed_in_as:"已登入身分",enter_roll:"進入開始點名",start_roll:"開始本週點名",roll_title:"開始點名",
+    roll_steps_1:"選聚會",roll_steps_2:"選小區／排",roll_steps_3:"點名字＝到，再點一次取消",
+    roll_area:"小區",roll_pai:"排",roll_all:"全部",roll_done:"已點",roll_people:"人",roll_empty:"這個範圍沒有名單",
+    roll_photo:"用合照點名",roll_qr:"產生聚會 QR",
+    role_admin:"會所管理員",role_daq:"大區負責",role_xiao:"小區負責",role_member:"一般成員",src_demo:"示範身分",
+    account_btn:"帳號與綁定",logout:"登出",switch_demo:"切換示範身分",my_identity:"目前身分",
+    not_paired:"還沒配對名字",pair_hint:"先在名單上找到自己的名字，就能開始點名。",go_pair:"去配對名字",
+    linked_roster:"已連結名單",unlinked_roster:"尚未配對"},
   en:{app:"Urim & Thummim",tagline:"Attendance system front-end helper",
     nav_check:"Check-in",nav_scan:"Scan",nav_photo:"Photo",nav_zone:"Group",nav_me:"Me",
     login_line:"Sign in with LINE",login_google:"Sign in with Google",demo:"Demo role (try each permission)",
@@ -168,7 +195,18 @@ var I18N={
     my_check:"My check-in",overview:"Overview",qr:"Meeting QR code",review:"Review & sync",addmember:"Add a saint",
     myinfo:"My profile",export:"Export to system",upload_now:"Upload now",
     permanent:"It's a permanent code that keeps working every week",nav_qr:"QR code",nav_review:"Review",nav_add:"Add",
-    lang_aria:"Switch language 中 / EN"}
+    nav_overview:"Overview",
+    lang_aria:"Switch language 中 / EN",
+    login_intro:"Sign in with LINE or Google to start this week's check-in right away.",checking_auth:"Checking your sign-in…",
+    demo_show:"Want to try first? Show demo roles",demo_hide:"Hide demo roles",
+    signed_in_as:"Signed in as",enter_roll:"Go to check-in",start_roll:"Start this week's check-in",roll_title:"Start check-in",
+    roll_steps_1:"Pick a meeting",roll_steps_2:"Pick an area / group",roll_steps_3:"Tap a name to mark present; tap again to undo",
+    roll_area:"Area",roll_pai:"Group",roll_all:"All",roll_done:"Checked",roll_people:"people",roll_empty:"No one on the roster in this scope",
+    roll_photo:"Group photo check-in",roll_qr:"Meeting QR code",
+    role_admin:"Church admin",role_daq:"District leader",role_xiao:"Area leader",role_member:"Member",src_demo:"Demo role",
+    account_btn:"Account & sign-in",logout:"Sign out",switch_demo:"Switch demo role",my_identity:"Current identity",
+    not_paired:"Your name isn't linked yet",pair_hint:"Find your name on the roster first, then you can check in.",go_pair:"Link my name",
+    linked_roster:"Linked to roster",unlinked_roster:"Not linked"}
 };
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.zh[k]||k;}
 /* 行內字串：L('中文','English') */
@@ -307,6 +345,84 @@ var DEMO_EN={a1:"簡晨光 (church admin)",a2:"District leader (一大區)",a3:"
 var LEVEL_RANK={church:3,daq:2,xiao:1,pai:1,member:0};
 function session(){return store.get('att_session',null);}
 function setSession(s){store.set('att_session',s);}
+function clearLocalSession(){try{localStorage.removeItem('att_session');localStorage.removeItem('att_me_member');}catch(e){} delete MEM.att_session; delete MEM.att_me_member;}
+/* 配對記錄的 key：真實帳號用後端 userId；示範／離線登入用 provider + 外部 ID */
+function pairKey(s){return s&&s.authUser&&s.userId?('auth:'+s.userId):bindKey(s&&s.provider,s&&s.extId);}
+/* 管理端（會所／大區／小區負責）才看得到的畫面 */
+var ADMIN_ROUTES=['qr','review','add'];
+function isAdminSession(s){return !!(s&&s.role==='admin'&&s.level!=='member');}
+/* 登入後的落點：管理員→點名清單；已配對成員→我的點名；未配對成員→配對名字 */
+function landingRoute(s){
+  if(!s) return 'login';
+  if(isAdminSession(s)) return 'check';
+  return store.get('att_me_member',null)?'check':'pair';
+}
+function roleLabel(s){
+  if(!s) return '';
+  if(s.level==='church') return t('role_admin');
+  if(s.level==='daq') return t('role_daq');
+  if(s.level==='xiao'||s.level==='pai') return t('role_xiao');
+  return t('role_member');
+}
+
+/* ---------- 帳號系統（ChlifeAuth）↔ 點名介面（att_session）同步 ----------
+   - 後端 /api/auth/me 確認登入（status==='auth'）才寫入真實身分；權限一律以後端 isAdmin 為準
+   - 換了不同真實帳號：不沿用前一個帳號的權限與配對
+   - anon／offline／停權：清掉殘留的真實 att_session（示範身分不受影響）
+   - 前端只是介面同步；後端 API 仍各自驗證權限 */
+function authSnap(){return window.ChlifeAuth?window.ChlifeAuth.getState():{status:'offline',authenticated:false,user:null,isAdmin:false};}
+var _authWaitExpired=!window.ChlifeAuth;
+setTimeout(function(){_authWaitExpired=true; if(authSnap().status==='loading') render();},4000);
+function authUserOk(snap){return !!(snap&&snap.status==='auth'&&snap.authenticated&&snap.user&&snap.user.id&&snap.user.status!=='revoked');}
+function syncAuthSession(snap){
+  var u=snap.user, cur=session(), admin=!!snap.isAdmin;
+  var next={id:'auth:'+u.id,userId:u.id,authUser:true,name:u.displayName||u.email||L('使用者','User'),email:u.email||'',
+    provider:u.provider||'',level:admin?'church':'member',role:admin?'admin':'member',scopeId:admin?'c1':null};
+  var same=!!(cur&&cur.authUser&&cur.userId===u.id);
+  if(same&&cur.pendingName) next.pendingName=cur.pendingName;
+  if(!same){
+    // 新登入或換帳號（含原本是示範身分）：配對只沿用「這個帳號」自己的記錄
+    var map=store.get('att_bindmap',{});
+    store.set('att_me_member',map[pairKey(next)]||null);
+  }
+  if(JSON.stringify(cur)!==JSON.stringify(next)) setSession(next);
+  return !same;
+}
+/* 自動導頁用 replace，避免按返回鍵又被拉回 */
+function goReplace(hash){
+  try{history.replaceState(null,'','#'+hash);}catch(e){location.replace('#'+hash);return;}
+  render();
+}
+var _lastAuthKey='';
+function handleAuth(snap){
+  if(!snap||snap.status==='loading') return;
+  var route=currentRoute().name;
+  var before=JSON.stringify(session());
+  var key=[snap.status,snap.isAdmin,snap.user?snap.user.id:''].join('|');
+  if(authUserOk(snap)){
+    if(_signingOut) return;
+    syncAuthSession(snap);
+    if(CONFIG.LIFF_ID) window.__liffResumed=true; // 已用帳號系統登入，不再讓 LIFF 自動登入覆蓋
+    if(route==='login'){ _lastAuthKey=key; goReplace(landingRoute(session())); return; }
+  } else {
+    var s=session();
+    if(s&&s.authUser){ clearLocalSession(); if(route!=='login'){ _lastAuthKey=key; goReplace('login'); return; } }
+  }
+  if(key!==_lastAuthKey||JSON.stringify(session())!==before){ _lastAuthKey=key; render(); }
+}
+/* 站內登出：兩邊一起登出（att_session + 後端 cookie） */
+var _signingOut=false;
+function signOutAll(){
+  clearLocalSession();
+  _demoOpen=false;
+  var st=authSnap();
+  if(window.ChlifeAuth&&st.status!=='offline'){
+    _signingOut=true;
+    try{ Promise.resolve(window.ChlifeAuth.logout()).then(function(){_signingOut=false;},function(){_signingOut=false;}); }catch(e){_signingOut=false;}
+  }
+  if(currentRoute().name==='login') render(); else go('login');
+}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
 /* 找 scope 節點 */
 function findNode(id,node){
@@ -352,6 +468,7 @@ function b64url(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.lengt
 function decodeJwt(tok){try{return JSON.parse(b64url(String(tok).split('.')[1]));}catch(e){return {};}}
 function bindKey(provider,id){return provider+':'+(id||'');}
 function onRealLogin(provider,info){
+  if(authUserOk(authSnap())) return; // 帳號系統已登入時，以帳號系統為準
   setSession({id:"user-"+(info.id||provider),name:info.name||(provider==='line'?'LINE 使用者':'Google 使用者'),
     level:"member",role:"member",provider:provider,email:info.email||"",extId:info.id||""});
   var map=store.get('att_bindmap',{});
@@ -441,10 +558,28 @@ function render(){
   applyLang();
   var r=currentRoute();
   var s=session();
-  if(!s && r.name!=='login'){ go('login'); return; }
+  var authState=window.ChlifeAuth?window.ChlifeAuth.getState():null;
+  var st=authSnap();
+  // 真實登入：以帳號系統為準同步 att_session；殘留的真實身分在確認前不給權限
+  if(authUserOk(st) && !_signingOut){
+    if(!(s&&s.authUser&&s.userId===st.user.id&&s.role===(st.isAdmin?'admin':'member'))){ syncAuthSession(st); s=session(); }
+  } else if(s && s.authUser){
+    if(st.status==='loading' && !_authWaitExpired){ s=null; r={name:'authwait',args:[]}; }
+    else { clearLocalSession(); s=null; }
+  } else if(!s && r.name!=='login' && st.status==='loading' && !_authWaitExpired){
+    r={name:'authwait',args:[]}; // 深連結（例如 #review）先等帳號確認，不急著丟回登入頁
+  }
+  if(r.name!=='authwait'){
+    if(!s && r.name!=='login'){ goReplace('login'); return; }
+    // 已登入就不停在登入頁（短暫停留時也只顯示「已登入身分」）
+    if(s && s.authUser && r.name==='login'){ goReplace(landingRoute(s)); return; }
+    // 依權限：成員不能進管理頁；管理員不需要配對
+    if(s && !isAdminSession(s) && ADMIN_ROUTES.indexOf(r.name)>=0){ goReplace(landingRoute(s)); return; }
+    if(s && isAdminSession(s) && r.name==='pair'){ goReplace(landingRoute(s)); return; }
+    if(s && KNOWN_ROUTES.indexOf(r.name)<0){ goReplace(landingRoute(s)); return; }
+  }
   // 語言鈕（中 / EN）與帳號／管理後台按鈕
   var bar=el('div',{class:'langbar'});
-  var authState=window.ChlifeAuth?window.ChlifeAuth.getState():null;
   if(authState && (authState.status==='auth' || authState.status==='anon')){
     if(authState.isAdmin){
       var admBtn=el('button',{type:'button',class:'ca-bar-btn ca-bar-admin'});
@@ -461,22 +596,53 @@ function render(){
   lang.onclick=toggleLang; bar.appendChild(lang); app.appendChild(bar);
   if(window.ChlifeAuth) window.ChlifeAuth.track('route_view',{route:r.name});
   var views={login:vLogin,pair:vPair,check:vCheck,scan:vScan,photo:vPhoto,me:vMe,
-    zone:vZone,qr:vQR,review:vReview,add:vAdd};
+    zone:vZone,qr:vQR,review:vReview,add:vAdd,authwait:vAuthWait};
   (views[r.name]||vLogin)(app,r.args);
   // 底部導覽（依權限）
-  if(s && r.name!=='login') buildNav(nav,r.name,s);
+  var hasNav=!!(s && r.name!=='login' && r.name!=='authwait');
+  document.body.classList.toggle('has-nav',hasNav);
+  if(hasNav) buildNav(nav,r.name,s);
 }
 
+var KNOWN_ROUTES=['login','pair','check','scan','photo','me','zone','qr','review','add'];
+/* ===== 確認登入中（有殘留的真實身分，等 /api/auth/me 回覆前不給權限） ===== */
+function vAuthWait(app){
+  var sc=el('div',{class:'screen pad-sm col',style:'align-items:center;justify-content:center;text-align:center;gap:14px'});
+  sc.appendChild(el('div',{class:'emblem60'},emblem(60)));
+  var p=el('p',{class:'muted',role:'status','aria-live':'polite'}); p.textContent=t('checking_auth');
+  sc.appendChild(p);
+  app.appendChild(sc);
+}
 /* ===== 登入 ===== */
+var _demoOpen=false;
 function vLogin(app){
-  if(CONFIG.LIFF_ID && !window.__liffResumed){ window.__liffResumed=true; liffAutoResume(); }
+  var st=authSnap();
+  var s=session();
+  // LIFF 自動續登只用在無帳號服務（離線／靜態預覽）時，避免覆蓋帳號系統的真實身分
+  if(CONFIG.LIFF_ID && !window.__liffResumed && st.status==='offline'){ window.__liffResumed=true; liffAutoResume(); }
   var sc=el('div',{class:'screen pad-sm'});
   var hd=el('div',{class:'col',style:'align-items:center;text-align:center;gap:8px;margin:14px 0 4px'});
   hd.appendChild(el('div',{class:'emblem60'},emblem(60)));
   hd.appendChild(el('h1',{style:'font-size:30px;line-height:38px'},t('app')));
   hd.appendChild(el('p',{style:'font-family:var(--serif);font-size:16px;letter-spacing:3px;color:#45618F;font-weight:700;margin-top:2px'},t('tagline')));
   sc.appendChild(hd);
-  sc.appendChild(el('div',{style:'height:10px'}));
+  // 已登入（短暫停在登入頁）：只顯示已登入身分與「進入開始點名」
+  if(s && s.authUser && authUserOk(st)){
+    sc.appendChild(el('div',{style:'height:14px'}));
+    sc.appendChild(identityCard(s,false));
+    var go1=el('button',{class:'btn',style:'margin-top:14px;height:58px;font-size:18px'}); go1.textContent=t('enter_roll');
+    go1.onclick=function(){ goReplace(landingRoute(session())); };
+    sc.appendChild(go1);
+    sc.appendChild(el('div',{class:'foot'},L('輔助介面，非點名系統官方功能','A helper interface, not an official feature of the attendance system')+' · v'+VERSION));
+    app.appendChild(sc); return;
+  }
+  // 帳號服務確認中：先不顯示登入鈕，避免已登入者看到一閃而過的登入畫面
+  if(st.status==='loading' && !_authWaitExpired){
+    var w=el('p',{class:'muted',role:'status','aria-live':'polite',style:'text-align:center;margin-top:24px'}); w.textContent=t('checking_auth');
+    sc.appendChild(w); app.appendChild(sc); return;
+  }
+  sc.appendChild(el('p',{class:'muted',style:'text-align:center;margin:4px 6px 0'},esc(t('login_intro'))));
+  sc.appendChild(el('div',{style:'height:16px'}));
   var line=el('button',{class:'btn green'},
     '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 21l1.3-3.6C3.9 16 3 13.9 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"/></svg>'+t('login_line'));
   line.onclick=function(){
@@ -493,20 +659,31 @@ function vLogin(app){
   };
   sc.appendChild(g);
 
-  sc.appendChild(el('div',{style:'height:18px'}));
+  // 示範身分：預設收合成底部小連結，點開才展開
+  var panelId='demo-panel';
+  var toggle=el('button',{type:'button',class:'demo-toggle','aria-expanded':_demoOpen?'true':'false','aria-controls':panelId,'data-demo-toggle':''});
+  toggle.textContent=(_demoOpen?t('demo_hide'):t('demo_show'))+(_demoOpen?' ▴':' ▾');
+  var panel=el('div',{id:panelId,class:'demo-panel col'+(_demoOpen?'':' hide')});
   var demo=el('div',{class:'card col gap10'});
   demo.appendChild(el('label',null,t('demo')));
   DEMO_ACCOUNTS.forEach(function(a){
-    var b=el('button',{class:'btn ghost',style:'justify-content:space-between;height:48px;font-size:15px'},
+    var b=el('button',{class:'btn ghost',style:'justify-content:space-between;height:48px;font-size:15px','data-demo':a.id},
       '<span>'+(LANG==='en'?DEMO_EN[a.id]:a.name)+'</span><span style="color:#98A2B3" aria-hidden="true">›</span>');
     b.onclick=function(){ pickDemo(a); };
     demo.appendChild(b);
   });
-  sc.appendChild(demo);
-
-  var reset=el('button',{class:'tiny',style:'margin-top:14px;color:#98A2B3;text-decoration:underline;align-self:center'},L('重設示範資料','Reset demo data'));
+  panel.appendChild(demo);
+  var reset=el('button',{class:'tiny',style:'margin-top:14px;min-height:44px;color:#667085;text-decoration:underline;align-self:center'},L('重設示範資料','Reset demo data'));
   reset.onclick=function(){ store.set('att_seed_v',0); try{localStorage.removeItem('att_session');localStorage.removeItem('att_me_member');}catch(e){} seed(); toast(L('已重設','Demo data reset')); };
-  sc.appendChild(reset);
+  panel.appendChild(reset);
+  toggle.onclick=function(){
+    _demoOpen=!_demoOpen;
+    panel.classList.toggle('hide',!_demoOpen);
+    toggle.setAttribute('aria-expanded',_demoOpen?'true':'false');
+    toggle.textContent=(_demoOpen?t('demo_hide'):t('demo_show'))+(_demoOpen?' ▴':' ▾');
+  };
+  sc.appendChild(toggle);
+  sc.appendChild(panel);
   sc.appendChild(el('div',{class:'foot'},L('輔助介面，非點名系統官方功能','A helper interface, not an official feature of the attendance system')+' · v'+VERSION));
   app.appendChild(sc);
 }
@@ -516,7 +693,39 @@ function doLogin(provider){
   store.set('att_me_member',null);
   go('pair');
 }
+/* 目前身分卡（登入頁短暫停留、我的頁面共用） */
+function identityCard(s,withActions){
+  var card=el('div',{class:'card col gap12','data-identity':''});
+  card.appendChild(el('label',null,esc(s&&s.authUser?t('signed_in_as'):t('my_identity'))));
+  var who=el('div',{class:'whoami'});
+  var av=el('div',{class:'av','aria-hidden':'true'}); av.textContent=String((s&&s.name)||'?').slice(0,1).toUpperCase();
+  var txt=el('div',{class:'col',style:'min-width:0;flex:1'});
+  var nm=el('div',{class:'nm'}); nm.textContent=(s&&!s.authUser&&LANG==='en'&&DEMO_EN[s.id])||(s&&s.name)||'';
+  var src=s&&s.authUser?(s.provider==='line'?'LINE':s.provider==='google'?'Google':''):t('src_demo');
+  var sub=el('div',{class:'tiny',style:'overflow-wrap:anywhere'}); sub.textContent=[roleLabel(s),src,s&&s.authUser?s.email:''].filter(Boolean).join(' · ');
+  txt.appendChild(nm); txt.appendChild(sub);
+  who.appendChild(av); who.appendChild(txt);
+  card.appendChild(who);
+  if(withActions){
+    var g=el('div',{class:'grid2'});
+    if(s&&s.authUser){
+      var acc=el('button',{class:'btn ghost sm',style:'width:100%'}); acc.textContent=t('account_btn');
+      acc.onclick=function(){ if(window.ChlifeAuth) window.ChlifeAuth.openAccountModal(); };
+      g.appendChild(acc);
+    } else {
+      var sw=el('button',{class:'btn ghost sm',style:'width:100%'}); sw.textContent=t('switch_demo');
+      sw.onclick=function(){ clearLocalSession(); _demoOpen=true; go('login'); };
+      g.appendChild(sw);
+    }
+    var out=el('button',{class:'btn ghost sm',style:'width:100%','data-signout':''}); out.textContent=t('logout');
+    out.onclick=signOutAll;
+    g.appendChild(out);
+    card.appendChild(g);
+  }
+  return card;
+}
 function pickDemo(a){
+  if(authUserOk(authSnap())) return; // 已用真實帳號登入時不切成示範身分
   setSession(a);
   if(a.level==="member"){
     // 綁定到一位示範成員（陳恩典 → 取第一位）
@@ -524,7 +733,7 @@ function pickDemo(a){
     store.set('att_me_member',m.id);
     go('check');
   } else {
-    go('zone');
+    go('check');
   }
 }
 
@@ -534,7 +743,7 @@ function vPair(app){
   var sc=el('div',{class:'screen pad-sm col gap16'});
   sc.appendChild(el('p',{class:'tiny',style:'color:var(--blue);font-weight:700'},L('示範小區 · 第 2 步','Demo area · Step 2')));
   sc.appendChild(el('h1',null,L('名單上哪一位是你？','Which one on the roster is you?')));
-  sc.appendChild(el('p',{class:'muted'},L('依你的名稱「'+(s.name||'')+'」找到這幾位，請選一位。','We found these people matching your name “'+(s.name||'')+'”. Please pick one.')));
+  sc.appendChild(el('p',{class:'muted'},esc(L('依你的名稱「'+(s.name||'')+'」找到這幾位，請選一位。','We found these people matching your name “'+(s.name||'')+'”. Please pick one.'))));
   var cand=getMembers().slice(0,3);
   var box=el('div',{class:'col gap10'});
   var picked={id:cand[0].id};
@@ -570,8 +779,11 @@ function vPair(app){
     store.set('att_pending',pend);
     store.set('att_me_member',m.id);
     var ss=session();
-    if(ss&&ss.provider){var map=store.get('att_bindmap',{});map[bindKey(ss.provider,ss.extId)]=m.id;store.set('att_bindmap',map);}
-    setSession({id:ss?ss.id:"guest",name:ss.name,level:"member",role:"member",provider:ss.provider,extId:ss?ss.extId:"",pendingName:m.name});
+    if(ss&&(ss.authUser||ss.provider)){var map=store.get('att_bindmap',{});map[pairKey(ss)]=m.id;store.set('att_bindmap',map);}
+    // 保留原本的身分欄位（真實帳號的 userId／email／provider），只加上待覆核的名字
+    var next={}; for(var k in ss) next[k]=ss[k];
+    next.level="member"; next.role="member"; next.pendingName=m.name;
+    setSession(next);
     toast(L('已送出，等區負責弟兄覆核','Submitted. Waiting for a leader to review.'));
     go('check');
   };
@@ -582,14 +794,24 @@ function vPair(app){
 
 /* ===== 我的點名 ===== */
 function vCheck(app){
+  if(isAdminSession(session())){ vRoll(app); return; }
   var meId=store.get('att_me_member',null);
   var me=getMembers().filter(function(m){return m.id===meId;})[0];
   var sc=el('div',{class:'screen col gap12'});
+  if(!me){
+    sc.appendChild(el('h1',null,t('my_check')));
+    var pc=el('div',{class:'card col gap12'});
+    pc.appendChild(el('h2',null,esc(t('not_paired'))));
+    pc.appendChild(el('p',{class:'muted'},esc(t('pair_hint'))));
+    var pb=el('button',{class:'btn'}); pb.textContent=t('go_pair'); pb.onclick=function(){go('pair');};
+    pc.appendChild(pb); sc.appendChild(pc);
+    app.appendChild(sc); return;
+  }
   var nw=nowWeek();
   var state=store.get('att_check_week',null)||{y:nw.year,w:nw.week};
   var isThis=(state.y===nw.year&&state.w===nw.week);
   var head=el('div',{class:'row'});
-  head.innerHTML='<div class="col" style="flex:1"><h1>'+t('my_check')+'</h1><div class="tiny">'+(me?me.name+' · '+me.xiao+' '+me.pai:L('尚未配對','Not linked yet'))+'</div></div>';
+  head.innerHTML='<div class="col" style="flex:1"><h1>'+t('my_check')+'</h1><div class="tiny">'+esc(me.name+' · '+me.xiao+' '+me.pai)+'</div></div>';
   var att=getAtt();
   var waiting=0; MEETINGS.forEach(function(ty){var k=attKey(meId,ty,state.y,state.w);if(att[k]&&att[k].status==='wait')waiting++;});
   var pill=el('span',{class:'pill'+(waiting?' warn':' ok')}, waiting?(t('wait')+' '+waiting):t('done'));
@@ -640,6 +862,121 @@ function vCheck(app){
   grid.appendChild(box);
   sc.appendChild(grid);
   sc.appendChild(el('p',{class:'tiny',style:'text-align:center;margin-top:4px'},L('點一下是有參加，再點一次就取消。','Tap once to mark attended; tap again to undo. ')+'v'+VERSION));
+  app.appendChild(sc);
+}
+
+/* ===== 管理端：本週點名清單（登入後的落點，一進來就能開始點名） ===== */
+function defaultMeeting(){
+  var d=new Date().getDay();
+  for(var k in DEFAULT_DAY){ if(DEFAULT_DAY[k]===d) return k; }
+  return "主日";
+}
+function vRoll(app){
+  var acc=session();
+  var sc=el('div',{class:'screen col gap12 roll'});
+  var nw=nowWeek();
+  var lw=(function(){var r=weekRange(nw.year,nw.week);var d=new Date(r.mon);d.setUTCDate(d.getUTCDate()-7);return isoWeek(d);})();
+  var wk=store.get('att_roll_week',null);
+  if(!wk||!((wk.y===nw.year&&wk.w===nw.week)||(wk.y===lw.year&&wk.w===lw.week))) wk={y:nw.year,w:nw.week};
+  var isThis=(wk.y===nw.year&&wk.w===nw.week);
+  var type=store.get('att_roll_type',null); if(MEETINGS.indexOf(type)<0) type=defaultMeeting();
+  var node=acc.level==='church'?getTree():findNode(acc.scopeId);
+  var scopeName=node?node.name:L('我的範圍','My scope');
+  // 範圍內的小區與排
+  var xiaos=[];
+  (function walk(n){ if(!n) return; if(n.level==='xiao') xiaos.push(n); if(n.children) n.children.forEach(walk); })(node);
+  var filt=store.get('att_roll_filter',null)||{};
+  var xiaoNames=xiaos.map(function(x){return x.name;});
+  var xiao=(filt.xiao==='all'||xiaoNames.indexOf(filt.xiao)>=0)?filt.xiao:(xiaoNames[0]||'all');
+  var xNode=xiaos.filter(function(x){return x.name===xiao;})[0];
+  var pais=xNode?xNode.children.map(function(p){return p.name;}):[];
+  var pai=(xNode&&pais.indexOf(filt.pai)>=0)?filt.pai:'all';
+  var mem=membersInScope(acc).filter(function(m){
+    return (xiao==='all'||m.xiao===xiao)&&(pai==='all'||m.pai===pai);
+  });
+  var att=getAtt();
+  var done=mem.filter(function(m){return att[attKey(m.id,type,wk.y,wk.w)];}).length;
+
+  // 標題與範圍
+  var head=el('div',{class:'row'});
+  var hc=el('div',{class:'col',style:'flex:1;min-width:0'});
+  hc.appendChild(el('h1',null,esc(t('roll_title'))));
+  var sub=el('div',{class:'tiny'}); sub.textContent=scopeName+' · '+roleLabel(acc); hc.appendChild(sub);
+  head.appendChild(hc);
+  var pill=el('span',{class:'pill'+(done?' ok':''),'data-roll-count':''}); pill.textContent=t('roll_done')+' '+done+' / '+mem.length+' '+t('roll_people');
+  head.appendChild(pill);
+  sc.appendChild(head);
+  var steps=el('div',{class:'steps'});
+  steps.innerHTML='<span><b>1</b> '+esc(t('roll_steps_1'))+'</span><span><b>2</b> '+esc(t('roll_steps_2'))+'</span><span><b>3</b> '+esc(t('roll_steps_3'))+'</span>';
+  sc.appendChild(steps);
+
+  // 週切換
+  var seg=el('div',{class:'seg'});
+  var bLast=el('button',{class:isThis?'':'sel','aria-pressed':isThis?'false':'true'}); bLast.textContent=t('week_last');
+  var bThis=el('button',{class:isThis?'sel':'','aria-pressed':isThis?'true':'false'}); bThis.textContent=t('week_this');
+  bLast.onclick=function(){store.set('att_roll_week',{y:lw.year,w:lw.week});render();};
+  bThis.onclick=function(){store.set('att_roll_week',{y:nw.year,w:nw.week});render();};
+  seg.appendChild(bLast); seg.appendChild(bThis); sc.appendChild(seg);
+  sc.appendChild(el('div',{class:'tiny',style:'text-align:center;margin-top:-4px'},weekLabel(wk.y,wk.w)));
+  if(!isThis){
+    sc.appendChild(el('div',{class:'card',style:'background:var(--amber-bg);border-color:var(--amber);color:#7A2710;font-size:14px;line-height:21px'},
+      L('<b>正在補點上週。</b>補點會改到已統計的數字。','<b>You’re filling in last week.</b> This changes numbers already counted.')));
+  }
+
+  // 1. 聚會
+  var chips=el('div',{class:'chipbar',role:'group','aria-label':t('roll_steps_1')});
+  MEETINGS.forEach(function(ty){
+    var c=el('button',{class:'chip'+(type===ty?' on':''),'aria-pressed':type===ty?'true':'false'}); c.textContent=lbl(ty);
+    c.onclick=function(){store.set('att_roll_type',ty);render();};
+    chips.appendChild(c);
+  });
+  sc.appendChild(chips);
+
+  // 2. 小區／排
+  var selBox=el('div',{class:'rollsel'});
+  function mkSel(labelText,opts,val,onch){
+    var w=el('div',{class:'col gap8'});
+    var lb=el('label'); lb.textContent=labelText; w.appendChild(lb);
+    var se=el('select',{'aria-label':labelText});
+    opts.forEach(function(o){var op=el('option',{value:o[0]}); op.textContent=o[1]; if(o[0]===val) op.selected=true; se.appendChild(op);});
+    se.onchange=function(){onch(se.value);};
+    w.appendChild(se); return w;
+  }
+  var xOpts=[['all',t('roll_all')]].concat(xiaoNames.map(function(n){return [n,n];}));
+  selBox.appendChild(mkSel(t('roll_area'),xOpts,xiao,function(v){store.set('att_roll_filter',{xiao:v,pai:'all'});render();}));
+  var pOpts=[['all',t('roll_all')]].concat(pais.map(function(n){return [n,n];}));
+  var pSel=mkSel(t('roll_pai'),pOpts,pai,function(v){store.set('att_roll_filter',{xiao:xiao,pai:v});render();});
+  if(!xNode) pSel.querySelector('select').disabled=true;
+  selBox.appendChild(pSel);
+  sc.appendChild(selBox);
+
+  // 3. 名單：點一下＝到，再點一次取消
+  var grid=el('div',{class:'grid2','data-roll-list':''});
+  if(!mem.length) sc.appendChild(el('p',{class:'muted',style:'text-align:center'},esc(t('roll_empty'))));
+  mem.forEach(function(m){
+    var k=attKey(m.id,type,wk.y,wk.w);
+    var rec=att[k], on=!!rec;
+    var tile=el('button',{class:'tile'+(on?' on':''),'aria-pressed':on?'true':'false'});
+    tile.innerHTML='<span class="mark">'+(on?tick('#1849A9'):'')+'</span>'+
+      '<span class="col" style="min-width:0"><span class="tname">'+esc(m.name)+'</span><span class="tsub">'+esc((xiao==='all'?m.xiao+' ':'')+m.pai+' · '+lbl(m.group))+'</span></span>';
+    tile.onclick=function(){
+      var a=getAtt(); var nextOn=!a[k];
+      if(a[k]) delete a[k];
+      else { a[k]={status:syncAdapter.mode()==='instant'?'done':'wait',by:'leader',ts:Date.now()}; syncAdapter.mark(a[k]); }
+      setAtt(a);
+      if(window.ChlifeAuth) window.ChlifeAuth.track('check_toggle',{route:'check',target:type,on:nextOn});
+      var y=window.scrollY; render(); window.scrollTo(0,y);
+    };
+    grid.appendChild(tile);
+  });
+  sc.appendChild(grid);
+
+  // 其他點名方式
+  var g=el('div',{class:'grid2'});
+  var ph=el('button',{class:'btn ghost sm',style:'width:100%;height:auto;min-height:44px;padding:6px 8px'}); ph.textContent=t('roll_photo'); ph.onclick=function(){go('photo');};
+  var qb=el('button',{class:'btn ghost sm',style:'width:100%;height:auto;min-height:44px;padding:6px 8px'}); qb.textContent=t('roll_qr'); qb.onclick=function(){go('qr');};
+  g.appendChild(ph); g.appendChild(qb); sc.appendChild(g);
+  sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},L('輔助介面，非點名系統官方功能','A helper interface, not an official feature of the attendance system')+' · v'+VERSION));
   app.appendChild(sc);
 }
 
@@ -703,7 +1040,7 @@ function vPhoto(app){
   b.onclick=function(){
     var a=getAtt();var nw=nowWeek();
     found.forEach(function(m){a[attKey(m.id,"主日",nw.year,nw.week)]={status:syncAdapter.mode()==='instant'?'done':'wait',by:'face',ts:Date.now()};});
-    setAtt(a); if(window.ChlifeAuth) window.ChlifeAuth.track('photo_checkin',{route:'photo',count:found.length}); toast(L('已點上 '+found.length+' 位','Checked in '+found.length+' people')); go('zone');
+    setAtt(a); if(window.ChlifeAuth) window.ChlifeAuth.track('photo_checkin',{route:'photo',count:found.length}); toast(L('已點上 '+found.length+' 位','Checked in '+found.length+' people')); go(isAdminSession(session())?'check':'zone');
   };
   sc.appendChild(b);
   sc.appendChild(el('p',{class:'tiny',style:'text-align:center'},L('只比對自己同意登錄臉部的人。合照比對完就刪除，不會留存。未成年需家長同意。','Only people who opted in to face matching are compared. The photo is deleted right after matching and never kept. Minors need a parent’s consent.')));
@@ -715,8 +1052,11 @@ function vMe(app){
   var meId=store.get('att_me_member',null);
   var me=getMembers().filter(function(m){return m.id===meId;})[0]||{name:session().name,sex:"姊妹",group:"青職",identity:"聖徒",birth:"",baptism:""};
   var sc=el('div',{class:'screen col gap16 pad-sm'});
-  var h=el('div',{class:'row'});h.innerHTML='<h1 style="flex:1">'+t('myinfo')+'</h1><span class="pill ok">'+L('已連結名單','Linked to roster')+'</span>';
+  var linked=!!getMembers().filter(function(m){return m.id===meId;})[0];
+  var h=el('div',{class:'row'});h.innerHTML='<h1 style="flex:1">'+t('myinfo')+'</h1>'+(isAdminSession(session())?'':'<span class="pill '+(linked?'ok':'warn')+'">'+(linked?t('linked_roster'):t('unlinked_roster'))+'</span>');
   sc.appendChild(h);
+  // 目前身分＋登出（真實帳號：帳號系統與點名介面一起登出）
+  sc.appendChild(identityCard(session(),true));
   // 人臉
   var face=el('div',{class:'card col gap12'});
   var faceN=me.face||3;
@@ -735,7 +1075,7 @@ function vMe(app){
   face.appendChild(fb);
   sc.appendChild(face);
   // 基本資料
-  function field(lbl,val,ph){return '<div class="col gap8"><label>'+lbl+'</label><input value="'+(val||'')+'" placeholder="'+(ph||'')+'"></div>';}
+  function field(lbl,val,ph){return '<div class="col gap8"><label>'+lbl+'</label><input value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>';}
   function sel(lb,opts,val){var o=opts.map(function(x){return '<option value="'+x+'"'+(x===val?' selected':'')+'>'+lbl(x)+'</option>';}).join('');return '<div class="col gap8"><label>'+lb+'</label><select>'+o+'</select></div>';}
   var basic=el('div',{class:'card col gap12'});
   basic.innerHTML='<h2>'+L('基本資料','Basic info')+'</h2>'+field(L('姓名（必填）','Name (required)'),me.name)+
@@ -779,6 +1119,11 @@ function vZone(app){
   }
   sc.appendChild(head);
   sc.appendChild(el('div',{class:'tiny'},L('名單 '+mem.length+' 人','Roster: '+mem.length)+' · '+scopeLabel(acc)+' · '+L('上週資料','Last week’s data')));
+  if(isAdminSession(acc)){
+    var startB=el('button',{class:'btn green',style:'height:56px;font-size:18px'}); startB.textContent=t('start_roll');
+    startB.onclick=function(){go('check');};
+    sc.appendChild(startB);
+  }
 
   // 統計（上週）
   function count(ty){var a=getAtt();var c=0;mem.forEach(function(m){if(a[attKey(m.id,ty,lw.year,lw.week)])c++;});return c;}
@@ -892,9 +1237,9 @@ function vReview(app){
     var row=el('div',{class:'col gap8',style:'border-bottom:1px solid var(--line2);padding-bottom:12px'});
     if(p.kind==='pair'){
       row.innerHTML='<div class="tiny" style="color:var(--sub);font-weight:700">'+L('連結名字','Name link')+'</div>'+
-        '<div style="font-size:16px"><b>'+p.memberName+'</b>'+L('（'+p.pai+'）',' ('+p.pai+') ')+'<span class="tiny">← '+p.from+'</span></div>';
+        '<div style="font-size:16px"><b>'+esc(p.memberName)+'</b>'+esc(L('（'+p.pai+'）',' ('+p.pai+') '))+'<span class="tiny">← '+esc(p.from)+'</span></div>';
     } else {
-      row.innerHTML='<div class="tiny" style="color:var(--sub);font-weight:700">'+L('新朋友資料','New friend info')+'</div><div style="font-size:16px"><b>'+(p.memberName||L('新朋友','New friend'))+'</b> '+L('自己填了資料','filled in their own info')+'</div>';
+      row.innerHTML='<div class="tiny" style="color:var(--sub);font-weight:700">'+L('新朋友資料','New friend info')+'</div><div style="font-size:16px"><b>'+esc(p.memberName||L('新朋友','New friend'))+'</b> '+L('自己填了資料','filled in their own info')+'</div>';
     }
     var g=el('div',{class:'grid2'});
     var ok=el('button',{class:'btn sm',style:'width:100%'},L('通過','Approve'));
@@ -1041,13 +1386,15 @@ function buildNav(nav,route,s){
   if(s.level==='member'){
     items=[["check","nav_check",icC()],["scan","nav_scan",icS()],["photo","nav_photo",icP()],["zone","nav_zone",icZ()],["me","nav_me",icM()]];
   } else {
-    // 區負責端：總覽、QR、覆核、合照、新增；上層範圍由 scope 決定，無權限的不會出現
-    items=[["zone","nav_zone",icZ()],["qr","nav_scan",icQ()],["review","nav_check",icR()],["photo","nav_photo",icP()],["add","nav_me",icA()]];
+    // 區負責端：點名（第一格，登入後的落點）、聚會 QR、管轄總覽、覆核、我的；合照與新增由各頁捷徑進入
+    items=[["check","nav_check",icC()],["qr","nav_qr",icQ()],["zone","nav_overview",icZ()],["review","nav_review",icR()],["me","nav_me",icM()]];
   }
-  var wrap=el('nav',{class:'tab'});wrap.style.setProperty('--n',items.length);
-  var labels={check:t('nav_check'),scan:(s.level==='member'?t('nav_scan'):t('nav_qr')),photo:t('nav_photo'),zone:t('nav_zone'),me:(s.level==='member'?t('nav_me'):t('nav_add')),qr:t('nav_qr'),review:t('nav_review'),add:t('nav_add')};
+  var wrap=el('nav',{class:'tab','aria-label':L('主要功能','Main navigation')});wrap.style.setProperty('--n',items.length);
+  var labels={check:t('nav_check'),scan:t('nav_scan'),photo:t('nav_photo'),zone:(s.level==='member'?t('nav_zone'):t('nav_overview')),me:t('nav_me'),qr:t('nav_qr'),review:t('nav_review'),add:t('nav_add')};
   items.forEach(function(it){
-    var a=el('a',{href:'#'+it[0],class:(route===it[0]?'on':'')});
+    var on=route===it[0]||(route==='add'&&it[0]==='review')||(route==='photo'&&it[0]==='check'&&s.level!=='member');
+    var a=el('a',{href:'#'+it[0],class:(on?'on':'')});
+    if(on) a.setAttribute('aria-current','page');
     a.innerHTML=it[2]+'<span>'+(labels[it[0]]||t(it[1]))+'</span>';
     wrap.appendChild(a);
   });
@@ -1065,21 +1412,17 @@ function icA(){return svgwrap('<circle cx="9" cy="8" r="4"/><path d="M3 21c0-3.3
 
 render();
 if(window.ChlifeAuth){
-  var _lastAuthKey='';
-  window.ChlifeAuth.onChange(function(snap){
-    var key=[snap.status,snap.authenticated,snap.isAdmin,snap.user?snap.user.id:''].join('|');
-    if(snap.authenticated && snap.user && !session()){
-      setSession({id:snap.user.id,name:snap.user.displayName||snap.user.email||'User',level:snap.isAdmin?'church':'member',scopeId:snap.isAdmin?'c1':null,role:snap.isAdmin?'admin':'member',provider:snap.user.provider,email:snap.user.email||''});
-      if(!snap.isAdmin && !store.get('att_me_member',null)){ var ms=getMembers(); if(ms.length) store.set('att_me_member',ms[0].id); }
-      if(currentRoute().name==='login'){ go(snap.isAdmin?'zone':'check'); return; }
-    }
-    if(key!==_lastAuthKey){ _lastAuthKey=key; render(); }
-  });
+  // 狀態變化：OAuth 導回、/api/auth/me 完成、帳號視窗登出／解除綁定
+  window.ChlifeAuth.onChange(handleAuth);
+  // 初始化時 ChlifeAuth 可能已經完成
+  handleAuth(window.ChlifeAuth.getState());
   window.addEventListener('chlife-auth-logout',function(){
-    try{localStorage.removeItem('att_session');}catch(e){}
-    go('login');
+    clearLocalSession(); _demoOpen=false;
+    if(currentRoute().name==='login') render(); else goReplace('login');
   });
 }
+// 其他分頁登出或切換身分：重新整理畫面
+window.addEventListener('storage',function(e){ if(e.key==='att_session'||e.key===null) render(); });
 </script>
 </body>
 </html>

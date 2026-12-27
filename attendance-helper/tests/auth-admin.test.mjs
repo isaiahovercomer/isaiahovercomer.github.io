@@ -520,7 +520,7 @@ test('11. static assets: config, routes, no cross emoji / forbidden wording, no 
   const html = readFileSync(new URL('index.html', root), 'utf8');
   assert.match(html, /assets\/auth-admin\.css/);
   assert.match(html, /assets\/auth-admin\.js/);
-  assert.match(html, /var VERSION="0\.5\.0"/);
+  assert.match(html, /var VERSION="0\.6\.0"/);
   assert.match(html, /\/api\/auth\/google\/start\?return_to=/);
   assert.match(html, /\/api\/auth\/line\/start\?return_to=/);
 
