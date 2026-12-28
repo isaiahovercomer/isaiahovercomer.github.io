@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.28.1",
+    "version": "2026.12.28.2",
     "date": "2026/12/28"
   },
   "categories": [
@@ -20,6 +20,13 @@
           "url": "https://interlinear-bible-bcq.pages.dev/",
           "id": "interlinear-bible",
           "icon": "img/sites/interlinear-bible.png"
+        },
+        {
+          "title": "聖經恢復本・串珠字彙星圖",
+          "description": "動態可視化探索恢復本 26,000+ 串珠與中英原文字彙：3D 星圖、彩虹弧線、聖經螺旋塔、圓環星盤與串珠項鏈軌道。",
+          "url": "https://rcv-chain.pages.dev/",
+          "id": "rcv-chain",
+          "icon": "img/sites/rcv-chain.png"
         },
         {
           "title": "中英晨興聖言",

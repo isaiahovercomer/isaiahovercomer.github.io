@@ -149,7 +149,7 @@
     return img;
   }
 
-  const iconMapReady = fetchJson('icons/map.json?v=2026.12.28.1', 8000)
+  const iconMapReady = fetchJson('icons/map.json?v=2026.12.28.2', 8000)
     .then((data) => {
       if (!data || typeof data !== 'object') return;
       const byId = {};
@@ -214,7 +214,7 @@
   const EXCLUDED_ITEM_IDS = new Set(['isaiahs-garden', 'ai-quota-dashboard']);
   const CATEGORY_ORDER = ['bible', 'church', 'line-cards', 'tools', 'music', 'family', 'games', 'social', 'info'];
   const ITEM_ORDER = {
-    bible: ['morning-revival-today-site', 'interlinear-bible'],
+    bible: ['morning-revival-today-site', 'interlinear-bible', 'rcv-chain'],
     church: ['forms-app-web', 'taichung-church-reports-site', 'global-prayer-globe', '2026-tcchlife-pyramid', '2026-twyp-chlife'],
     'line-cards': ['line-tools', 'line-signup', 'line-link-card', 'line-love-letter', 'line-prayer-wall', 'line-outreach', 'fulltime-weekly-report'],
     tools: ['pdb-workbench', 'album-keeper'],
