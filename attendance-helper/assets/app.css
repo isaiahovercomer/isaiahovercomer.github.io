@@ -211,4 +211,10 @@ nav.tab svg{width:23px;height:23px}
 .radio-row{display:flex;align-items:flex-start;gap:10px;min-height:44px}
 .radio-row input{margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 桌機滑鼠回饋（手機用 :active，不受影響） */
+@media (hover:hover) and (pointer:fine){
+  .btn:hover,.tile:hover,.chip:hover,.langbtn:hover,.back:hover{box-shadow:var(--raise)}
+  .btn.primary:hover,.btn.amber:hover,.btn.indigo:hover,.btn.emerald:hover,.btn.line:hover{filter:brightness(1.04)}
+  nav.tab a:hover{color:var(--blue-ink)}
+}
 @media (min-width:431px){body{background:#e3e9f1}}
