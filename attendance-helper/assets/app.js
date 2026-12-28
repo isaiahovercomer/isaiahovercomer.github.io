@@ -705,7 +705,7 @@ function vPair(app){
     toast(L('已送出，等區負責弟兄覆核','Submitted. Waiting for a leader to review.'));
     go('check');
   }));
-  sc.appendChild(el('p',{class:'tiny center'},L('這裡只會看到姓名和所在的排，看不到別人的電話、生日等資料。','You can only see names and groups here — not other people’s phone numbers, birthdays, or other details.')));
+  sc.appendChild(el('p',{class:'tiny center'},L('這裏只會看到姓名和所在的排，看不到別人的電話、生日等資料。','You can only see names and groups here — not other people’s phone numbers, birthdays, or other details.')));
   app.appendChild(sc);
 }
 /* 配對前記在帳號上的自己點名：合併到名單上的名字（同一聚會同一週不重複） */
@@ -1173,7 +1173,7 @@ function vMe(app){
     pend.push({kind:'newinfo',memberName:me.name,ts:Date.now()});
     store.set('att_pending',pend); if(window.ChlifeAuth) window.ChlifeAuth.track('profile_save',{route:'me'}); toast(L('已送出，待覆核','Submitted for review'));
   }));
-  sc.appendChild(el('p',{class:'tiny center'},L('確認後才會新增或更新到點名系統的名單。這裡不收身分證字號。','The attendance system roster is only added to or updated after confirmation. National ID numbers are not collected here.')));
+  sc.appendChild(el('p',{class:'tiny center'},L('確認後才會新增或更新到點名系統的名單。這裏不收身分證字號。','The attendance system roster is only added to or updated after confirmation. National ID numbers are not collected here.')));
   var pv=el('p',{class:'foot'}); pv.appendChild(el('a',{href:'privacy.html'},L('隱私權政策','Privacy policy'))); sc.appendChild(pv);
   app.appendChild(sc);
 }
@@ -1354,11 +1354,11 @@ function vReview(app){
     var tx=el('span'); add(tx,el('b',null,title),el('br'),el('span',{class:'tiny'},desc));
     add(r,inp,tx); return r;
   }
-  sync.appendChild(radio('instant',L('點了就上傳','Upload on check-in'),L('大家一點名，系統裡馬上看得到（需官方介面核准後生效）','Check-ins show up in the system right away (takes effect once the official API is approved)')));
+  sync.appendChild(radio('instant',L('點了就上傳','Upload on check-in'),L('大家一點名，系統裏馬上看得到（需官方介面核准後生效）','Check-ins show up in the system right away (takes effect once the official API is approved)')));
   sync.appendChild(radio('batch',L('每週固定時間一次上傳','Upload once a week'),L('週日 21:00，上傳前可以先看過','Sundays at 21:00; you can look it over first')));
   sc.appendChild(sync);
 
-  // 管理捷徑（聚會 QR 已移到自己點名／全區點名頁的靛紫按鈕，這裡不再重複）
+  // 管理捷徑（聚會 QR 已移到自己點名／全區點名頁的靛紫按鈕，這裏不再重複）
   sc.appendChild(btn('',t('addmember'),function(){go('add');},{'data-add-member':''}));
   app.appendChild(sc);
 }
@@ -1485,7 +1485,7 @@ function vAdd(app){
   var rr=el('div',{class:'col gap8'}); add(rr,el('div',{class:'lbl'},L('單位（召會／會所／小區／小排）','Unit (church / hall / area / group)')),cas.el);
   card.appendChild(rr);
   card.appendChild(field('baptism',L('受浸日期（聖徒必填）','Baptism date (required for saints)'),L('聖徒必填；福音朋友不填','Saints: required. Gospel friends: leave blank')));
-  card.appendChild(el('p',{class:'tiny'},L('只記得出生年份也可以。這裡不收身分證字號。','The birth year alone is fine. National ID numbers are not collected here.')));
+  card.appendChild(el('p',{class:'tiny'},L('只記得出生年份也可以。這裏不收身分證字號。','The birth year alone is fine. National ID numbers are not collected here.')));
   sc.appendChild(card);
   sc.appendChild(btn('primary',L('新增到名單','Add to roster'),function(){
     var name=f.name.value.trim();
