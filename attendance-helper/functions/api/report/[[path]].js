@@ -302,7 +302,7 @@ async function handleParse(env, auth, body) {
     const mime = text(body.mime, 60).toLowerCase();
     const okMime = kind === 'pdf' ? mime === 'application/pdf' : /^image\/(png|jpeg|webp|gif)$/.test(mime);
     if (!okMime || typeof body.data !== 'string' || !/^[A-Za-z0-9+/=]+$/.test(body.data.slice(0, 200))) return bad('invalid_file');
-    if (body.data.length > 11_000_000) return bad('file_too_large', 413);
+    if (body.data.length > 8_400_000) return bad('file_too_large', 413);
     input = { mime, data: body.data, name };
   }
 
@@ -441,9 +441,16 @@ export async function onRequest(context) {
     if (method === 'POST') {
       const csrf = checkCsrf(request);
       if (csrf) return csrf;
-      const parsed = await readJsonLimited(request, sub === 'parse' ? 12_000_000 : 600_000);
-      if (!parsed.ok) return parsed.response;
-      body = parsed.data;
+      if (sub === 'parse') {
+        // 上傳檔案的請求比較大：只讀一次、只解析一次，省 CPU 時間（Functions 每次請求的運算時間有限）
+        const raw = await request.text();
+        if (raw.length > 8_500_000) return bad('file_too_large', 413);
+        try { body = JSON.parse(raw); } catch { return bad('invalid_json'); }
+      } else {
+        const parsed = await readJsonLimited(request, 600_000);
+        if (!parsed.ok) return parsed.response;
+        body = parsed.data;
+      }
       if (!body || typeof body !== 'object') return bad('invalid_json');
     } else if (method !== 'GET') {
       return jsonResponse({ ok: false, error: 'method_not_allowed' }, 405, { Allow: 'GET, POST' });

@@ -22,7 +22,7 @@
     var d = r.data || {};
     var map = { login_required: L('請先登入', 'Please sign in'), forbidden: L('這個帳號沒有權限', 'No permission'), slug_taken: L('這個網址代號已經有人用了', 'That short name is taken'), invalid_slug: L('網址代號只能用小寫英文、數字和 -，2–31 個字', 'Use 2–31 lowercase letters, digits or -'),
       name_required: L('請填單位名稱（至少 2 個字）', 'Enter a unit name'), invalid_period: L('日期不對：結束日要在開始日之後，且不超過兩週', 'Check the dates'), empty_values: L('還沒有填任何數字', 'No numbers entered'), invalid_sheet_url: L('請貼 docs.google.com 的試算表連結', 'Paste a docs.google.com spreadsheet link'),
-      no_api_key: L('管理後台還沒有設定 AI 金鑰，圖片和 PDF 暫時無法辨識；可以先用「貼上文字」或「手動填寫」。', 'No AI key is set yet. Use paste or manual entry for now.'), file_too_large: L('檔案太大（上限約 8 MB）', 'File too large (about 8 MB max)'), storage_unavailable: L('資料庫暫時連不上', 'Storage unavailable') };
+      no_api_key: L('管理後台還沒有設定 AI 金鑰，圖片和 PDF 暫時無法辨識；可以先用「貼上文字」或「手動填寫」。', 'No AI key is set yet. Use paste or manual entry for now.'), file_too_large: L('檔案太大（PDF、Word 上限約 6 MB）', 'File too large (about 6 MB for PDF or Word)'), storage_unavailable: L('資料庫暫時連不上', 'Storage unavailable') };
     return d.message || map[d.error] || (r.status === 0 ? L('連線失敗，請檢查網路', 'Network error') : L('操作失敗', 'Failed') + (d.error ? '（' + d.error + '）' : ''));
   }
 
@@ -89,17 +89,17 @@
   function readDataUrl(file) {
     return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result)); }; fr.onerror = rej; fr.readAsDataURL(file); });
   }
-  // 圖片：小檔原樣送出（保留清晰度）；太大就等比例縮到長邊 2600px 轉 JPEG
+  // 圖片：小檔原樣送出（保留清晰度）；超過約 1 MB 就等比例縮到長邊 2400px 轉 JPEG，上傳快、後端也省運算
   function imagePayload(file) {
-    if (file.size < 3200000 && /^image\/(png|jpeg|webp)$/.test(file.type)) return readDataUrl(file).then(function (u) { return { mime: file.type, data: u.split(',')[1] }; });
+    if (file.size < 1000000 && /^image\/(png|jpeg|webp)$/.test(file.type)) return readDataUrl(file).then(function (u) { return { mime: file.type, data: u.split(',')[1] }; });
     return readDataUrl(file).then(function (u) {
       return new Promise(function (res, rej) {
         var img = new Image();
         img.onload = function () {
-          var k = Math.min(1, 2600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+          var k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
           c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          res({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.9).split(',')[1] });
+          res({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.88).split(',')[1] });
         };
         img.onerror = rej; img.src = u;
       });
@@ -145,7 +145,7 @@
   }
   function parseFile(file, slug) {
     var name = file.name || '', lower = name.toLowerCase(), send = function (body) { body.slug = slug; body.name = name; return RP.api('/api/report/parse', { body: body }); };
-    if (file.size > 8200000) return Promise.resolve({ ok: false, status: 413, data: { error: 'file_too_large' } });
+    if (file.size > (/^image\//.test(file.type) ? 25000000 : 6000000)) return Promise.resolve({ ok: false, status: 413, data: { error: 'file_too_large' } });
     if (/\.docx$/.test(lower)) return docxText(file).then(function (tx) { return send({ kind: 'text', text: tx }); }).catch(function () { return { ok: false, status: 0, data: { message: L('這台裝置讀不了這份 Word 檔，請改存成 PDF 或直接截圖上傳。', 'Could not read this Word file here. Save it as PDF or upload a screenshot.') } }; });
     if (/\.doc$/.test(lower)) return Promise.resolve({ ok: false, status: 0, data: { message: L('舊版 .doc 讀不了，請另存成 .docx 或 PDF。', 'Old .doc files are not supported. Save as .docx or PDF.') } });
     if (file.type === 'application/pdf' || /\.pdf$/.test(lower)) return readDataUrl(file).then(function (u) { return send({ kind: 'pdf', mime: 'application/pdf', data: u.split(',')[1] }); });
