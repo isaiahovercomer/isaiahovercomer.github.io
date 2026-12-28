@@ -24,6 +24,8 @@ export const ALLOWED_EVENT_TYPES = new Set([
   'export',
   'profile_save',
   'review_action',
+  'sync_attendance',
+  'unit_save',
 ]);
 
 const textEncoder = new TextEncoder();

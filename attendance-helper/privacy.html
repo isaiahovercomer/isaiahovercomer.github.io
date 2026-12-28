@@ -3,28 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1A4FB0">
+<meta name="theme-color" content="#eef2f7">
 <title>隱私權政策｜點名小幫手</title>
 <link rel="icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
+  /* v0.7.0 Soft UI；不再載入外部字型（改用系統字型，載入更快） */
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Noto Sans TC','PingFang TC',system-ui,sans-serif;color:#16233F;line-height:1.75;
-    background:radial-gradient(135% 50% at 50% -8%,#EAF2FD,#EFF4FB 44%,#E6EEF8);-webkit-font-smoothing:antialiased}
-  .wrap{max-width:720px;margin:0 auto;padding:40px 22px 80px}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;color:#1c2740;line-height:1.75;
+    background:linear-gradient(180deg,#f4f7fb,#eef2f7 46%,#e9eef5);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:36px 18px 80px}
   .brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-  .logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#2A63CC,#143C86);display:flex;align-items:center;justify-content:center;
-    box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 18px rgba(20,60,134,.28)}
-  h1{font-family:'Noto Serif TC',serif;font-size:30px;margin:0;color:#15306B;letter-spacing:.5px}
-  h2{font-family:'Noto Serif TC',serif;font-size:20px;color:#15306B;margin:28px 0 6px}
-  p,li{font-size:16px;color:#2C3A57}
-  .muted{color:#5B6676;font-size:14px}
-  .card{background:#fff;border-radius:18px;padding:22px 24px;margin-top:18px;
-    box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(26,79,176,.1),0 6px 18px rgba(21,48,107,.06)}
-  a{color:#1A4FB0}
-  code{background:#EEF3FB;padding:1px 6px;border-radius:6px;font-size:14px}
+  .logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#3a68dc,#2a56c6);display:flex;align-items:center;justify-content:center;
+    box-shadow:5px 5px 12px rgba(146,163,190,.55),-5px -5px 12px rgba(255,255,255,.92)}
+  h1{font-size:28px;margin:0;color:#17306e;letter-spacing:.3px;font-weight:900}
+  h2{font-size:19px;color:#17306e;margin:26px 0 6px;font-weight:800}
+  p,li{font-size:16px;color:#2b3a58;overflow-wrap:anywhere}
+  .muted{color:#4a5872;font-size:14px}
+  .card{background:#f1f5fa;border:1px solid rgba(255,255,255,.65);border-radius:22px;padding:20px 20px;margin-top:18px;
+    box-shadow:7px 7px 16px rgba(146,163,190,.55),-7px -7px 16px rgba(255,255,255,.92)}
+  a{color:#1d3f99;font-weight:700}
+  code{background:#e6ecf5;padding:1px 6px;border-radius:6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -33,7 +31,7 @@
     <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-11" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>隱私權政策</h1>
   </div>
-  <p class="muted">點名小幫手（chlife-stat.pages.dev）· 最後更新 2026/12/24</p>
+  <p class="muted">點名小幫手（chlife-stat.pages.dev）· 最後更新 2026/12/27</p>
 
   <div class="card">
     <p>「點名小幫手」是輔助召會聚會點名的工具，協助弟兄姊妹在自己的手機上自助點名，並把出席資料整理後提供給所屬召會的點名系統。本頁說明我們如何處理你的資料。本服務並非點名系統的官方功能。</p>
@@ -42,6 +40,8 @@
     <ul>
       <li><b>登入身分</b>：當你用 LINE 或 Google 登入時，我們取得你的顯示名稱、頭像與該平台的使用者識別碼，用來辨認你、並把你對應到小區名單上的姓名。我們<b>不會</b>取得你的 LINE／Google 密碼。</li>
       <li><b>出席紀錄</b>：你在各聚會的點名（有無參加）、所屬區排與身分群組。</li>
+      <li><b>我的召會單位</b>（你自行設定時）：召會、會所、小區、小排的名稱，用來自動帶入點名頁；真實帳號會存在你的帳號設定，只有你自己能讀寫。</li>
+      <li><b>同步封包</b>（服事者按「一鍵同步」時）：當週出席紀錄的名單識別碼（UUID）、姓名、所屬會所／小區／小排與聚會類別，會經伺服器驗證後暫存在雲端待傳佇列，再送到所屬召會的點名系統。</li>
       <li><b>個人資料</b>（你自行填寫時）：姓名、性別、生日、聯絡方式等，用於建立或更新點名名單。</li>
       <li><b>臉部資料</b>（僅在你自願開啟時）：以合照辨識協助點名；系統只保存供比對用的數值特徵，不保存你的照片，且你可隨時關閉並刪除。未成年者須經家長同意。</li>
     </ul>

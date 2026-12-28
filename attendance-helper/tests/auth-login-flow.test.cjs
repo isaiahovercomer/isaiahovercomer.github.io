@@ -73,6 +73,11 @@ async function open(opts = {}) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
     }
     if (p === '/api/usage/event') return route.fulfill({ status: 204, body: '' });
+    // v0.7.0：每個帳號的「我的召會單位」（假資料；未設定）
+    if (p === '/api/settings/unit') {
+      if (mock.me === 'anon' || mock.me === 'revoked' || mock.me === 'offline') return route.fulfill({ status: 204, body: '' });
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ unit: null, updatedAt: null }) });
+    }
     return route.fulfill({ status: 403, contentType: 'application/json', body: '{"error":"forbidden"}' });
   });
   const page = await context.newPage();
@@ -123,7 +128,7 @@ test('英文未登入：小連結為 “Show demo roles”，展開後有 4 個�
   await context.close();
 });
 
-test('真實登入管理員：自動同步 att_session、自動進 #check 點名清單、完全沒有示範區塊', async () => {
+test('真實登入管理員：自動同步 att_session、自動進 #check 自己點名、全區點名在第 2 頁、完全沒有示範區塊', async () => {
   const { context, page, errors, mock } = await open({ me: ADMIN });
   await waitHash(page, '#check');
   const s = await ls(page, 'att_session');
@@ -135,25 +140,31 @@ test('真實登入管理員：自動同步 att_session、自動進 #check 點名
   assert.strictEqual(s.name, ADMIN.displayName);
   assert.strictEqual(s.email, ADMIN.email);
   assert.strictEqual(s.provider, 'google');
-  await page.getByRole('heading', { name: '開始點名' }).waitFor();
+  // 第 1 頁：自己點名（管理員也有自己的點名頁）
+  await page.locator('[data-page="self"]').waitFor();
+  assert.match(await page.locator('[data-self-name]').textContent(), /測試管理員/);
+  assert.strictEqual(await page.locator('[data-self-list] .tile[data-type]').count(), 9);
   assert.strictEqual(await loginButtons(page).count(), 0);
   assert.strictEqual(await page.locator('[data-demo-toggle], [data-demo]').count(), 0);
+  // 底部導覽：自己點名 / 全區點名 / 管轄總覽 / 覆核匯出 / 我的
+  const navText = (await page.locator('nav.tab a').allTextContents()).map((x) => x.trim());
+  assert.deepStrictEqual(navText, ['自己點名', '全區點名', '管轄總覽', '覆核匯出', '我的']);
+  assert.strictEqual(await page.locator('nav.tab a.on').textContent(), '自己點名');
+  // 第 2 頁：全區點名，一鍵點名
+  await page.locator('nav.tab a', { hasText: '全區點名' }).click();
+  await waitHash(page, '#group');
+  await page.getByRole('heading', { name: '全區點名' }).waitFor();
   const tiles = page.locator('[data-roll-list] .tile');
   assert.ok((await tiles.count()) > 0, '看得到名單');
-  // 底部導覽：點名 / 聚會QR / 管轄總覽 / 覆核 / 我的
-  const navText = (await page.locator('nav.tab a').allTextContents()).map((x) => x.trim());
-  assert.deepStrictEqual(navText, ['點名', '聚會QR', '管轄總覽', '覆核', '我的']);
-  assert.strictEqual(await page.locator('nav.tab a.on').textContent(), '點名');
-  // 一鍵點名
   const first = tiles.first();
   assert.strictEqual(await first.getAttribute('aria-pressed'), 'false');
   await first.click();
   assert.strictEqual(await page.locator('[data-roll-list] .tile').first().getAttribute('aria-pressed'), 'true');
   assert.match(await page.locator('[data-roll-count]').textContent(), /已點 1 \//);
-  // 管轄總覽有醒目的「開始本週點名」
+  // 管轄總覽有醒目的「開始全區點名」
   await page.locator('nav.tab a', { hasText: '管轄總覽' }).click();
-  await page.getByRole('button', { name: '開始本週點名' }).click();
-  await waitHash(page, '#check');
+  await page.getByRole('button', { name: '開始全區點名' }).click();
+  await waitHash(page, '#group');
   // 390px：無水平溢位；最後一顆按鈕捲到底時不被底部導覽擋住
   assert.ok(await noHScroll(page));
   const covered = await page.evaluate(() => {
@@ -215,7 +226,12 @@ test('真實登入一般成員：未配對 → #pair；配對後 → #check，�
   await waitHash(page, '#check');
   assert.strictEqual(await ls(page, 'att_me_member'), paired);
   const navText = (await page.locator('nav.tab a').allTextContents()).map((x) => x.trim());
-  assert.ok(navText.includes('點名') && navText.includes('我的'));
+  assert.deepStrictEqual(navText, ['自己點名', '掃聚會QR', '我的']);
+  // 成員不能進全區點名與管轄總覽
+  for (const h of ['group', 'zone', 'qr']) {
+    await page.evaluate((x) => { location.hash = x; }, h);
+    await waitHash(page, '#check');
+  }
   assert.deepStrictEqual(errors, []);
   await context.close();
 });
@@ -225,7 +241,8 @@ test('原本是示範身分：真實登入後覆蓋為真實身分，不沿用�
     me: MEMBER, hash: '#zone',
     storage: { att_session: { id: 'a1', name: '示範管理員', level: 'church', scopeId: 'c1', role: 'admin' }, att_me_member: 'm-demo' },
   });
-  await waitHash(page, '#zone');
+  // 真實成員沒有管轄總覽權限：被導回落點（未配對 → #pair）
+  await waitHash(page, '#pair');
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('att_session') || '{}').authUser === true);
   const s = await ls(page, 'att_session');
   assert.strictEqual(s.role, 'member');
@@ -296,7 +313,7 @@ test('示範身分在「我的」可切換身分與登出', async () => {
   await page.locator('[data-demo-toggle]').click();
   await page.locator('[data-demo="a3"]').click();
   await waitHash(page, '#check');
-  await page.getByRole('heading', { name: '開始點名' }).waitFor();
+  await page.locator('[data-page="self"]').waitFor();
   await page.locator('nav.tab a', { hasText: '我的' }).click();
   await page.getByRole('button', { name: '切換示範身分' }).click();
   await waitHash(page, '#login');
@@ -353,14 +370,17 @@ test('無帳號服務（靜態預覽 404）：殘留的真實 att_session 也不
 test('英文介面：管理員點名頁全英文、中英文 key 完整', async () => {
   const { context, page, errors } = await open({ me: ADMIN, locale: 'en-US' });
   await waitHash(page, '#check');
-  await page.getByRole('heading', { name: 'Start check-in' }).waitFor();
+  await page.locator('[data-page="self"]').waitFor();
+  await page.evaluate(() => { location.hash = 'group'; });
+  await page.getByRole('heading', { name: 'Group roll call' }).waitFor();
   assert.match(await page.locator('[data-roll-count]').textContent(), /^Checked \d+ \/ \d+ people$/);
   const keys = await page.evaluate(() => ({ zh: Object.keys(I18N.zh).sort(), en: Object.keys(I18N.en).sort() }));
   assert.deepStrictEqual(keys.en, keys.zh, '中英文 key 不一致');
   const navText = (await page.locator('nav.tab a').allTextContents()).map((x) => x.trim());
-  assert.deepStrictEqual(navText, ['Check-in', 'QR code', 'Overview', 'Review', 'Me']);
+  assert.deepStrictEqual(navText, ['Check in', 'Group roll', 'Overview', 'Review', 'Me']);
+  // 單位名稱（台中市召會的會所／小區）是專有名詞，保留中文；其他介面字不可殘留中文
   const text = await page.evaluate(() => document.body.innerText);
-  assert.ok(!/開始點名|管轄總覽|我的|聚會|小區|全部|已點/.test(text.replace(/測試管理員/g, '')), '英文頁殘留中文介面字');
+  assert.ok(!/開始點名|全區點名|自己點名|管轄總覽|我的|聚會|小區|全部|已點/.test(text.replace(/測試管理員/g, '')), '英文頁殘留中文介面字');
   assert.ok(await noHScroll(page));
   const overflow = await page.evaluate(() => [...document.querySelectorAll('button, .tile, nav.tab a, .pill')]
     .filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim()));
@@ -372,7 +392,7 @@ test('英文介面：管理員點名頁全英文、中英文 key 完整', async 
 // 十字架符號（U+271D、U+271E、U+271F、U+2020）以字碼組成，避免測試檔本身含有該符號
 const CROSS = new RegExp('[' + [0x271d, 0x271e, 0x271f, 0x2020].map((c) => String.fromCharCode(c)).join('') + ']');
 test('文案與檔案：無禁用錯字（應寫「藉著」）、無十字架符號', () => {
-  const files = ['index.html', 'assets/auth-admin.js', 'assets/auth-admin.css', 'tests/auth-login-flow.test.cjs', 'tests/lang.test.cjs'];
+  const files = ['index.html', 'privacy.html', 'assets/app.js', 'assets/app.css', 'assets/units.js', 'assets/auth-admin.js', 'assets/auth-admin.css', 'tests/auth-login-flow.test.cjs', 'tests/lang.test.cjs'];
   for (const f of files) {
     const text = fs.readFileSync(path.join(root, f), 'utf8');
     assert.ok(!text.includes('借' + '著'), `${f} 含「借` + `著」`);
