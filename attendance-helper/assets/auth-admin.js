@@ -61,7 +61,7 @@
     login: '登入', logout: '登出', account_linked: '綁定帳號', account_unlinked: '解除綁定',
     page_view: '瀏覽頁面', route_view: '切換畫面', lang_switch: '切換語言', check_toggle: '點名切換',
     qr_scan: '掃 QR', photo_checkin: '合照點名', member_add: '新增聖徒', export: '匯出',
-    profile_save: '儲存資料', review_action: '覆核'
+    profile_save: '儲存資料', review_action: '覆核', sync_attendance: '一鍵同步', unit_save: '儲存單位'
   };
   var AUTH_ERRORS = {
     revoked: 'toast_revoked', oauth_cancelled: 'toast_error', invalid_state: 'toast_error',

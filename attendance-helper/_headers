@@ -1,0 +1,50 @@
+# 點名小幫手 v0.7.0 — Cloudflare Pages 靜態標頭
+# 快取策略：
+#  - HTML／manifest：no-cache（每次向伺服器確認 ETag，沒改只回 304），更新後使用者立即拿到新版
+#  - /assets/*：一律以 ?v=版本 引用（測試會檢查），所以可長快取一年＋immutable；改版時版本號一變就是新網址
+#  - 圖示：1 天＋背景更新
+# 安全標頭：全站套用（/api/* 由 Functions 自行回應，不受此檔影響）
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: script-src 'self' https://accounts.google.com https://static.line-scdn.net; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/privacy.html
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/icon-192.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/icon-512.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/og.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/tests/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+/migrations/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store

@@ -559,3 +559,57 @@ html.ca-lock {
     display: none !important;
   }
 }
+
+/* ===== v0.7.0 Soft UI（柔和介面）：帳號與管理後台與主畫面一致 ===== */
+.ca-bar-btn {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  background: #f1f5fa;
+  color: #1c2740;
+  font-weight: 800;
+  box-shadow: 4px 4px 10px rgba(146, 163, 190, 0.55), -4px -4px 10px rgba(255, 255, 255, 0.92);
+}
+.ca-bar-btn:hover { background: #f4f7fb; border-color: rgba(255, 255, 255, 0.9); }
+.ca-bar-btn:active { box-shadow: inset 4px 4px 9px rgba(146, 163, 190, 0.55), inset -4px -4px 9px rgba(255, 255, 255, 0.92); }
+.ca-bar-admin { background: #fdf1dd; color: #7a3b0a; border-color: rgba(255, 255, 255, 0.7); }
+.ca-bar-admin:hover { background: #fbe8c8; border-color: rgba(255, 255, 255, 0.9); }
+.ca-toast { border-radius: 16px; background: #1c2740; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+.ca-overlay { background: rgba(28, 39, 64, 0.38); }
+.ca-panel {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: #eef2f7;
+  color: #1c2740;
+  box-shadow: 14px 14px 36px rgba(28, 39, 64, 0.28), -6px -6px 18px rgba(255, 255, 255, 0.5);
+}
+.ca-head { background: #f1f5fa; border-bottom: 1px solid rgba(146, 163, 190, 0.3); }
+.ca-icon-btn, .ca-btn {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  background: #f1f5fa;
+  color: #1c2740;
+  font-weight: 800;
+  box-shadow: 4px 4px 10px rgba(146, 163, 190, 0.5), -4px -4px 10px rgba(255, 255, 255, 0.9);
+}
+.ca-icon-btn:hover, .ca-btn:hover:not(:disabled) { background: #f4f7fb; border-color: rgba(255, 255, 255, 0.9); }
+.ca-icon-btn:active, .ca-btn:active:not(:disabled) { box-shadow: inset 3px 3px 8px rgba(146, 163, 190, 0.55), inset -3px -3px 8px rgba(255, 255, 255, 0.9); }
+.ca-btn.ca-primary { color: #fff; background: linear-gradient(145deg, #3a68dc, #2a56c6); border-color: rgba(255, 255, 255, 0.35); }
+.ca-btn.ca-primary:hover:not(:disabled) { background: linear-gradient(145deg, #3462d6, #2550bd); }
+.ca-btn.ca-danger { color: #fff; background: linear-gradient(145deg, #c8382b, #a61f14); border-color: rgba(255, 255, 255, 0.35); }
+.ca-btn.ca-danger:hover:not(:disabled) { background: linear-gradient(145deg, #bf3326, #9a1c12); }
+.ca-btn.ca-danger-o { color: #b42318; background: #f1f5fa; }
+.ca-btn.ca-danger-o:hover:not(:disabled) { background: #fdecea; }
+.ca-card, .ca-row, .ca-urow, .ca-event {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: #f1f5fa;
+  box-shadow: 4px 4px 10px rgba(146, 163, 190, 0.4), -4px -4px 10px rgba(255, 255, 255, 0.85);
+}
+.ca-input, .ca-toolbar input[type="search"], .ca-toolbar select {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  background: #e9eef6;
+  box-shadow: inset 3px 3px 7px rgba(146, 163, 190, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+}
+.ca-badge { border-radius: 999px; }
+.ca-urow.ca-uhead { border: 0; background: transparent; box-shadow: none; color: #4a5872; }

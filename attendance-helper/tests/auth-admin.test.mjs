@@ -518,17 +518,19 @@ test('11. static assets: config, routes, no cross emoji / forbidden wording, no 
   assert.match(sql, /idx_users_merged_into\s+ON users \(merged_into, last_active_at DESC\)/);
 
   const html = readFileSync(new URL('index.html', root), 'utf8');
-  assert.match(html, /assets\/auth-admin\.css/);
-  assert.match(html, /assets\/auth-admin\.js/);
-  assert.match(html, /var VERSION="0\.6\.0"/);
-  assert.match(html, /\/api\/auth\/google\/start\?return_to=/);
-  assert.match(html, /\/api\/auth\/line\/start\?return_to=/);
+  const app = readFileSync(new URL('assets/app.js', root), 'utf8');
+  assert.match(html, /assets\/auth-admin\.css\?v=0\.7\.0/);
+  assert.match(html, /assets\/auth-admin\.js\?v=0\.7\.0/);
+  assert.match(html, /assets\/app\.js\?v=0\.7\.0/);
+  assert.match(app, /var VERSION="0\.7\.0"/);
+  assert.match(app, /\/api\/auth\/google\/start\?return_to=/);
+  assert.match(app, /\/api\/auth\/line\/start\?return_to=/);
 
   const js = readFileSync(new URL('assets/auth-admin.js', root), 'utf8');
   const css = readFileSync(new URL('assets/auth-admin.css', root), 'utf8');
   assert.doesNotMatch(js, /\.innerHTML\b/);
   for (const text of [js, css]) {
-    assert.doesNotMatch(text, /借著/);
+    assert.doesNotMatch(text, new RegExp('借' + '著'));
     assert.doesNotMatch(text, /[\u271d\u271e\u2020\u271a\u271f]|十字架/);
   }
   for (const api of ['init', 'track', 'openAccountModal', 'openAdminModal', 'logout', 'getState']) {

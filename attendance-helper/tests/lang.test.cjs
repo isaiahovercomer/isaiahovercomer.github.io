@@ -9,7 +9,7 @@ const path = require('node:path');
 
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/workspace/lc-integ/hub/node_modules/playwright');
 const root = path.join(__dirname, '..');
-const types = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
 let server, base, browser;
 
@@ -91,7 +91,7 @@ test('手動切換會記住，並優先於系統語言', async () => {
 // 英文介面各畫面：390px 不水平捲動、按鈕文字不溢出、不殘留中文介面字
 const zhUi = /點名完成|名單上哪一位|我的資料|基本資料|等你確認|上傳到點名系統|新增到名單|合照點名|各群組人數|重設示範資料|做成分享圖|看我這一週|對準聚會|開始點名|示範身分|目前身分|登出|管轄總覽|小區負責|會所管理員/;
 const screens = {
-  admin: ['check', 'zone', 'qr', 'review', 'add', 'photo', 'me'],
+  admin: ['check', 'group', 'zone', 'qr', 'review', 'add', 'photo', 'me'],
   member: ['check', 'scan', 'scan/%E4%B8%BB%E6%97%A5', 'photo', 'me', 'pair'],
 };
 for (const [who, routes] of Object.entries(screens)) {
