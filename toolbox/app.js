@@ -137,7 +137,7 @@
     const src = iconSrcFor(item.url, item.id);
     if (!src) return letterBadge(item.name);
     const img = document.createElement('img');
-    img.setAttribute('src', src === 'icons/hymnguess.png' ? src + '?v=2026.12.26.7' : src);
+    img.setAttribute('src', src === 'icons/hymnguess.png' ? src + '?v=2026.12.26.7' : src === 'icons/album-keeper.png' ? src + '?v=3.5.1' : src);
     img.setAttribute('alt', '');
     img.setAttribute('width', '72');
     img.setAttribute('height', '72');

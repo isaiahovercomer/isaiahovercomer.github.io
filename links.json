@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.28.2",
+    "version": "2026.12.28.3",
     "date": "2026/12/28"
   },
   "categories": [
@@ -325,7 +325,7 @@
         },
         {
           "title": "主恢復相簿收納師",
-          "description": "找出相似的照片和影片，依人臉分類並自動命名資料夾，不會上傳。",
+          "description": "柔和立體 Soft UI，純本機整理照片；主恢復聚會分類、滄海桑田時光比對與一鍵故事短片。",
           "url": "https://album-keeper.pages.dev/",
           "id": "album-keeper",
           "icon": "img/sites/album-keeper.png"
