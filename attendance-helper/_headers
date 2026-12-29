@@ -41,6 +41,26 @@
 /og.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# ---- 週報表（/report）v0.1.0 ----
+/report/
+  Cache-Control: no-cache
+
+/report/index.html
+  Cache-Control: no-cache
+
+/report/manifest.webmanifest
+  Cache-Control: no-cache
+
+/report/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /report/
+
+/report/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/report/icon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /tests/*
   X-Robots-Tag: noindex
   Cache-Control: no-store
