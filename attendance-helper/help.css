@@ -1,0 +1,50 @@
+/* 站內使用說明頁：大字、短步驟，適合手機上的年長聖徒 */
+html { -webkit-text-size-adjust: 100%; }
+body.gem39-help {
+  margin: 0;
+  background: #f7f3ea;
+  color: #2f3343;
+  font-family: "LXGW WenKai TC", "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+  font-size: 21px;
+  line-height: 1.8;
+}
+.gem39-help .h-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px;
+  background: #ece5d4;
+  border-bottom: 2px solid #d9cfb8;
+  position: sticky; top: 0;
+}
+.gem39-help a { color: #3d4a63; }
+.gem39-help .h-back { font-size: 20px; font-weight: 700; text-decoration: none; padding: 8px 4px; }
+.gem39-help .h-lang { font: inherit; font-size: 18px; padding: 8px 16px; border-radius: 999px; border: 2px solid #8a93a8; background: #fffdf8; color: #2f3343; }
+.gem39-help .h-main { max-width: 760px; margin: 0 auto; padding: 18px 18px 48px; }
+.gem39-help h1 { font-size: 32px; line-height: 1.4; margin: 12px 0 8px; }
+.gem39-help .h-intro { font-size: 22px; margin: 0 0 16px; }
+.gem39-help .h-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 20px; }
+.gem39-help .h-nav a {
+  display: inline-block; padding: 10px 18px; border-radius: 999px;
+  background: #fffdf8; border: 2px solid #cfc4aa; text-decoration: none; font-weight: 700;
+}
+.gem39-help section { background: #fffdf8; border: 2px solid #e3dac5; border-radius: 18px; padding: 14px 18px 18px; margin: 0 0 20px; }
+.gem39-help h2 { font-size: 27px; margin: 6px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #e3dac5; }
+.gem39-help .h-steps { padding-left: 1.4em; margin: 0; }
+.gem39-help .h-steps li { margin: 0 0 12px; padding-left: 4px; }
+.gem39-help .h-steps li::marker { font-weight: 700; }
+.gem39-help .h-features { list-style: none; padding: 0; margin: 0; }
+.gem39-help .h-features li { padding: 10px 0; border-bottom: 1px dashed #ddd3bd; }
+.gem39-help .h-features li:last-child { border-bottom: 0; }
+.gem39-help .h-features strong { display: block; font-size: 22px; }
+.gem39-help details { border-bottom: 1px dashed #ddd3bd; padding: 6px 0; }
+.gem39-help details:last-child { border-bottom: 0; }
+.gem39-help summary { cursor: pointer; font-weight: 700; font-size: 22px; padding: 10px 0; }
+.gem39-help details p { margin: 4px 0 12px; }
+.gem39-help .h-end { text-align: center; margin-top: 28px; }
+.gem39-help .h-btn {
+  display: inline-block; padding: 14px 28px; border-radius: 999px;
+  background: #3d4a63; color: #fffdf8; text-decoration: none; font-weight: 700; font-size: 22px;
+}
+@media (max-width: 420px) {
+  body.gem39-help { font-size: 20px; }
+  .gem39-help h1 { font-size: 28px; }
+}
