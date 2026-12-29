@@ -17,6 +17,7 @@ import {
   upsertOAuthUser,
   verifyToken,
 } from '../_lib/auth.js';
+import { recordLoginGeo } from '../_lib/login-geo.js';
 
 function isGoogleEnabled(env) {
   return Boolean(env?.GOOGLE_CLIENT_ID && env?.GOOGLE_CLIENT_SECRET);
@@ -259,6 +260,7 @@ async function handleCallback(request, env, provider) {
     ]);
   }
 
+  await recordLoginGeo(request, env, provider);
   const sessionCookie = await createSessionCookie(result.user, request, env);
   return redirectWithCookies(returnTo, [clearState, sessionCookie]);
 }
