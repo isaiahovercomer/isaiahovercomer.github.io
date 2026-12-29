@@ -1,13 +1,13 @@
 "use strict";
 /* ============================================================
-   點名小幫手 — 輔助點名 PWA  v0.7.1（Soft UI）
+   點名小幫手 — 輔助點名 PWA  v0.7.2（Soft UI）
    - 第 1 頁「自己點名」（每一個人）／第 2 頁「全區點名」（區負責以上）
    - 召會 → 會所 → 小區 → 小排 四層聯動選單；「我的」頁預存個人所屬單位（依帳號隔離）
    - 點名切換為局部 DOM 更新（只改被點的那張卡與計數），不重建整頁
    - 覆核頁「一鍵同步全區資料到點名系統」：前端預檢＋後端 /api/sync/attendance 重新驗證
    - 所有使用者資料一律以 textContent 輸出；innerHTML 只用於程式內建的靜態圖示
    ============================================================ */
-var VERSION="0.7.1";
+var VERSION="0.7.2";
 
 /* ====== 登入設定（公開 ID；Channel Secret／Client Secret 不放前端） ====== */
 var CONFIG={ LIFF_ID:"2013415240-CtGuRHpd", GOOGLE_CLIENT_ID:"189929465847-o6g05rptvpj8meqc5o08np6l2ul2q74q.apps.googleusercontent.com" };
@@ -612,7 +612,7 @@ function vLogin(app){
   panel.appendChild(reset);
   toggle.addEventListener('click',function(){ _demoOpen=!_demoOpen; setToggle(); });
   add(sc,toggle,panel);
-  var pv=el('p',{class:'foot'}); pv.appendChild(el('a',{href:'privacy.html'},L('隱私權政策','Privacy policy'))); sc.appendChild(pv);
+  var pv=el('p',{class:'foot'}); pv.appendChild(el('a',{href:'help.html'},L('使用說明','Help'))); pv.appendChild(document.createTextNode(' · ')); pv.appendChild(el('a',{href:'privacy.html'},L('隱私權政策','Privacy policy'))); sc.appendChild(pv);
   sc.appendChild(versionFoot());
   app.appendChild(sc);
 }
@@ -1174,7 +1174,7 @@ function vMe(app){
     store.set('att_pending',pend); if(window.ChlifeAuth) window.ChlifeAuth.track('profile_save',{route:'me'}); toast(L('已送出，待覆核','Submitted for review'));
   }));
   sc.appendChild(el('p',{class:'tiny center'},L('確認後才會新增或更新到點名系統的名單。這裏不收身分證字號。','The attendance system roster is only added to or updated after confirmation. National ID numbers are not collected here.')));
-  var pv=el('p',{class:'foot'}); pv.appendChild(el('a',{href:'privacy.html'},L('隱私權政策','Privacy policy'))); sc.appendChild(pv);
+  var pv=el('p',{class:'foot'}); pv.appendChild(el('a',{href:'help.html'},L('使用說明','Help'))); pv.appendChild(document.createTextNode(' · ')); pv.appendChild(el('a',{href:'privacy.html'},L('隱私權政策','Privacy policy'))); sc.appendChild(pv);
   app.appendChild(sc);
 }
 

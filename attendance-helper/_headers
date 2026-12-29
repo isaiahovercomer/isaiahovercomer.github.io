@@ -1,4 +1,4 @@
-# 點名小幫手 v0.7.1 — Cloudflare Pages 靜態標頭
+# 點名小幫手 v0.7.2 — Cloudflare Pages 靜態標頭
 # 快取策略：
 #  - HTML／manifest：no-cache（每次向伺服器確認 ETag，沒改只回 304），更新後使用者立即拿到新版
 #  - /assets/*：一律以 ?v=版本 引用（測試會檢查），所以可長快取一年＋immutable；改版時版本號一變就是新網址
