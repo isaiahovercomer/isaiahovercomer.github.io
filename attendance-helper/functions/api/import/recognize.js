@@ -25,7 +25,7 @@ export async function onRequestPost({request,env}) {
   let bytes;
   try { const raw=atob(encoded); if(raw.length>MAX_IMAGE) return jsonResponse({error:'payload_too_large'},413); bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)); } catch { return jsonResponse({error:'invalid_image'},400); }
   const mime=imageType(bytes); if(!mime) return jsonResponse({error:'unsupported_image_type'},415);
-  if(!env.AI || typeof env.AI.run!=='function') return jsonResponse({error:'ai_unavailable',message:'Workers AI 尚未設定 / Workers AI is not configured'},503);
+  if(!env.AI || typeof env.AI.run!=='function') return jsonResponse({error:'ai_unavailable'},503);
   // Only account ID and a request counter are stored; no image or recognition text.
   const bucket=Math.floor(Date.now()/60000);
   try {
@@ -56,6 +56,6 @@ export async function onRequestPost({request,env}) {
     }
     text=text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g,'').slice(0,50000);
     return jsonResponse({lines:text.split(/\r?\n/).slice(0,2000).map(s=>s.slice(0,2000))});
-  } catch { return jsonResponse({error:'recognition_failed',message:'辨識失敗，請稍後再試 / Recognition failed; please try again'},502); }
+  } catch (e) { const detail=String(e?.message||''); if (/quota|allocation|neurons/i.test(detail)) return jsonResponse({error:'quota_exceeded'},429); if (/rate.?limit|too many requests/i.test(detail)) return jsonResponse({error:'rate_limited'},429); return jsonResponse({error:'recognition_failed'},502); }
 }
 export async function onRequest(context){return context.request.method==='POST'?onRequestPost(context):jsonResponse({error:'method_not_allowed'},405,{Allow:'POST'});}

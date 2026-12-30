@@ -3,8 +3,8 @@
    - HTML：網路優先，離線時用上次的版本
    - 公開報表資料 /api/report/public：網路優先，離線時顯示上次看過的數字
    - 其他 API（登入、寫入、管理）一律不經快取 */
-var CACHE = 'report-v0.1.0-auth080';
-var SHELL = ['/report/', '/report/assets/report.css?v=0.1.0', '/report/assets/core.js?v=0.1.0', '/report/assets/charts.js?v=0.1.0', '/report/assets/app.js?v=0.1.0', '/assets/auth-admin.js?v=0.8.0', '/assets/auth-admin.css?v=0.8.0'];
+var CACHE = 'report-v0.1.0-auth081';
+var SHELL = ['/report/', '/report/assets/report.css?v=0.1.1', '/report/assets/core.js?v=0.1.0', '/report/assets/charts.js?v=0.1.0', '/report/assets/app.js?v=0.1.1', '/assets/auth-admin.js?v=0.8.1', '/assets/auth-admin.css?v=0.8.1'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }).catch(function () { return self.skipWaiting(); }));

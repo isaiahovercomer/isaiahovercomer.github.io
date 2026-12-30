@@ -218,3 +218,9 @@ nav.tab svg{width:23px;height:23px}
   nav.tab a:hover{color:var(--blue-ink)}
 }
 @media (min-width:431px){body{background:#e3e9f1}}
+.import-drop{padding:20px;border:2px dashed #a7b7cc;border-radius:22px;text-align:center;background:#e9eef6;box-shadow:inset 4px 4px 10px #cdd6e3,inset -4px -4px 10px #fff}.import-choose{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;cursor:pointer}.import-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.import-choose:focus-within{outline:3px solid #3869bb;outline-offset:3px}
+.import-drop + p{overflow-wrap:anywhere}[data-import-start][hidden],[data-import-cancel][hidden],[data-import-retry][hidden]{display:none!important}
+/* 複製與匯出使用深藍；上傳與匯入使用深紫。 */
+.btn.export-action{color:#fff;background:linear-gradient(145deg,#254aab,#173071);border-color:rgba(255,255,255,.4);box-shadow:5px 5px 14px rgba(23,48,113,.35),-5px -5px 12px var(--hi)}
+.btn.import-action{color:#fff;background:linear-gradient(145deg,#4938a6,#302171);border-color:rgba(255,255,255,.4);box-shadow:5px 5px 14px rgba(48,33,113,.35),-5px -5px 12px var(--hi)}
+html[lang="en"] nav.tab:has(a[href="#zone"]){grid-template-columns:1fr 1fr 1.8fr 1fr .7fr}

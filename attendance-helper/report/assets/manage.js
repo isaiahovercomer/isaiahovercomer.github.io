@@ -257,7 +257,7 @@
         h('div', { class: 'item', style: 'box-shadow:none;border:0;padding:0;background:none' }, h('div', { class: 'gr' }, h('b', { style: 'font-size:18px', text: d.unit.name }), h('small', { text: url.replace(/^https?:\/\//, '') })), h('span', { class: 'badge ' + (d.unit.isPublic ? 'on' : 'off'), text: d.unit.isPublic ? L('公開', 'Public') : L('未公開', 'Private') })),
         h('div', { class: 'row' },
           h('button', { class: 'btn sm primary', type: 'button', text: L('看報表', 'Open report'), onclick: function () { RP.state.slug = slug; RP.store('rp_unit', slug); window.history.replaceState(null, '', '/report/?u=' + slug); window.dispatchEvent(new HashChangeEvent('hashchange')); } }),
-          h('button', { class: 'btn sm', type: 'button', text: L('複製公開網址', 'Copy link'), onclick: function () { RP.writeClip(url).then(function (ok) { RP.toast(ok ? RP.t('linkCopied') : url); }); } }))));
+          h('button', { class: 'btn sm export-action', type: 'button', text: L('複製公開網址', 'Copy link'), onclick: function () { RP.writeClip(url).then(function (ok) { RP.toast(ok ? RP.t('linkCopied') : url); }); } }))));
       var tabs = h('div', { class: 'tabs', role: 'tablist' });
       [['import', L('匯入資料', 'Import')], ['auto', L('自動帶入', 'Auto update')], ['weeks', L('已存的週', 'Saved weeks') + ' ' + d.weeks.length], ['set', L('設定', 'Settings')]].forEach(function (o) {
         tabs.appendChild(h('button', { class: 'chip', type: 'button', role: 'tab', 'aria-selected': String(tab === o[0]), 'aria-pressed': String(tab === o[0]), text: o[1], onclick: function () { tab = o[0]; draw(d); } }));
@@ -272,8 +272,8 @@
       var out = h('div', {});
       var done = function () { tab = 'weeks'; load(); };
       var back = function () { draw(d); };
-      var file = h('input', { type: 'file', multiple: true, accept: 'image/*,application/pdf,.pdf,.docx,.txt,.csv,.tsv', class: 'sr-only', id: 'rp-file' });
-      var pick = h('label', { class: 'btn primary wide', for: 'rp-file', text: L('上傳報表圖片／PDF／Word', 'Upload image / PDF / Word') });
+      var file = h('input', { type: 'file', multiple: true, accept: 'image/*,application/pdf,.pdf,.docx,.txt,.csv,.tsv', class: 'sr-only', id: 'rp-file', 'aria-label': L('上傳報表圖片／PDF／Word', 'Upload image / PDF / Word') });
+      var pick = h('label', { class: 'btn import-action wide', for: 'rp-file', text: L('上傳報表圖片／PDF／Word', 'Upload image / PDF / Word') });
       file.addEventListener('change', function () {
         var files = Array.prototype.slice.call(file.files || []).slice(0, 6);
         if (!files.length) return;
