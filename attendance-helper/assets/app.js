@@ -1,13 +1,13 @@
 "use strict";
 /* ============================================================
-   點名小幫手 — 輔助點名 PWA  v0.7.2（Soft UI）
+   點名小幫手 — 輔助點名 PWA  v0.8.0（Soft UI）
    - 第 1 頁「自己點名」（每一個人）／第 2 頁「全區點名」（區負責以上）
    - 召會 → 會所 → 小區 → 小排 四層聯動選單；「我的」頁預存個人所屬單位（依帳號隔離）
    - 點名切換為局部 DOM 更新（只改被點的那張卡與計數），不重建整頁
    - 覆核頁「一鍵同步全區資料到點名系統」：前端預檢＋後端 /api/sync/attendance 重新驗證
    - 所有使用者資料一律以 textContent 輸出；innerHTML 只用於程式內建的靜態圖示
    ============================================================ */
-var VERSION="0.7.2";
+var VERSION="0.8.0";
 
 /* ====== 登入設定（公開 ID；Channel Secret／Client Secret 不放前端） ====== */
 var CONFIG={ LIFF_ID:"2013415240-CtGuRHpd", GOOGLE_CLIENT_ID:"189929465847-o6g05rptvpj8meqc5o08np6l2ul2q74q.apps.googleusercontent.com" };
@@ -257,7 +257,7 @@ function accountKey(s){
   if(s.provider) return bindKey(s.provider,s.extId||s.id);
   return 'demo:'+(s.id||'');
 }
-var ADMIN_ROUTES=['group','qr','review','add','zone'];
+var ADMIN_ROUTES=['group','qr','review','add','zone','import'];
 function isAdminSession(s){return !!(s&&s.role==='admin'&&s.level!=='member');}
 function landingRoute(s){
   if(!s) return 'login';
@@ -534,14 +534,14 @@ function render(){
   var routeKey=r.name+'|'+(s?accountKey(s):'');
   if(window.ChlifeAuth && routeKey!==_lastRouteTracked){ _lastRouteTracked=routeKey; window.ChlifeAuth.track('route_view',{route:r.name}); }
   var views={login:vLogin,pair:vPair,check:vCheck,group:vGroup,scan:vScan,photo:vPhoto,me:vMe,
-    zone:vZone,qr:vQR,review:vReview,add:vAdd,authwait:vAuthWait};
+    zone:vZone,qr:vQR,review:vReview,add:vAdd,import:vImport,authwait:vAuthWait};
   (views[r.name]||vLogin)(frag,r.args);
   app.replaceChildren(frag);
   var hasNav=!!(s && r.name!=='login' && r.name!=='authwait');
   document.body.classList.toggle('has-nav',hasNav);
   if(hasNav) buildNav(nav,r.name,s); else { nav.replaceChildren(); _navKey=''; }
 }
-var KNOWN_ROUTES=['login','pair','check','group','scan','photo','me','zone','qr','review','add'];
+var KNOWN_ROUTES=['login','pair','check','group','scan','photo','me','zone','qr','review','add','import'];
 
 function vAuthWait(app){
   var sc=el('div',{class:'screen col',style:'align-items:center;justify-content:center;text-align:center;gap:14px'});
@@ -1178,6 +1178,14 @@ function vMe(app){
   app.appendChild(sc);
 }
 
+var importPagePromise;
+function vImport(app){
+  var holder=el('div',{class:'screen col gap12', 'data-page':'import'}); app.appendChild(holder);
+  if(!importPagePromise) importPagePromise=new Promise(function(resolve,reject){var script=document.createElement('script');script.src='assets/import-page.js?v='+VERSION;script.onload=resolve;script.onerror=reject;document.head.appendChild(script);});
+  holder.appendChild(el('p',{role:'status'},L('載入中…','Loading…')));
+  importPagePromise.then(function(){if(holder.isConnected) window.ChlifeImportPage(holder);}).catch(function(){holder.replaceChildren(el('p',null,L('載入失敗，請重新整理。','Loading failed; please reload.')));});
+}
+
 /* ===== 管轄總覽（依權限限定範圍） ===== */
 function vZone(app){
   var acc=session();
@@ -1226,6 +1234,7 @@ function vZone(app){
   add(g,btn('',L('做成分享圖','Make share image'),function(){toast(L('分享圖：以總覽數字產生 1080×1350（正式版輸出 PNG）','Share image: a 1080×1350 card built from the overview numbers (the full version exports a PNG)'));}),
     btn('',L('複製數字報表','Copy report'),function(){copyReport(scopeName(acc),lw,mem);}));
   sc.appendChild(g);
+  sc.appendChild(btn('',L('上傳檔案轉報表','Upload a file to create a report'),function(){go('import');},{'data-import-entry':'zone'}));
   app.appendChild(sc);
 }
 function scopeLabel(acc){
@@ -1291,6 +1300,7 @@ function qrSvg(text){
 }
 
 /* ===== 覆核與匯出（含一鍵同步） ===== */
+var _reviewWeek=null;
 function vReview(app){
   var acc=session();
   var sc=el('div',{class:'screen col gap12','data-page':'review'});
@@ -1300,23 +1310,31 @@ function vReview(app){
   sc.appendChild(tb);
   sc.appendChild(el('p',{class:'muted'},scopeName(acc)+' · '+L('只有區負責弟兄看得到','Visible to leaders only')));
 
+  sc.appendChild(btn('',L('上傳檔案轉報表','Upload a file to create a report'),function(){go('import');},{'data-import-entry':'review'}));
+
   // 一鍵同步（翡翠綠，放在最上方）
   var syncCard=el('div',{class:'card col gap10','data-sync-card':''});
   var st=el('div',{class:'card-title'}); add(st,el('h2',null,t('sync_title')),el('span',{class:'pill ok'},t('sync_sub')));
   syncCard.appendChild(st);
-  var nw=nowWeek();
+  var nw=_reviewWeek||nowWeek();
+  var weekYear=el('input',{type:'number',min:'2020',max:'2100',value:String(nw.year),'aria-label':L('年份','Year'),style:'min-height:44px;width:100%'});
+  var weekNum=el('input',{type:'number',min:'1',max:'53',value:String(nw.week),'aria-label':L('週次','Week'),style:'min-height:44px;width:100%'});
+  var weekInputs=el('div',{class:'grid2'});add(weekInputs,weekYear,weekNum);syncCard.appendChild(el('p',{class:'tiny'},L('同步／匯出週次','Week to sync / export')));syncCard.appendChild(weekInputs);
+  function selectedWeek(){var y=Number(weekYear.value),w=Number(weekNum.value);if(!Number.isInteger(y)||y<2020||y>2100||!Number.isInteger(w)||w<1||w>53||isoWeek(new Date(weekRange(y,w).sun)).year!==y)return null;return {year:y,week:w};}
   var pre=buildSyncPackage(acc,{y:nw.year,w:nw.week});
   var preBox=el('div',{class:'syncbox','data-sync-preview':''});
   paintPreflight(preBox,pre);
   syncCard.appendChild(preBox);
+  function updateWeek(){var w=selectedWeek();if(w){_reviewWeek=w;paintPreflight(preBox,buildSyncPackage(acc,{y:w.year,w:w.week}));}else{preBox.replaceChildren(el('b',null,L('請輸入有效週次','Enter a valid week')));}}
+  weekYear.addEventListener('change',updateWeek);weekNum.addEventListener('change',updateWeek);
   var result=el('div',{class:'syncbox hide','data-sync-result':'',role:'status','aria-live':'polite'});
   var syncBtn=el('button',{type:'button',class:'btn emerald','data-sync-btn':'',style:'min-height:60px'});
   var sb=el('span',{class:'btn-stack'}); add(sb,el('span',null,L('一鍵同步全區資料到點名系統','Sync the whole group to the attendance system')),el('span',{class:'sub'},L('匯出並匯入・免下載上傳','Export + import · no download/upload')));
   syncBtn.appendChild(sb);
   syncBtn.setAttribute('aria-label',t('sync_btn'));
-  syncBtn.addEventListener('click',function(){ runSync(acc,syncBtn,preBox,result); });
+  syncBtn.addEventListener('click',function(){ var w=selectedWeek();if(!w){toast(L('請輸入有效週次','Enter a valid week'));return;}runSync(acc,syncBtn,preBox,result,w); });
   add(syncCard,syncBtn,result);
-  var exp=btn('',t('export_backup'),function(){exportWeek(acc);},{'data-export':''});
+  var exp=btn('',t('export_backup'),function(){var w=selectedWeek();if(!w){toast(L('請輸入有效週次','Enter a valid week'));return;}exportWeek(acc,w);},{'data-export':''});
   syncCard.appendChild(exp);
   syncCard.appendChild(el('p',{class:'tiny'},L('同步會先在這台裝置檢查，再由雲端伺服器重新驗證與去重；只有接上官方點名系統的寫入授權後，才會真的寫進官方系統。','Sync is checked on this device first, then re-validated and de-duplicated by the server. It only writes to the official system once write access to that system is connected.')));
   sc.appendChild(syncCard);
@@ -1409,9 +1427,9 @@ function pkgHash(pkg){
   return 'b'+h.toString(16)+'-'+pkg.recordCount;
 }
 var _syncInFlight=false;
-function runSync(acc,syncBtn,preBox,result){
+function runSync(acc,syncBtn,preBox,result,selected){
   if(_syncInFlight) return;
-  var nw=nowWeek();
+  var nw=selected||nowWeek();
   syncBtn.disabled=true; _syncInFlight=true;
   result.className='syncbox'; result.replaceChildren(el('b',null,t('sync_checking')));
   var pkg=buildSyncPackage(acc,{y:nw.year,w:nw.week});
@@ -1507,10 +1525,10 @@ function vAdd(app){
 
 /* ===== 匯出：系統 Excel 匯入格式（CSV，含 UUID；一鍵同步的備援） ===== */
 function csvCell(x){ var s=String(x==null?'':x); if(/^[=+\-@\t\r]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; }
-function exportWeek(acc){
+function exportWeek(acc,selected){
   if(window.ChlifeAuth) window.ChlifeAuth.track('export',{route:'review'});
   var mem=membersInScope(acc);
-  var nw=nowWeek();var a=getAtt();
+  var nw=selected||nowWeek();var a=getAtt();
   var cols=["UUID","姓名","會所","小區","小排","身分","群組"].concat(MEETINGS);
   var lines=[cols.map(csvCell).join(",")];
   mem.forEach(function(m){
@@ -1553,7 +1571,7 @@ function buildNav(nav,route,s){
   } else {
     items=[["check","nav_check",icC()],["group","nav_group",icG()],["zone","nav_overview",icZ()],["review","nav_review",icR()],["me","nav_me",icM()]];
   }
-  var activeOf={add:'review',qr:'group',photo:'check',pair:'me'};
+  var activeOf={import:'review',add:'review',qr:'group',photo:'check',pair:'me'};
   var active=route; if(!items.some(function(it){return it[0]===route;})) active=activeOf[route]||'';
   if(route==='photo'&&isAdminSession(s)) active='group';
   if(route==='qr') active=isAdminSession(s)?'group':'scan';
