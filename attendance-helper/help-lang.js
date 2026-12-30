@@ -14,8 +14,8 @@
     return {
       h1: document.querySelector('.h-main h1').textContent,
       intro: document.querySelector('.h-intro').textContent,
-      steps: [].map.call(document.querySelectorAll('.h-steps li'), function (n) { return n.textContent; }),
-      feats: [].map.call(document.querySelectorAll('.h-features li'), function (n) { return [n.querySelector('strong').textContent, n.childNodes[n.childNodes.length - 1].textContent]; }),
+      start: [].map.call(document.querySelectorAll('.h-steps li'), function (n) { return n.textContent; }),
+      features: [].map.call(document.querySelectorAll('.h-features li'), function (n) { return [n.querySelector('strong').textContent, n.childNodes[n.childNodes.length - 1].textContent]; }),
       faq: [].map.call(document.querySelectorAll('#faq details'), function (n) { return [n.querySelector('summary').textContent, n.querySelector('p').textContent]; }),
       back: document.querySelector('.h-back').textContent
     };
