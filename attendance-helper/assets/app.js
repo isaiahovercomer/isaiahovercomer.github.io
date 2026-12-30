@@ -1,13 +1,13 @@
 "use strict";
 /* ============================================================
-   點名小幫手 — 輔助點名 PWA  v0.8.0（Soft UI）
+   點名小幫手 — 輔助點名 PWA  v0.8.1（Soft UI）
    - 第 1 頁「自己點名」（每一個人）／第 2 頁「全區點名」（區負責以上）
    - 召會 → 會所 → 小區 → 小排 四層聯動選單；「我的」頁預存個人所屬單位（依帳號隔離）
    - 點名切換為局部 DOM 更新（只改被點的那張卡與計數），不重建整頁
    - 覆核頁「一鍵同步全區資料到點名系統」：前端預檢＋後端 /api/sync/attendance 重新驗證
    - 所有使用者資料一律以 textContent 輸出；innerHTML 只用於程式內建的靜態圖示
    ============================================================ */
-var VERSION="0.8.0";
+var VERSION="0.8.1";
 
 /* ====== 登入設定（公開 ID；Channel Secret／Client Secret 不放前端） ====== */
 var CONFIG={ LIFF_ID:"2013415240-CtGuRHpd", GOOGLE_CLIENT_ID:"189929465847-o6g05rptvpj8meqc5o08np6l2ul2q74q.apps.googleusercontent.com" };
@@ -22,10 +22,10 @@ function detectLang(){
 var LANG=detectLang();
 var I18N={
   zh:{app:"主恢復的烏陵土明",tagline:"點名系統前端介面小幫手",
-    nav_check:"自己點名",nav_group:"全區點名",nav_scan:"掃聚會QR",nav_photo:"合照",nav_zone:"小區",nav_me:"我的",nav_overview:"管轄總覽",
+    nav_check:"自己點名",nav_group:"全區點名",nav_scan:"掃聚會QR",nav_photo:"合照",nav_zone:"小區",nav_me:"我的",nav_overview:"報表總覽",
     login_line:"用 LINE 登入",login_google:"用 Google 登入",demo:"示範身分（體驗不同權限）",
     week_this:"本週",week_last:"上週",done:"已同步",wait:"待上傳",notyet:"還沒點",
-    my_check:"自己點名",overview:"總覽",qr:"聚會 QR code",review:"覆核與匯出",addmember:"新增聖徒",
+    my_check:"自己點名",overview:"報表總覽",qr:"聚會 QR code",review:"覆核與匯出",addmember:"新增聖徒",
     myinfo:"我的資料",export:"匯出給點名系統",upload_now:"現在上傳",
     permanent:"永久碼，換週繼續掃",nav_qr:"聚會QR",nav_review:"覆核匯出",nav_add:"新增聖徒",
     lang_aria:"切換語言 中 / EN",
@@ -48,10 +48,10 @@ var I18N={
     sync_title:"一鍵同步全區資料到點名系統",sync_sub:"免下載上傳",sync_btn:"一鍵同步全區資料到點名系統（免下載上傳）",
     sync_checking:"正在打包與檢查…",sync_sending:"正在送出同步…",export_backup:"匯出本週（系統 Excel 匯入格式）",export_note:"備援：下載 Excel 匯入檔"},
   en:{app:"Urim & Thummim",tagline:"Attendance system front-end helper",
-    nav_check:"Check in",nav_group:"Group roll",nav_scan:"Scan QR",nav_photo:"Photo",nav_zone:"Group",nav_me:"Me",nav_overview:"Overview",
+    nav_check:"Check in",nav_group:"Group roll",nav_scan:"Scan QR",nav_photo:"Photo",nav_zone:"Group",nav_me:"Me",nav_overview:"Report overview",
     login_line:"Sign in with LINE",login_google:"Sign in with Google",demo:"Demo role (try each permission)",
     week_this:"This week",week_last:"Last week",done:"Synced",wait:"Pending",notyet:"Not yet",
-    my_check:"My check-in",overview:"Overview",qr:"Meeting QR code",review:"Review & export",addmember:"Add a saint",
+    my_check:"My check-in",overview:"Report overview",qr:"Meeting QR code",review:"Review & export",addmember:"Add a saint",
     myinfo:"My profile",export:"Export to system",upload_now:"Upload now",
     permanent:"It's a permanent code that keeps working every week",nav_qr:"QR code",nav_review:"Review",nav_add:"Add",
     lang_aria:"Switch language 中 / EN",
@@ -1186,7 +1186,7 @@ function vImport(app){
   importPagePromise.then(function(){if(holder.isConnected) window.ChlifeImportPage(holder);}).catch(function(){holder.replaceChildren(el('p',null,L('載入失敗，請重新整理。','Loading failed; please reload.')));});
 }
 
-/* ===== 管轄總覽（依權限限定範圍） ===== */
+/* ===== 報表總覽（依權限限定範圍） ===== */
 function vZone(app){
   var acc=session();
   var sc=el('div',{class:'screen col gap12'});
@@ -1194,7 +1194,7 @@ function vZone(app){
   var lw=lastWeekOf(nowWeek());
   var a=getAtt();
   var head=el('div',{class:'row'});
-  head.appendChild(el('h1',{style:'flex:1;min-width:0;overflow-wrap:anywhere'},scopeName(acc)));
+  var heading=el('div',{style:'flex:1;min-width:0'});add(heading,el('h1',null,t('nav_overview')),el('div',{class:'tiny'},scopeName(acc)));head.appendChild(heading);
   var pending=store.get('att_pending',[]).length;
   var rv=el('button',{type:'button',class:'pill warn',style:'min-height:44px;cursor:pointer'},L('覆核 ','To review: ')+pending);
   rv.addEventListener('click',function(){go('review');});
@@ -1231,10 +1231,10 @@ function vZone(app){
   add(table,thead,tbody,tfoot); tbl.appendChild(table);
   sc.appendChild(tbl);
   var g=el('div',{class:'grid2'});
-  add(g,btn('',L('做成分享圖','Make share image'),function(){toast(L('分享圖：以總覽數字產生 1080×1350（正式版輸出 PNG）','Share image: a 1080×1350 card built from the overview numbers (the full version exports a PNG)'));}),
-    btn('',L('複製數字報表','Copy report'),function(){copyReport(scopeName(acc),lw,mem);}));
+  add(g,btn('amber',L('做成分享圖','Make share image'),function(){toast(L('分享圖：以總覽數字產生 1080×1350（正式版輸出 PNG）','Share image: a 1080×1350 card built from the overview numbers (the full version exports a PNG)'));}),
+    btn('export-action',L('複製數字報表','Copy report'),function(){copyReport(scopeName(acc),lw,mem);}));
   sc.appendChild(g);
-  sc.appendChild(btn('',L('上傳檔案轉報表','Upload a file to create a report'),function(){go('import');},{'data-import-entry':'zone'}));
+  sc.appendChild(btn('import-action',L('上傳檔案轉報表','Upload a file to create a report'),function(){go('import');},{'data-import-entry':'zone'}));
   app.appendChild(sc);
 }
 function scopeLabel(acc){
@@ -1310,7 +1310,6 @@ function vReview(app){
   sc.appendChild(tb);
   sc.appendChild(el('p',{class:'muted'},scopeName(acc)+' · '+L('只有區負責弟兄看得到','Visible to leaders only')));
 
-  sc.appendChild(btn('',L('上傳檔案轉報表','Upload a file to create a report'),function(){go('import');},{'data-import-entry':'review'}));
 
   // 一鍵同步（翡翠綠，放在最上方）
   var syncCard=el('div',{class:'card col gap10','data-sync-card':''});
@@ -1334,7 +1333,7 @@ function vReview(app){
   syncBtn.setAttribute('aria-label',t('sync_btn'));
   syncBtn.addEventListener('click',function(){ var w=selectedWeek();if(!w){toast(L('請輸入有效週次','Enter a valid week'));return;}runSync(acc,syncBtn,preBox,result,w); });
   add(syncCard,syncBtn,result);
-  var exp=btn('',t('export_backup'),function(){var w=selectedWeek();if(!w){toast(L('請輸入有效週次','Enter a valid week'));return;}exportWeek(acc,w);},{'data-export':''});
+  var exp=btn('export-action',t('export_backup'),function(){var w=selectedWeek();if(!w){toast(L('請輸入有效週次','Enter a valid week'));return;}exportWeek(acc,w);},{'data-export':''});
   syncCard.appendChild(exp);
   syncCard.appendChild(el('p',{class:'tiny'},L('同步會先在這台裝置檢查，再由雲端伺服器重新驗證與去重；只有接上官方點名系統的寫入授權後，才會真的寫進官方系統。','Sync is checked on this device first, then re-validated and de-duplicated by the server. It only writes to the official system once write access to that system is connected.')));
   sc.appendChild(syncCard);
@@ -1571,7 +1570,7 @@ function buildNav(nav,route,s){
   } else {
     items=[["check","nav_check",icC()],["group","nav_group",icG()],["zone","nav_overview",icZ()],["review","nav_review",icR()],["me","nav_me",icM()]];
   }
-  var activeOf={import:'review',add:'review',qr:'group',photo:'check',pair:'me'};
+  var activeOf={import:'zone',add:'review',qr:'group',photo:'check',pair:'me'};
   var active=route; if(!items.some(function(it){return it[0]===route;})) active=activeOf[route]||'';
   if(route==='photo'&&isAdminSession(s)) active='group';
   if(route==='qr') active=isAdminSession(s)?'group':'scan';

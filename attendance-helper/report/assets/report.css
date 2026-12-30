@@ -318,3 +318,9 @@ body.shooting .cast-ui,body.shooting .cast-hint{display:none!important}
   .dock-in{max-width:520px}
 }
 @media print{.dock,.no-shot{display:none!important}#app{max-width:none;padding:0}}
+
+.sr-only:focus + label{outline:3px solid #3869bb;outline-offset:3px}
+/* 分享與圖片為琥珀，複製與匯出為深藍，上傳與匯入為深紫。 */
+.btn.share-action,.act.share-action{color:#3d1a00;background:linear-gradient(145deg,#ffc58f,#f2903f)}
+.btn.export-action,.act.export-action{color:#fff;background:linear-gradient(145deg,#254aab,#173071)}
+.btn.import-action{color:#fff;background:linear-gradient(145deg,#4938a6,#302171)}

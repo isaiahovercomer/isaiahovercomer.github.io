@@ -146,9 +146,9 @@ test('真實登入管理員：自動同步 att_session、自動進 #check 自己
   assert.strictEqual(await page.locator('[data-self-list] .tile[data-type]').count(), 9);
   assert.strictEqual(await loginButtons(page).count(), 0);
   assert.strictEqual(await page.locator('[data-demo-toggle], [data-demo]').count(), 0);
-  // 底部導覽：自己點名 / 全區點名 / 管轄總覽 / 覆核匯出 / 我的
+  // 底部導覽：自己點名 / 全區點名 / 報表總覽 / 覆核匯出 / 我的
   const navText = (await page.locator('nav.tab a').allTextContents()).map((x) => x.trim());
-  assert.deepStrictEqual(navText, ['自己點名', '全區點名', '管轄總覽', '覆核匯出', '我的']);
+  assert.deepStrictEqual(navText, ['自己點名', '全區點名', '報表總覽', '覆核匯出', '我的']);
   assert.strictEqual(await page.locator('nav.tab a.on').textContent(), '自己點名');
   // 第 2 頁：全區點名，一鍵點名
   await page.locator('nav.tab a', { hasText: '全區點名' }).click();
@@ -161,8 +161,8 @@ test('真實登入管理員：自動同步 att_session、自動進 #check 自己
   await first.click();
   assert.strictEqual(await page.locator('[data-roll-list] .tile').first().getAttribute('aria-pressed'), 'true');
   assert.match(await page.locator('[data-roll-count]').textContent(), /已點 1 \//);
-  // 管轄總覽有醒目的「開始全區點名」
-  await page.locator('nav.tab a', { hasText: '管轄總覽' }).click();
+  // 報表總覽有醒目的「開始全區點名」
+  await page.locator('nav.tab a', { hasText: '報表總覽' }).click();
   await page.getByRole('button', { name: '開始全區點名' }).click();
   await waitHash(page, '#group');
   // 390px：無水平溢位；最後一顆按鈕捲到底時不被底部導覽擋住
@@ -227,7 +227,7 @@ test('真實登入一般成員：未配對 → #pair；配對後 → #check，�
   assert.strictEqual(await ls(page, 'att_me_member'), paired);
   const navText = (await page.locator('nav.tab a').allTextContents()).map((x) => x.trim());
   assert.deepStrictEqual(navText, ['自己點名', '掃聚會QR', '我的']);
-  // 成員不能進全區點名與管轄總覽
+  // 成員不能進全區點名與報表總覽
   for (const h of ['group', 'zone', 'qr']) {
     await page.evaluate((x) => { location.hash = x; }, h);
     await waitHash(page, '#check');
@@ -241,7 +241,7 @@ test('原本是示範身分：真實登入後覆蓋為真實身分，不沿用�
     me: MEMBER, hash: '#zone',
     storage: { att_session: { id: 'a1', name: '示範管理員', level: 'church', scopeId: 'c1', role: 'admin' }, att_me_member: 'm-demo' },
   });
-  // 真實成員沒有管轄總覽權限：被導回落點（未配對 → #pair）
+  // 真實成員沒有報表總覽權限：被導回落點（未配對 → #pair）
   await waitHash(page, '#pair');
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('att_session') || '{}').authUser === true);
   const s = await ls(page, 'att_session');
@@ -377,10 +377,10 @@ test('英文介面：管理員點名頁全英文、中英文 key 完整', async 
   const keys = await page.evaluate(() => ({ zh: Object.keys(I18N.zh).sort(), en: Object.keys(I18N.en).sort() }));
   assert.deepStrictEqual(keys.en, keys.zh, '中英文 key 不一致');
   const navText = (await page.locator('nav.tab a').allTextContents()).map((x) => x.trim());
-  assert.deepStrictEqual(navText, ['Check in', 'Group roll', 'Overview', 'Review', 'Me']);
+  assert.deepStrictEqual(navText, ['Check in', 'Group roll', 'Report overview', 'Review', 'Me']);
   // 單位名稱（台中市召會的會所／小區）是專有名詞，保留中文；其他介面字不可殘留中文
   const text = await page.evaluate(() => document.body.innerText);
-  assert.ok(!/開始點名|全區點名|自己點名|管轄總覽|我的|聚會|小區|全部|已點/.test(text.replace(/測試管理員/g, '')), '英文頁殘留中文介面字');
+  assert.ok(!/開始點名|全區點名|自己點名|報表總覽|我的|聚會|小區|全部|已點/.test(text.replace(/測試管理員/g, '')), '英文頁殘留中文介面字');
   assert.ok(await noHScroll(page));
   const overflow = await page.evaluate(() => [...document.querySelectorAll('button, .tile, nav.tab a, .pill')]
     .filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim()));

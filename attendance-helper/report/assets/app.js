@@ -350,7 +350,7 @@
   RP.rerender = function () { if (S.model) render(false); };
 
   function dock() {
-    var mk = function (name, label, fn, primary) { return h('button', { class: 'act' + (primary ? ' primary' : ''), type: 'button', onclick: fn }, icon(name, 22, primary ? '#fff' : '#1b2233'), h('span', { text: label })); };
+    var mk = function (name, label, fn, primary) { return h('button', { class: 'act' + (name === 'camera' || name === 'share' ? ' share-action' : name === 'copy' ? ' export-action' : ''), type: 'button', onclick: fn }, icon(name, 22, name === 'copy' ? '#fff' : name === 'camera' || name === 'share' ? '#3d1a00' : '#1b2233'), h('span', { text: label })); };
     return h('nav', { class: 'dock no-shot', 'aria-label': t('more') }, h('div', { class: 'dock-in' },
       mk('camera', t('shot'), function () { shoot(sheet); }, true), mk('cast', t('cast'), openCast), mk('copy', t('copy'), copyText), mk('share', t('share'), shareLink)));
   }
@@ -476,9 +476,9 @@
       box.appendChild(h('img', { class: 'shotimg', src: url, alt: S.model.unit.name + ' ' + RP.range(S.model.weeks[S.wi]) }));
       var row = h('div', { class: 'row' });
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        row.appendChild(h('button', { class: 'btn primary', type: 'button', text: t('sendImg'), onclick: function () { navigator.share({ files: [file], title: S.model.unit.name }).catch(function () { /* 取消 */ }); } }));
+        row.appendChild(h('button', { class: 'btn share-action', type: 'button', text: t('sendImg'), onclick: function () { navigator.share({ files: [file], title: S.model.unit.name }).catch(function () { /* 取消 */ }); } }));
       }
-      row.appendChild(h('a', { class: 'btn', href: url, download: name, text: t('save') }));
+      row.appendChild(h('a', { class: 'btn share-action', href: url, download: name, text: t('save') }));
       box.appendChild(row);
       box.appendChild(h('p', { class: 'note', text: t('shotHint') }));
     });
@@ -550,7 +550,7 @@
     root.addEventListener('pointermove', wake);
     ui.appendChild(h('button', { class: 'btn sm', type: 'button', onclick: function () { show(i - 1); } }, icon('left', 18)));
     ui.appendChild(h('button', { class: 'btn sm', type: 'button', onclick: function () { show(i + 1); } }, icon('right', 18)));
-    ui.appendChild(h('button', { class: 'btn sm', type: 'button', text: t('shot'), onclick: function () { shoot(stage, { windowWidth: 1280, windowHeight: 720, stamp: false, onclone: function (doc, cloned) { cloned.style.transform = 'none'; } }); } }));
+    ui.appendChild(h('button', { class: 'btn sm share-action', type: 'button', text: t('shot'), onclick: function () { shoot(stage, { windowWidth: 1280, windowHeight: 720, stamp: false, onclone: function (doc, cloned) { cloned.style.transform = 'none'; } }); } }));
     ui.appendChild(h('button', { class: 'btn sm primary', type: 'button', text: t('castExit'), onclick: close }));
     document.body.appendChild(root);
     window.addEventListener('resize', fit); document.addEventListener('keydown', onKey);
@@ -594,7 +594,7 @@
     if (hash.indexOf('#/manage') !== 0 && hash.indexOf('#/admin') !== 0) { if (RP.manageOpen) { RP.manageOpen = false; load(); } return; }
     if (!managePromise) managePromise = new Promise(function (res, rej) {
       var sc = document.createElement('script');
-      sc.src = '/report/assets/manage.js?v=' + RP.VERSION;
+      sc.src = '/report/assets/manage.js?v=0.1.1';
       sc.onload = res; sc.onerror = function () { managePromise = null; rej(new Error('load')); };
       document.head.appendChild(sc);
     });

@@ -519,10 +519,10 @@ test('11. static assets: config, routes, no cross emoji / forbidden wording, no 
 
   const html = readFileSync(new URL('index.html', root), 'utf8');
   const app = readFileSync(new URL('assets/app.js', root), 'utf8');
-  assert.match(html, /assets\/auth-admin\.css\?v=0\.8\.0/);
-  assert.match(html, /assets\/auth-admin\.js\?v=0\.8\.0/);
-  assert.match(html, /assets\/app\.js\?v=0\.8\.0/);
-  assert.match(app, /var VERSION="0\.8\.0"/);
+  assert.match(html, /assets\/auth-admin\.css\?v=0\.8\.1/);
+  assert.match(html, /assets\/auth-admin\.js\?v=0\.8\.1/);
+  assert.match(html, /assets\/app\.js\?v=0\.8\.1/);
+  assert.match(app, /var VERSION="0\.8\.1"/);
   assert.match(app, /\/api\/auth\/google\/start\?return_to=/);
   assert.match(app, /\/api\/auth\/line\/start\?return_to=/);
 
