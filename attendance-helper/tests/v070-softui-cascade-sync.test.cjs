@@ -642,7 +642,7 @@ test('_headers：HTML no-cache、版本化資源長快取、安全標頭齊全�
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const app = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   const ver = app.match(/var VERSION="([\d.]+)"/)[1];
-  assert.strictEqual(ver, '0.8.1');
+  assert.strictEqual(ver, '0.9.0');
   const refs = [...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map((m) => m[1]);
   assert.ok(refs.length >= 5);
   for (const r of refs) assert.ok(r.endsWith('?v=' + ver), `${r} 必須帶 ?v=${ver}，否則長快取會讓使用者拿不到新版`);
