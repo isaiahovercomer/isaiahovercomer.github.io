@@ -6,7 +6,7 @@
     "tagline": "這裏彙整我目前公開的網頁與工具，依主題分類，方便分享與查閱。",
     "email": "isaiah.overcomer@gmail.com",
     "avatar": "assets/avatar.jpg",
-    "version": "2026.12.31.1",
+    "version": "2026.12.31.2",
     "date": "2026/12/31"
   },
   "categories": [
@@ -65,7 +65,7 @@
         },
         {
           "title": "看見金燈臺",
-          "description": "臺灣三百多個會所的夜間立體地圖。到現場打卡、為會所禱告，人越多，光越亮。",
+          "description": "臺灣三百多個會所的立體地圖。到現場打卡、為會所禱告，點亮金燈臺，撥開迷霧，一同照亮全臺灣。",
           "url": "https://bible-timemap.pages.dev/lamp/",
           "id": "golden-lampstand",
           "icon": "img/sites/golden-lampstand.png"
